@@ -10,6 +10,7 @@ import {
   getBeerOfTheWeek,
   getGlobalHighlights,
 } from '$lib/api'
+import { deferred } from '$lib/deferred'
 
 export const load: PageLoad = async ({ fetch }) => {
   const [countData, feedData, stats, beerOfTheWeek] = await Promise.all([
@@ -24,10 +25,10 @@ export const load: PageLoad = async ({ fetch }) => {
     stats,
     beerOfTheWeek: beerOfTheWeek.beer,
     // Deferred: resolved in the page component after initial render
-    activity: getGlobalActivity(fetch),
-    hourly: getGlobalHourly(fetch),
-    monthly: getGlobalMonthly(fetch),
-    countries: getGlobalCountries(fetch),
-    highlights: getGlobalHighlights(fetch),
+    activity: deferred(getGlobalActivity(fetch), { days: [] }),
+    hourly: deferred(getGlobalHourly(fetch), { hours: [] }),
+    monthly: deferred(getGlobalMonthly(fetch), { months: [] }),
+    countries: deferred(getGlobalCountries(fetch), []),
+    highlights: deferred(getGlobalHighlights(fetch), { topGroups: [] }),
   }
 }

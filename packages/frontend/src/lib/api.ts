@@ -39,9 +39,14 @@ type Pagination = {
   offset?: number
 }
 
-type ApiError = {
-  status: number
-  message: string
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message)
+    this.name = 'ApiError'
+  }
 }
 
 async function get<T>(
@@ -63,8 +68,7 @@ async function get<T>(
     } catch {
       // ignore parse errors
     }
-    const err: ApiError = { status: res.status, message }
-    throw err
+    throw new ApiError(res.status, message)
   }
   return res.json() as Promise<T>
 }
