@@ -9,6 +9,7 @@ import {
   getGroupHourly,
   getGroupMonthly,
 } from '$lib/api'
+import { deferred } from '$lib/deferred'
 
 export const load: PageLoad = async ({ fetch, params }) => {
   try {
@@ -24,9 +25,9 @@ export const load: PageLoad = async ({ fetch, params }) => {
       leaderboard,
       stats,
       // Deferred: resolved in the page component after initial render
-      activity: getGroupActivity(fetch, params.slug),
-      hourly: getGroupHourly(fetch, params.slug),
-      monthly: getGroupMonthly(fetch, params.slug),
+      activity: deferred(getGroupActivity(fetch, params.slug), { days: [] }),
+      hourly: deferred(getGroupHourly(fetch, params.slug), { hours: [] }),
+      monthly: deferred(getGroupMonthly(fetch, params.slug), { months: [] }),
     }
   } catch (e: unknown) {
     const err = e as { status?: number; message?: string }

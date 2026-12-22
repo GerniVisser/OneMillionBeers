@@ -7,6 +7,7 @@ import {
   getUserHourly,
   getUserMonthly,
 } from '$lib/api'
+import { deferred } from '$lib/deferred'
 
 export const load: PageLoad = async ({ fetch, params }) => {
   try {
@@ -18,9 +19,9 @@ export const load: PageLoad = async ({ fetch, params }) => {
       profile,
       stats,
       // Deferred: resolved in the page component after initial render
-      activity: getUserActivity(fetch, params.slug),
-      hourly: getUserHourly(fetch, params.slug),
-      monthly: getUserMonthly(fetch, params.slug),
+      activity: deferred(getUserActivity(fetch, params.slug), { days: [] }),
+      hourly: deferred(getUserHourly(fetch, params.slug), { hours: [] }),
+      monthly: deferred(getUserMonthly(fetch, params.slug), { months: [] }),
     }
   } catch (e: unknown) {
     const err = e as { status?: number; message?: string }
