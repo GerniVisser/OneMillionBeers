@@ -1,110 +1,88 @@
-import type { FastifyPluginAsync } from 'fastify'
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type pg from 'pg'
 import { PaginationQuerySchema, GroupSearchQuerySchema } from '@omb/shared'
 import {
-  listGroups,
+  countBeers,
+  countDrinkers,
   findGroupBySlug,
-  getGroupTotalBeers,
-  getGroupFeed,
-  getGroupLeaderboard,
-  getGroupStats,
-  getGroupActivity,
-  getGroupHourly,
-  getGroupMonthly,
+  getActivity,
+  getFeed,
   getGroupInviteCode,
+  getHourly,
+  getLeaderboard,
+  getMonthly,
+  getStats,
+  listGroups,
 } from '../db/queries.js'
 
+type VisibleGroup = NonNullable<Awaited<ReturnType<typeof findGroupBySlug>>>
+
 export const groupRoutes: FastifyPluginAsync<{ pool: pg.Pool }> = async (app, { pool }) => {
+  /** Serves a route under one group, answering 404 when the slug matches no visible group. */
+  function getForGroup(
+    path: string,
+    handler: (group: VisibleGroup, request: FastifyRequest, reply: FastifyReply) => unknown,
+  ) {
+    app.get(`/v1/groups/:groupId${path}`, async (request, reply) => {
+      const { groupId } = request.params as { groupId: string }
+      const group = await findGroupBySlug(pool, groupId)
+      if (!group) return reply.status(404).send({ error: 'Group not found' })
+      return handler(group, request, reply)
+    })
+  }
+
   app.get('/v1/groups', async (request, reply) => {
     const parse = GroupSearchQuerySchema.safeParse(request.query)
     if (!parse.success) return reply.status(400).send({ error: 'Invalid query params' })
     const { limit, offset, search } = parse.data
-    const { items, total } = await listGroups(pool, limit, offset, search)
-    return reply.send({ items, total, limit, offset })
-  })
-
-  app.get('/v1/groups/:groupId', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
-    const totalBeers = await getGroupTotalBeers(pool, group.id)
-    return reply.send({
-      id: group.id,
-      name: group.name,
-      slug: group.slug,
-      avatarUrl: group.avatarUrl,
-      createdAt: group.createdAt,
-      joinable: group.joinable,
-      totalBeers,
-    })
+    return { ...(await listGroups(pool, limit, offset, search)), limit, offset }
   })
 
   app.get('/v1/groups/:groupId/invite-code', async (request, reply) => {
     const { groupId } = request.params as { groupId: string }
     const inviteCode = await getGroupInviteCode(pool, groupId)
     if (!inviteCode) return reply.status(404).send({ error: 'Invite link not available' })
-    return reply.send({ inviteUrl: `https://chat.whatsapp.com/${inviteCode}` })
+    return { inviteUrl: `https://chat.whatsapp.com/${inviteCode}` }
   })
 
-  app.get('/v1/groups/:groupId/feed', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
+  getForGroup('', async (group) => ({
+    ...group,
+    totalBeers: await countBeers(pool, { groupId: group.id }),
+  }))
 
+  getForGroup('/feed', async (group, request, reply) => {
     const parse = PaginationQuerySchema.safeParse(request.query)
     if (!parse.success) return reply.status(400).send({ error: 'Invalid query params' })
     const { limit, offset } = parse.data
 
-    const { items, total } = await getGroupFeed(pool, group.id, limit, offset)
-    return reply.send({ items, total, limit, offset })
+    return { ...(await getFeed(pool, { groupId: group.id }, limit, offset)), limit, offset }
   })
 
-  app.get('/v1/groups/:groupId/leaderboard', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
-
+  getForGroup('/leaderboard', async (group, request, reply) => {
     const parse = PaginationQuerySchema.safeParse(request.query)
     if (!parse.success) return reply.status(400).send({ error: 'Invalid query params' })
     const { limit, offset } = parse.data
 
-    const { items, total } = await getGroupLeaderboard(pool, group.id, limit, offset)
-    return reply.send({ items, total, limit, offset })
+    const scope = { groupId: group.id }
+    const total = await countDrinkers(pool, scope)
+    return { items: await getLeaderboard(pool, scope, limit, offset), total, limit, offset }
   })
 
-  app.get('/v1/groups/:groupId/stats', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
-
-    const stats = await getGroupStats(pool, group.id)
-    return reply.send(stats)
+  getForGroup('/stats', async (group) => {
+    const stats = await getStats(pool, { groupId: group.id })
+    // Always 1 here, so it is left out of the response.
+    return { ...stats, activeGroupCount: undefined }
   })
 
-  app.get('/v1/groups/:groupId/activity', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
+  getForGroup('/activity', async (group) => ({
+    days: await getActivity(pool, { groupId: group.id }, 182),
+  }))
 
-    const days = await getGroupActivity(pool, group.id)
-    return reply.send({ days })
-  })
+  getForGroup('/hourly', async (group) => ({
+    hours: await getHourly(pool, { groupId: group.id }),
+  }))
 
-  app.get('/v1/groups/:groupId/hourly', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
-
-    const hours = await getGroupHourly(pool, group.id)
-    return reply.send({ hours })
-  })
-
-  app.get('/v1/groups/:groupId/monthly', async (request, reply) => {
-    const { groupId } = request.params as { groupId: string }
-    const group = await findGroupBySlug(pool, groupId)
-    if (!group) return reply.status(404).send({ error: 'Group not found' })
-
-    const months = await getGroupMonthly(pool, group.id)
-    return reply.send({ months })
-  })
+  getForGroup('/monthly', async (group) => ({
+    months: await getMonthly(pool, { groupId: group.id }),
+  }))
 }

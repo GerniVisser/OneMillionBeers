@@ -1,9 +1,9 @@
 import type {
   GlobalCountResponse,
   GlobalStatsResponse,
-  GlobalActivityResponse,
-  GlobalHourlyResponse,
-  GlobalMonthlyResponse,
+  ActivityResponse,
+  HourlyResponse,
+  MonthlyResponse,
   GlobalCountriesResponse,
   BeerOfTheWeekResponse,
   GlobalHighlightsResponse,
@@ -15,14 +15,14 @@ import type {
   GroupInviteResponse,
   UserProfileResponse,
   UserStatsResponse,
-  UserActivityResponse,
-  UserHourlyResponse,
-  UserMonthlyResponse,
+  ActivityResponse,
+  HourlyResponse,
+  MonthlyResponse,
   UserSearchResponse,
   GroupStatsResponse,
-  GroupActivityResponse,
-  GroupHourlyResponse,
-  GroupMonthlyResponse,
+  ActivityResponse,
+  HourlyResponse,
+  MonthlyResponse,
 } from '@omb/shared'
 
 const API_BASE = '/api/v1'
@@ -111,16 +111,16 @@ export function getGlobalStats(fetch: typeof globalThis.fetch): Promise<GlobalSt
   return get<GlobalStatsResponse>(fetch, '/global/stats')
 }
 
-export function getGlobalActivity(fetch: typeof globalThis.fetch): Promise<GlobalActivityResponse> {
-  return get<GlobalActivityResponse>(fetch, '/global/activity')
+export function getGlobalActivity(fetch: typeof globalThis.fetch): Promise<ActivityResponse> {
+  return get<ActivityResponse>(fetch, '/global/activity')
 }
 
-export function getGlobalHourly(fetch: typeof globalThis.fetch): Promise<GlobalHourlyResponse> {
-  return get<GlobalHourlyResponse>(fetch, '/global/hourly')
+export function getGlobalHourly(fetch: typeof globalThis.fetch): Promise<HourlyResponse> {
+  return get<HourlyResponse>(fetch, '/global/hourly')
 }
 
-export function getGlobalMonthly(fetch: typeof globalThis.fetch): Promise<GlobalMonthlyResponse> {
-  return get<GlobalMonthlyResponse>(fetch, '/global/monthly')
+export function getGlobalMonthly(fetch: typeof globalThis.fetch): Promise<MonthlyResponse> {
+  return get<MonthlyResponse>(fetch, '/global/monthly')
 }
 
 export function getGlobalCountries(
@@ -180,22 +180,22 @@ export function getGroupStats(
 export function getGroupActivity(
   fetch: typeof globalThis.fetch,
   slug: string,
-): Promise<GroupActivityResponse> {
-  return get<GroupActivityResponse>(fetch, `/groups/${slug}/activity`)
+): Promise<ActivityResponse> {
+  return get<ActivityResponse>(fetch, `/groups/${slug}/activity`)
 }
 
 export function getGroupHourly(
   fetch: typeof globalThis.fetch,
   slug: string,
-): Promise<GroupHourlyResponse> {
-  return get<GroupHourlyResponse>(fetch, `/groups/${slug}/hourly`)
+): Promise<HourlyResponse> {
+  return get<HourlyResponse>(fetch, `/groups/${slug}/hourly`)
 }
 
 export function getGroupMonthly(
   fetch: typeof globalThis.fetch,
   slug: string,
-): Promise<GroupMonthlyResponse> {
-  return get<GroupMonthlyResponse>(fetch, `/groups/${slug}/monthly`)
+): Promise<MonthlyResponse> {
+  return get<MonthlyResponse>(fetch, `/groups/${slug}/monthly`)
 }
 
 export function getGroupInviteCode(
@@ -241,20 +241,20 @@ export function getUserFeed(
 export function getUserActivity(
   fetch: typeof globalThis.fetch,
   slug: string,
-): Promise<UserActivityResponse> {
-  return get<UserActivityResponse>(fetch, `/users/${slug}/activity`)
+): Promise<ActivityResponse> {
+  return get<ActivityResponse>(fetch, `/users/${slug}/activity`)
 }
 
 export function getUserHourly(
   fetch: typeof globalThis.fetch,
   slug: string,
-): Promise<UserHourlyResponse> {
-  return get<UserHourlyResponse>(fetch, `/users/${slug}/hourly`)
+): Promise<HourlyResponse> {
+  return get<HourlyResponse>(fetch, `/users/${slug}/hourly`)
 }
 
 export function getUserMonthly(
   fetch: typeof globalThis.fetch,
   slug: string,
-): Promise<UserMonthlyResponse> {
-  return get<UserMonthlyResponse>(fetch, `/users/${slug}/monthly`)
+): Promise<MonthlyResponse> {
+  return get<MonthlyResponse>(fetch, `/users/${slug}/monthly`)
 }

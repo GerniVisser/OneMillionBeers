@@ -35,7 +35,6 @@
     "svelte-check": "^4.1.4",
     "typescript": "*",
     "vite": "^6.0.0",
-    "vitest": "^3.0.8",
-    "world-atlas": "^2.0.2"
+    "vitest": "^3.0.8"
   }
 }

@@ -1,13 +1,13 @@
-import type { FastifyPluginAsync } from 'fastify'
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type pg from 'pg'
-import { UserSearchQuerySchema, PaginationQuerySchema } from '@omb/shared'
+import { UserSearchQuerySchema, PaginationQuerySchema, type UserProfileResponse } from '@omb/shared'
 import {
   findUserBySlug,
+  getActivity,
+  getFeed,
+  getHourly,
+  getMonthly,
   getUserStats,
-  getUserFeed,
-  getUserActivity,
-  getUserHourly,
-  getUserMonthly,
   searchUsers,
 } from '../db/queries.js'
 import type { IdentityHasher } from '../lib/identity.js'
@@ -16,75 +16,46 @@ export const userRoutes: FastifyPluginAsync<{ pool: pg.Pool; identity: IdentityH
   app,
   { pool, identity },
 ) => {
+  /** Serves a route under one user, answering 404 when the slug matches nobody. */
+  function getForUser(
+    path: string,
+    handler: (user: UserProfileResponse, request: FastifyRequest, reply: FastifyReply) => unknown,
+  ) {
+    app.get(`/v1/users/:userId${path}`, async (request, reply) => {
+      const { userId } = request.params as { userId: string }
+      const user = await findUserBySlug(pool, userId)
+      if (!user) return reply.status(404).send({ error: 'User not found' })
+      return handler(user, request, reply)
+    })
+  }
+
   app.get('/v1/users/search', async (request, reply) => {
     const parse = UserSearchQuerySchema.safeParse(request.query)
     if (!parse.success) return reply.status(400).send({ error: 'Invalid query' })
     const { q, limit } = parse.data
-    const results = await searchUsers(pool, identity, q, limit)
-    return reply.send({ results })
+    return { results: await searchUsers(pool, identity, q, limit) }
   })
 
-  app.get('/v1/users/:userId', async (request, reply) => {
-    const { userId } = request.params as { userId: string }
-    const user = await findUserBySlug(pool, userId)
-    if (!user) return reply.status(404).send({ error: 'User not found' })
-    // identityHash never exposed publicly
-    return reply.send({
-      id: user.id,
-      displayName: user.displayName,
-      pseudoName: user.pseudoName,
-      slug: user.slug,
-      countryCode: user.countryCode,
-      createdAt: user.createdAt,
-    })
-  })
+  getForUser('', (user) => user)
 
-  app.get('/v1/users/:userId/stats', async (request, reply) => {
-    const { userId } = request.params as { userId: string }
-    const user = await findUserBySlug(pool, userId)
-    if (!user) return reply.status(404).send({ error: 'User not found' })
+  getForUser('/stats', async (user) => ({
+    userId: user.id,
+    ...(await getUserStats(pool, user.id)),
+  }))
 
-    const stats = await getUserStats(pool, user.id)
-    return reply.send({ userId: user.id, ...stats })
-  })
-
-  app.get('/v1/users/:userId/feed', async (request, reply) => {
-    const { userId } = request.params as { userId: string }
-    const user = await findUserBySlug(pool, userId)
-    if (!user) return reply.status(404).send({ error: 'User not found' })
-
+  getForUser('/feed', async (user, request, reply) => {
     const parse = PaginationQuerySchema.safeParse(request.query)
     if (!parse.success) return reply.status(400).send({ error: 'Invalid query params' })
     const { limit, offset } = parse.data
 
-    const { items, total } = await getUserFeed(pool, user.id, limit, offset)
-    return reply.send({ items, total, limit, offset })
+    return { ...(await getFeed(pool, { userId: user.id }, limit, offset)), limit, offset }
   })
 
-  app.get('/v1/users/:userId/activity', async (request, reply) => {
-    const { userId } = request.params as { userId: string }
-    const user = await findUserBySlug(pool, userId)
-    if (!user) return reply.status(404).send({ error: 'User not found' })
+  getForUser('/activity', async (user) => ({
+    days: await getActivity(pool, { userId: user.id }, 182),
+  }))
 
-    const days = await getUserActivity(pool, user.id)
-    return reply.send({ days })
-  })
+  getForUser('/hourly', async (user) => ({ hours: await getHourly(pool, { userId: user.id }) }))
 
-  app.get('/v1/users/:userId/hourly', async (request, reply) => {
-    const { userId } = request.params as { userId: string }
-    const user = await findUserBySlug(pool, userId)
-    if (!user) return reply.status(404).send({ error: 'User not found' })
-
-    const hours = await getUserHourly(pool, user.id)
-    return reply.send({ hours })
-  })
-
-  app.get('/v1/users/:userId/monthly', async (request, reply) => {
-    const { userId } = request.params as { userId: string }
-    const user = await findUserBySlug(pool, userId)
-    if (!user) return reply.status(404).send({ error: 'User not found' })
-
-    const months = await getUserMonthly(pool, user.id)
-    return reply.send({ months })
-  })
+  getForUser('/monthly', async (user) => ({ months: await getMonthly(pool, { userId: user.id }) }))
 }

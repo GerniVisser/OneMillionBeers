@@ -37,51 +37,22 @@ describe('forwardBeerLog', () => {
     fetchSpy.mockRestore()
   })
 
-  it('POSTs to the correct endpoint', async () => {
+  it('POSTs the payload with the internal token and a timeout', async () => {
     fetchSpy.mockResolvedValue(created())
 
     const { forwardBeerLog } = await import('../forwarder.js')
     await forwardBeerLog(validPayload)
 
     expect(fetchSpy).toHaveBeenCalledOnce()
-    const [url] = fetchSpy.mock.calls[0] as [string, RequestInit]
+    const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('http://localhost:3000/v1/internal/beer-log')
-  })
-
-  it('sends POST with JSON content-type, correct body, and an AbortSignal', async () => {
-    fetchSpy.mockResolvedValue(created())
-
-    const { forwardBeerLog } = await import('../forwarder.js')
-    await forwardBeerLog(validPayload)
-
-    const [, init] = fetchSpy.mock.calls[0] as [string, RequestInit]
     expect(init.method).toBe('POST')
-    expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json')
-    expect(JSON.parse(init.body as string)).toMatchObject(validPayload)
+    expect(init.headers).toEqual({
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer test-internal-token-at-least-32-chars-long',
+    })
+    expect(JSON.parse(init.body as string)).toEqual(validPayload)
     expect(init.signal).toBeInstanceOf(AbortSignal)
-  })
-
-  it('presents the internal API token as a bearer header', async () => {
-    fetchSpy.mockResolvedValue(created())
-
-    const { forwardBeerLog } = await import('../forwarder.js')
-    await forwardBeerLog(validPayload)
-
-    const [, init] = fetchSpy.mock.calls[0] as [string, RequestInit]
-    expect((init.headers as Record<string, string>).Authorization).toBe(
-      'Bearer test-internal-token-at-least-32-chars-long',
-    )
-  })
-
-  it('body matches BeerLogRequestSchema', async () => {
-    fetchSpy.mockResolvedValue(created())
-    const { BeerLogRequestSchema } = await import('@omb/shared')
-
-    const { forwardBeerLog } = await import('../forwarder.js')
-    await forwardBeerLog(validPayload)
-
-    const [, init] = fetchSpy.mock.calls[0] as [string, RequestInit]
-    expect(() => BeerLogRequestSchema.parse(JSON.parse(init.body as string))).not.toThrow()
   })
 
   it('throws when backend returns a non-2xx status', async () => {

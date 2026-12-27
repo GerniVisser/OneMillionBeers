@@ -2,12 +2,7 @@
   import { browser } from '$app/environment'
   import { onMount, untrack } from 'svelte'
   import type { PageData } from './$types'
-  import type {
-    FeedItem,
-    GroupActivityResponse,
-    GroupHourlyResponse,
-    GroupMonthlyResponse,
-  } from '@omb/shared'
+  import type { FeedItem, ActivityResponse, HourlyResponse, MonthlyResponse } from '@omb/shared'
   import FeedGrid from '$lib/components/FeedGrid.svelte'
   import LeaderboardTable from '$lib/components/LeaderboardTable.svelte'
   import ProgressBar from '$lib/components/ProgressBar.svelte'
@@ -85,9 +80,9 @@
     }
   }
   // Deferred chart data — populated after initial render
-  let activity = $state<GroupActivityResponse>({ days: [] })
-  let hourly = $state<GroupHourlyResponse>({ hours: [] })
-  let monthly = $state<GroupMonthlyResponse>({ months: [] })
+  let activity = $state<ActivityResponse>({ days: [] })
+  let hourly = $state<HourlyResponse>({ hours: [] })
+  let monthly = $state<MonthlyResponse>({ months: [] })
 
   $effect(() => {
     // Track the slug so this runs on group-to-group navigation

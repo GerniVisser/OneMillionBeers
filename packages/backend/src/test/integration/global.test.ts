@@ -14,9 +14,9 @@ import type { FastifyInstance } from 'fastify'
 import {
   GlobalCountResponseSchema,
   GlobalStatsResponseSchema,
-  GlobalActivityResponseSchema,
-  GlobalHourlyResponseSchema,
-  GlobalMonthlyResponseSchema,
+  ActivityResponseSchema,
+  HourlyResponseSchema,
+  MonthlyResponseSchema,
   GlobalCountriesResponseSchema,
   PaginatedResponseSchema,
   FeedItemSchema,
@@ -378,7 +378,7 @@ describe('GET /v1/global/activity', () => {
   it('returns empty days when no beers', async () => {
     const res = await app.inject({ method: 'GET', url: '/v1/global/activity' })
     expect(res.statusCode).toBe(200)
-    const parsed = GlobalActivityResponseSchema.safeParse(res.json())
+    const parsed = ActivityResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.days).toHaveLength(0)
   })
@@ -403,7 +403,7 @@ describe('GET /v1/global/hourly', () => {
   it('always returns 24 buckets even when no beers', async () => {
     const res = await app.inject({ method: 'GET', url: '/v1/global/hourly' })
     expect(res.statusCode).toBe(200)
-    const parsed = GlobalHourlyResponseSchema.safeParse(res.json())
+    const parsed = HourlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.hours).toHaveLength(24)
     expect(parsed.data?.hours.every((h) => h.count === 0)).toBe(true)
@@ -425,7 +425,7 @@ describe('GET /v1/global/monthly', () => {
   it('returns empty months when no beers', async () => {
     const res = await app.inject({ method: 'GET', url: '/v1/global/monthly' })
     expect(res.statusCode).toBe(200)
-    const parsed = GlobalMonthlyResponseSchema.safeParse(res.json())
+    const parsed = MonthlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.months).toHaveLength(0)
   })

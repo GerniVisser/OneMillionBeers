@@ -1,12 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
   import type { PageData } from './$types'
-  import type {
-    FeedItem,
-    UserActivityResponse,
-    UserHourlyResponse,
-    UserMonthlyResponse,
-  } from '@omb/shared'
+  import type { FeedItem, ActivityResponse, HourlyResponse, MonthlyResponse } from '@omb/shared'
   import { getInitials, formatHour, getThisWeekBreakdown, lastSevenDays } from '$lib/utils'
   import { getLastSseEvent, getResyncCount } from '$lib/sse.svelte'
   import { getUserStats, getUserFeed } from '$lib/api'
@@ -59,9 +54,9 @@
 
   let stats = $state(untrack(() => data.stats))
   // Deferred chart data — populated after initial render (see onMount)
-  let activity = $state<UserActivityResponse>({ days: [] })
-  let hourly = $state<UserHourlyResponse>({ hours: [] })
-  let monthly = $state<UserMonthlyResponse>({ months: [] })
+  let activity = $state<ActivityResponse>({ days: [] })
+  let hourly = $state<HourlyResponse>({ hours: [] })
+  let monthly = $state<MonthlyResponse>({ months: [] })
   let displayedCount = $state(0)
 
   let refetchTimer: ReturnType<typeof setTimeout> | null = null

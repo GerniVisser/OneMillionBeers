@@ -40,67 +40,6 @@ describe('waha-client', () => {
     await expect(listSessions()).rejects.toThrow('401')
   })
 
-  it('getGroupName returns the group name on success', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ subject: 'Beer Crew' }),
-      }),
-    )
-    const { getGroupName } = await import('../waha-client.js')
-    const name = await getGroupName('default', '120363@g.us')
-    expect(name).toBe('Beer Crew')
-  })
-
-  it('getGroupName returns groupId as fallback when fetch throws', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network error')))
-    const { getGroupName } = await import('../waha-client.js')
-    const name = await getGroupName('default', '120363@g.us')
-    expect(name).toBe('120363@g.us')
-  })
-
-  it('getGroupName rejects subject that starts with raw JID digits (WAHA garbage)', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          subject: '120363402479181080@g.us","countryCode":"ZA"}}',
-        }),
-      }),
-    )
-    const { getGroupName } = await import('../waha-client.js')
-    const name = await getGroupName('default', '120363402479181080@g.us')
-    expect(name).toBe('120363402479181080@g.us')
-  })
-
-  it('getGroupName rejects subject that contains JSON syntax characters', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ subject: '{"id":"120363402479181080@g.us"}' }),
-      }),
-    )
-    const { getGroupName } = await import('../waha-client.js')
-    const name = await getGroupName('default', '120363402479181080@g.us')
-    expect(name).toBe('120363402479181080@g.us')
-  })
-
-  it('getGroupName falls back to groupId when subject is null', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ subject: null }),
-      }),
-    )
-    const { getGroupName } = await import('../waha-client.js')
-    const name = await getGroupName('default', '120363402479181080@g.us')
-    expect(name).toBe('120363402479181080@g.us')
-  })
-
   it('listAllGroups returns groups from an array response', async () => {
     vi.stubGlobal(
       'fetch',

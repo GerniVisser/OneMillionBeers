@@ -4,9 +4,6 @@
   "private": true,
   "version": "0.0.1",
   "packageManager": "pnpm@10.32.1",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "build": "pnpm -r build",
     "build:shared": "pnpm --filter @omb/shared build",
@@ -43,7 +40,6 @@
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
     "concurrently": "^9.0.0",
-    "dotenv": "^17.3.1",
     "dotenv-cli": "^7.0.0",
     "eslint": "^9.0.0",
     "eslint-plugin-svelte": "^2.46.0",

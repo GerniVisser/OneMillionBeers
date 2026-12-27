@@ -1,5 +1,5 @@
 output "ec2_public_ip" {
-  description = "Elastic IP address of the EC2 instance — set as EC2_HOST in GitHub Secrets; DNS A record for onemillionbeers.co.za is managed by route53.tf"
+  description = "Elastic IP address of the EC2 instance — route53.tf points onemillionbeers.co.za at it"
   value       = aws_eip.app.public_ip
 }
 

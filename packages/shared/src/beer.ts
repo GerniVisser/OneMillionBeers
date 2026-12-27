@@ -3,20 +3,9 @@ import { UuidSchema, IsoDatetimeSchema } from './primitives.js'
 import { UserSummarySchema } from './user.js'
 import { GroupSummarySchema } from './group.js'
 
-export const BeerLogSchema = z.object({
-  id: UuidSchema,
-  userId: UuidSchema,
-  groupId: UuidSchema,
-  photoUrl: z.string().url(),
-  loggedAt: IsoDatetimeSchema,
-  createdAt: IsoDatetimeSchema,
-})
-export type BeerLog = z.infer<typeof BeerLogSchema>
-
 // POST /v1/internal/beer-log (Collector → Backend)
-// groupName included so group name stays current via upsert (no separate sync needed)
-// senderId is an opaque string — the collector hashes whatever identity the platform provides
-// pushName is optional for backward compatibility during rolling deploys
+// groupName is only used when the group is new; the group sync owns the real name
+// sourceGroupId and senderId are raw platform ids — the backend hashes them before storing
 export const BeerLogRequestSchema = z.object({
   sourceGroupId: z.string().min(1),
   groupName: z.string().min(1).max(512),

@@ -10,7 +10,6 @@ const mockForwardBeerLog = vi.fn()
 const mockForwardDeleteBeerLog = vi.fn()
 const mockForwardBeerLogReaction = vi.fn()
 const mockHandleSessionStatusChange = vi.fn()
-const mockGetGroupName = vi.fn()
 const mockSyncGroup = vi.fn()
 const mockGetGroupParticipants = vi.fn()
 
@@ -26,7 +25,6 @@ vi.mock('../session-monitor.js', () => ({
   handleSessionStatusChange: mockHandleSessionStatusChange,
 }))
 vi.mock('../waha-client.js', () => ({
-  getGroupName: mockGetGroupName,
   getGroupParticipants: mockGetGroupParticipants,
 }))
 vi.mock('../group-sync.js', () => ({ syncGroup: mockSyncGroup }))
@@ -88,10 +86,8 @@ describe('webhook', () => {
     mockForwardBeerLog.mockReset()
     mockForwardDeleteBeerLog.mockReset()
     mockHandleSessionStatusChange.mockReset()
-    mockGetGroupName.mockReset()
     mockSyncGroup.mockReset()
     mockSyncGroup.mockResolvedValue(undefined)
-    mockGetGroupName.mockResolvedValue('Beer Crew')
     mockUploadPhoto.mockResolvedValue(
       'https://s3.example.com/omb-bucket/photos/120363XXXX/MSGID123.jpg',
     )
@@ -245,30 +241,18 @@ describe('webhook', () => {
     expect(mockUploadPhoto).not.toHaveBeenCalled()
   })
 
-  it('ignores message with non-image mimetype', async () => {
-    const { handleWebhookEvent } = await import('../webhook.js')
-    const body = makeImagePayload()
-    ;(body.payload as Record<string, unknown>).media = {
-      mimetype: 'video/mp4',
-      url: 'http://waha:3000/api/files/fake',
-    }
-    await handleWebhookEvent(body, logger)
-    expect(mockUploadPhoto).not.toHaveBeenCalled()
-  })
-
   // WhatsApp re-encodes every photo message to JPEG, so anything else is not a
   // beer photo. Stickers arrive as image/webp and used to be logged as beers.
-  it('ignores a sticker (image/webp)', async () => {
-    mockImageFetch()
-    const { handleWebhookEvent } = await import('../webhook.js')
-    const body = makeImagePayload()
-    ;(body.payload as Record<string, unknown>).media = {
-      mimetype: 'image/webp',
-      url: 'http://waha:3000/api/files/sticker.webp',
-    }
-    await handleWebhookEvent(body, logger)
-    expect(mockUploadPhoto).not.toHaveBeenCalled()
-  })
+  it.each(['video/mp4', 'image/webp', 'image/png'])(
+    'ignores media of type %s',
+    async (mimetype) => {
+      mockImageFetch()
+      const { handleWebhookEvent } = await import('../webhook.js')
+      const media = { mimetype, url: 'http://waha:3000/api/files/fake' }
+      await handleWebhookEvent(makeImagePayload({ media }), logger)
+      expect(mockUploadPhoto).not.toHaveBeenCalled()
+    },
+  )
 
   it('ignores the HD copy of a photo sent as an HD dual upload', async () => {
     mockImageFetch()
@@ -292,18 +276,6 @@ describe('webhook', () => {
     )
     expect(mockUploadPhoto).not.toHaveBeenCalled()
     expect(mockForwardBeerLog).not.toHaveBeenCalled()
-  })
-
-  it('ignores a non-JPEG image', async () => {
-    mockImageFetch()
-    const { handleWebhookEvent } = await import('../webhook.js')
-    const body = makeImagePayload()
-    ;(body.payload as Record<string, unknown>).media = {
-      mimetype: 'image/png',
-      url: 'http://waha:3000/api/files/screenshot.png',
-    }
-    await handleWebhookEvent(body, logger)
-    expect(mockUploadPhoto).not.toHaveBeenCalled()
   })
 
   it('ignores private chat messages (chatId ends in @s.whatsapp.net)', async () => {

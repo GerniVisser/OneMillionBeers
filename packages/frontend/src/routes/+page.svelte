@@ -4,9 +4,9 @@
   import type { PageData } from './$types'
   import type {
     FeedItem,
-    GlobalActivityResponse,
-    GlobalHourlyResponse,
-    GlobalMonthlyResponse,
+    ActivityResponse,
+    HourlyResponse,
+    MonthlyResponse,
     GlobalCountriesResponse,
     GlobalHighlightsResponse,
   } from '@omb/shared'
@@ -57,9 +57,9 @@
   let stats = $state(untrack(() => data.stats))
   let beerOfTheWeek = $state(untrack(() => data.beerOfTheWeek))
   // Deferred chart data — populated after initial render (see onMount)
-  let activity = $state<GlobalActivityResponse>({ days: [] })
-  let hourly = $state<GlobalHourlyResponse>({ hours: [] })
-  let monthly = $state<GlobalMonthlyResponse>({ months: [] })
+  let activity = $state<ActivityResponse>({ days: [] })
+  let hourly = $state<HourlyResponse>({ hours: [] })
+  let monthly = $state<MonthlyResponse>({ months: [] })
   let countries = $state<GlobalCountriesResponse>([])
   let highlights = $state<GlobalHighlightsResponse>({ topGroups: [] })
   let loadingMore = $state(false)

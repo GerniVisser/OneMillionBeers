@@ -28,9 +28,7 @@ function publicUrlFor(key: string): string {
   return `${publicUrl}/${config.STORAGE_BUCKET}/${key}`
 }
 
-// Named by content, not by group: the URL is public and a group id can hold a phone number.
-export async function uploadGroupAvatar(buffer: Buffer): Promise<string> {
-  const key = `group-avatars/${createHash('sha256').update(buffer).digest('hex')}.jpg`
+export async function uploadPhoto(key: string, buffer: Buffer): Promise<string> {
   await client.send(
     new PutObjectCommand({
       Bucket: config.STORAGE_BUCKET,
@@ -43,18 +41,12 @@ export async function uploadGroupAvatar(buffer: Buffer): Promise<string> {
   return publicUrlFor(key)
 }
 
-export async function uploadPhoto(key: string, buffer: Buffer): Promise<string> {
-  await client.send(
-    new PutObjectCommand({
-      Bucket: config.STORAGE_BUCKET,
-      Key: key,
-      Body: buffer,
-      ContentType: 'image/jpeg',
-    }),
-    { abortSignal: AbortSignal.timeout(10_000) },
+// Named by content, not by group: the URL is public and a group id can hold a phone number.
+export async function uploadGroupAvatar(buffer: Buffer): Promise<string> {
+  return uploadPhoto(
+    `group-avatars/${createHash('sha256').update(buffer).digest('hex')}.jpg`,
+    buffer,
   )
-
-  return publicUrlFor(key)
 }
 
 export async function deletePhoto(key: string): Promise<void> {

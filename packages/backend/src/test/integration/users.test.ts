@@ -14,9 +14,9 @@ import {
   UserProfileResponseSchema,
   UserStatsResponseSchema,
   UserSearchResponseSchema,
-  UserActivityResponseSchema,
-  UserHourlyResponseSchema,
-  UserMonthlyResponseSchema,
+  ActivityResponseSchema,
+  HourlyResponseSchema,
+  MonthlyResponseSchema,
   FeedItemSchema,
   PaginatedResponseSchema,
 } from '@omb/shared'
@@ -251,14 +251,14 @@ describe('GET /v1/users/:userId/activity', () => {
     expect(res.statusCode).toBe(404)
   })
 
-  it('returns activity matching UserActivityResponseSchema', async () => {
+  it('returns activity matching ActivityResponseSchema', async () => {
     await seedBeerLog('act-user', '2024-06-01T12:00:00.000Z')
     const { slug } = await getUserSlugAndId()
 
     const res = await app.inject({ method: 'GET', url: `/v1/users/${slug}/activity` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = UserActivityResponseSchema.safeParse(res.json())
+    const parsed = ActivityResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
   })
 })
@@ -269,14 +269,14 @@ describe('GET /v1/users/:userId/hourly', () => {
     expect(res.statusCode).toBe(404)
   })
 
-  it('returns 24 hour buckets matching UserHourlyResponseSchema', async () => {
+  it('returns 24 hour buckets matching HourlyResponseSchema', async () => {
     await seedBeerLog('hourly-user', '2024-06-01T14:00:00.000Z')
     const { slug } = await getUserSlugAndId()
 
     const res = await app.inject({ method: 'GET', url: `/v1/users/${slug}/hourly` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = UserHourlyResponseSchema.safeParse(res.json())
+    const parsed = HourlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.hours).toHaveLength(24)
   })
@@ -288,14 +288,14 @@ describe('GET /v1/users/:userId/monthly', () => {
     expect(res.statusCode).toBe(404)
   })
 
-  it('returns monthly buckets matching UserMonthlyResponseSchema', async () => {
+  it('returns monthly buckets matching MonthlyResponseSchema', async () => {
     await seedBeerLog('monthly-user', '2024-06-01T12:00:00.000Z')
     const { slug } = await getUserSlugAndId()
 
     const res = await app.inject({ method: 'GET', url: `/v1/users/${slug}/monthly` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = UserMonthlyResponseSchema.safeParse(res.json())
+    const parsed = MonthlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.months.length).toBeGreaterThanOrEqual(1)
   })
