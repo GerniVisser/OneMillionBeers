@@ -1,4 +1,5 @@
-# Ubuntu 22.04 LTS — latest AMI in us-east-1
+# Ubuntu 22.04 LTS — latest AMI in us-east-1. Only used when the instance is first
+# created; see the lifecycle block on aws_instance.app.
 data "aws_ami" "ubuntu" {
   most_recent = true
   owners      = ["099720109477"] # Canonical
@@ -35,6 +36,13 @@ resource "aws_instance" "app" {
     http_endpoint               = "enabled"
     http_tokens                 = "required"
     http_put_response_hop_limit = 2
+  }
+
+  # Changing the AMI replaces the instance, and its root disk holds the WhatsApp
+  # pairing and the TLS certificates. Without this, any apply after Canonical
+  # publishes a new image would do that. Upgrade the OS deliberately instead.
+  lifecycle {
+    ignore_changes = [ami]
   }
 
   tags = { Name = "omb-app" }
