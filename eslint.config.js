@@ -24,6 +24,7 @@ export default [
     },
     rules: {
       ...sveltePlugin.configs.recommended.rules,
+      '@typescript-eslint/no-unused-vars': 'error',
     },
   },
 ]

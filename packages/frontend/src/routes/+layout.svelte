@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css'
   import { onMount } from 'svelte'
-  import { navigating } from '$app/stores'
+  import { navigating } from '$app/state'
   import { initSseConnection } from '$lib/sse.svelte'
   import Nav from '$lib/components/Nav.svelte'
 
@@ -10,13 +10,13 @@
   onMount(() => initSseConnection())
 </script>
 
-{#if $navigating}
+{#if navigating.to}
   <div class="nav-progress" aria-hidden="true"></div>
 {/if}
 
 <Nav />
 
-<main class="layout-main" class:loading={$navigating}>
+<main class="layout-main" class:loading={!!navigating.to}>
   {@render children()}
 </main>
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { page, navigating } from '$app/stores'
+  import { page, navigating } from '$app/state'
   import AboutModal from '$lib/components/AboutModal.svelte'
 
   const VISITED_KEY = 'omb:visited'
@@ -16,8 +16,8 @@
   })
 
   const isActive = (path: string) => {
-    if (path === '/') return $page.url.pathname === '/'
-    return $page.url.pathname.startsWith(path)
+    if (path === '/') return page.url.pathname === '/'
+    return page.url.pathname.startsWith(path)
   }
 
   function toggleMore() {
@@ -47,7 +47,7 @@
         href="/"
         class="sidebar-link"
         class:active={isActive('/')}
-        class:nav-loading={$navigating && isActive('/')}
+        class:nav-loading={!!navigating.to && isActive('/')}
       >
         <svg
           width="18"
@@ -71,7 +71,7 @@
         href="/groups"
         class="sidebar-link"
         class:active={isActive('/groups')}
-        class:nav-loading={$navigating && isActive('/groups')}
+        class:nav-loading={!!navigating.to && isActive('/groups')}
       >
         <svg
           width="18"
@@ -95,7 +95,7 @@
         href="/users"
         class="sidebar-link"
         class:active={isActive('/users')}
-        class:nav-loading={$navigating && isActive('/users')}
+        class:nav-loading={!!navigating.to && isActive('/users')}
       >
         <svg
           width="18"
@@ -118,7 +118,7 @@
       href="/join"
       class="join-cta"
       class:active={isActive('/join')}
-      class:nav-loading={$navigating && isActive('/join')}
+      class:nav-loading={!!navigating.to && isActive('/join')}
     >
       <span class="join-cta-text">Join a Group</span>
       <span class="join-cta-arrow">→</span>
@@ -175,7 +175,7 @@
     href="/"
     class="nav-item"
     class:active={isActive('/')}
-    class:nav-loading={$navigating && isActive('/')}
+    class:nav-loading={!!navigating.to && isActive('/')}
   >
     <svg
       width="19"
@@ -199,7 +199,7 @@
     href="/groups"
     class="nav-item"
     class:active={isActive('/groups')}
-    class:nav-loading={$navigating && isActive('/groups')}
+    class:nav-loading={!!navigating.to && isActive('/groups')}
   >
     <svg
       width="19"
@@ -223,7 +223,7 @@
     href="/join"
     class="nav-item nav-item--join"
     class:active={isActive('/join')}
-    class:nav-loading={$navigating && isActive('/join')}
+    class:nav-loading={!!navigating.to && isActive('/join')}
   >
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="10" fill="rgba(245, 158, 11, 0.55)" />
@@ -241,7 +241,7 @@
     href="/users"
     class="nav-item"
     class:active={isActive('/users')}
-    class:nav-loading={$navigating && isActive('/users')}
+    class:nav-loading={!!navigating.to && isActive('/users')}
   >
     <svg
       width="19"

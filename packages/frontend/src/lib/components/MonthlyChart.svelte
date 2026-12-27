@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
   import { onMount, onDestroy } from 'svelte'
   import type { MonthBucket } from '@omb/shared'
   import { chartTooltip, chartScaleColor, chartGridColor } from '$lib/chartTheme'
+  import { MONTH_NAMES } from '$lib/utils'
 
   let { months }: { months: MonthBucket[] } = $props()
 
@@ -11,25 +11,10 @@
 
   function formatMonth(m: string): string {
     const [year, month] = m.split('-')
-    const names = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ]
-    return `${names[parseInt(month, 10) - 1]} '${year.slice(2)}`
+    return `${MONTH_NAMES[parseInt(month, 10) - 1]} '${year.slice(2)}`
   }
 
   onMount(async () => {
-    if (!browser) return
     const {
       Chart,
       LineController,
@@ -112,8 +97,6 @@
   })
 </script>
 
-{#if browser}
-  <div style="position: relative; height: 220px;">
-    <canvas bind:this={canvas}></canvas>
-  </div>
-{/if}
+<div style="position: relative; height: 220px;">
+  <canvas bind:this={canvas}></canvas>
+</div>

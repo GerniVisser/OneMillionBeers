@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
   import { onMount, onDestroy } from 'svelte'
   import type { ActivityDay } from '@omb/shared'
   import { chartTooltip, chartScaleColor, chartGridColor } from '$lib/chartTheme'
@@ -32,7 +31,6 @@
   const counts = $derived(last30.map((d) => d.count))
 
   onMount(async () => {
-    if (!browser) return
     const { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip } =
       await import('chart.js')
     Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip)
@@ -95,8 +93,6 @@
   })
 </script>
 
-{#if browser}
-  <div style="position: relative; height: 200px;">
-    <canvas bind:this={canvas}></canvas>
-  </div>
-{/if}
+<div style="position: relative; height: 200px;">
+  <canvas bind:this={canvas}></canvas>
+</div>

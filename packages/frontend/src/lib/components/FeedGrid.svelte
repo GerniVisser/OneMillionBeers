@@ -17,7 +17,7 @@
 
 {#if loading}
   <div class="grid" aria-busy="true" aria-label="Loading feed">
-    {#each { length: 9 } as _, i}
+    {#each Array(9).keys() as i (i)}
       <div class="skeleton-card" style="animation-delay: {(i % 3) * 120}ms"></div>
     {/each}
   </div>

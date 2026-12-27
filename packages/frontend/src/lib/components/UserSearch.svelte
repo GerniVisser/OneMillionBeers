@@ -130,7 +130,7 @@
     loading = true
     open = true
     try {
-      const res = await searchUsers(fetch, term, 3)
+      const res = await searchUsers(fetch, term)
       results = res.results
       noResults = res.results.length === 0
     } catch {

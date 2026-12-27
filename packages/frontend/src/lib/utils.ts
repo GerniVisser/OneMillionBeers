@@ -1,5 +1,28 @@
 import type { ActivityDay, FeedItem, HourBucket, SseEvent } from '@omb/shared'
 
+export const MONTH_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+
+export type StatTile = {
+  label: string
+  value: string
+  note?: string | null
+  /** Colours the note: up is good news, down is plain. */
+  trend?: 'up' | 'down'
+}
+
 export interface WeekdayEntry {
   name: string
   count: number
@@ -17,13 +40,6 @@ export function timeAgo(iso: string): string {
   return `${days}d ago`
 }
 
-export function formatDate(dateStr: string): string {
-  return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
 export function getInitials(name: string): string {
   return name
     .split(/\s+/)
@@ -33,7 +49,7 @@ export function getInitials(name: string): string {
     .join('')
 }
 
-export function getWeekdayBreakdown(days: ActivityDay[]): WeekdayEntry[] {
+function getWeekdayBreakdown(days: ActivityDay[]): WeekdayEntry[] {
   const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
   const counts = new Array(7).fill(0)
   for (const d of days) {
@@ -53,26 +69,20 @@ function getWeekStart(): Date {
   return start
 }
 
-export function getThisWeekTotal(days: ActivityDay[]): number {
-  const weekStart = getWeekStart()
-  return days
-    .filter((d) => new Date(d.date + 'T12:00:00') >= weekStart)
-    .reduce((sum, d) => sum + d.count, 0)
-}
-
 export function getThisWeekBreakdown(days: ActivityDay[]): WeekdayEntry[] {
   const weekStart = getWeekStart()
   return getWeekdayBreakdown(days.filter((d) => new Date(d.date + 'T12:00:00') >= weekStart))
 }
 
+/** The busiest day; the earliest wins a tie. */
+export function getPeakWeekday(entries: WeekdayEntry[]): WeekdayEntry {
+  return entries.reduce((a, b) => (b.count > a.count ? b : a))
+}
+
 export function getPeakHour(hours: HourBucket[]): string | null {
   const max = hours.reduce((a, b) => (b.count > a.count ? b : a), { hour: -1, count: 0 })
   if (max.count === 0) return null
-  const h = max.hour
-  if (h === 0) return '12am'
-  if (h < 12) return `${h}am`
-  if (h === 12) return '12pm'
-  return `${h - 12}pm`
+  return formatHour(max.hour)
 }
 
 export function formatHour(h: number): string {
@@ -123,8 +133,19 @@ export function sumThisMonth(days: ActivityDay[]): number {
 }
 
 /** The last 7 days, and their % change on the 7 before (null when there is nothing to compare). */
-export function lastSevenDays(days: ActivityDay[]): { total: number; change: number | null } {
+function lastSevenDays(days: ActivityDay[]): { total: number; change: number | null } {
   const total = sumDays(days, 6, 0)
   const prev = sumDays(days, 13, 7)
   return { total, change: prev > 0 ? Math.round(((total - prev) / prev) * 100) : null }
+}
+
+export function lastSevenDaysTile(days: ActivityDay[]): StatTile {
+  const { total, change } = lastSevenDays(days)
+  const up = change !== null && change >= 0
+  return {
+    label: 'Last 7 days',
+    value: total.toLocaleString(),
+    note: change === null ? null : `${up ? '▲' : '▼'} ${Math.abs(change)}% vs week before`,
+    trend: up ? 'up' : 'down',
+  }
 }

@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
-  import { browser } from '$app/environment'
   import type { PageData } from './$types'
   import type {
     FeedItem,
@@ -22,7 +21,6 @@
     getBeerOfTheWeek,
     getGlobalHighlights,
   } from '$lib/api'
-  import { transformSseToFeedItem } from '$lib/utils'
   import HeroCard from '$lib/components/HeroCard.svelte'
   import FeedGrid from '$lib/components/FeedGrid.svelte'
   import BeerOfTheWeek from '$lib/components/BeerOfTheWeek.svelte'
@@ -30,7 +28,6 @@
   import TopList from '$lib/components/TopList.svelte'
   import StatTiles from '$lib/components/StatTiles.svelte'
   import BeerFlash from '$lib/components/BeerFlash.svelte'
-  import StatsStrip from '$lib/components/StatsStrip.svelte'
   import BeerLightbox from '$lib/components/BeerLightbox.svelte'
   import ContributionGraph from '$lib/components/ContributionGraph.svelte'
   import ActivityBarChart from '$lib/components/ActivityBarChart.svelte'
@@ -41,10 +38,12 @@
   import CountryFlag from '$lib/components/CountryFlag.svelte'
   import {
     getThisWeekBreakdown,
+    getPeakWeekday,
+    transformSseToFeedItem,
     getPeakHour,
     sumDays,
     sumThisMonth,
-    lastSevenDays,
+    lastSevenDaysTile,
   } from '$lib/utils'
 
   let { data }: { data: PageData } = $props()
@@ -63,7 +62,6 @@
   let countries = $state<GlobalCountriesResponse>([])
   let highlights = $state<GlobalHighlightsResponse>({ topGroups: [] })
   let loadingMore = $state(false)
-  let sessionCount = $state(0)
 
   // New effect triggers
   let flashCount = $state(0)
@@ -101,23 +99,12 @@
 
   // Derived stats from activity data — no extra endpoint needed
   const weekdayData = $derived(getThisWeekBreakdown(activity.days))
-  const peakWeekday = $derived(
-    weekdayData.reduce((a, b) => (b.count > a.count ? b : a), weekdayData[0]),
-  )
+  const peakWeekday = $derived(getPeakWeekday(weekdayData))
   const peakHour = $derived(getPeakHour(hourly.hours))
 
-  const week = $derived(lastSevenDays(activity.days))
   const tiles = $derived([
     { label: 'Today', value: sumDays(activity.days, 0, 0).toLocaleString() },
-    {
-      label: 'Last 7 days',
-      value: week.total.toLocaleString(),
-      note:
-        week.change === null
-          ? null
-          : `${week.change >= 0 ? '▲' : '▼'} ${Math.abs(week.change)}% vs week before`,
-      trend: week.change !== null && week.change >= 0 ? ('up' as const) : ('down' as const),
-    },
+    lastSevenDaysTile(activity.days),
     { label: 'This month', value: sumThisMonth(activity.days).toLocaleString() },
     { label: 'Countries', value: countries.length.toLocaleString() },
     { label: 'Peak hour', value: peakHour ?? '–' },
@@ -133,6 +120,17 @@
 
   let refetchTimer: ReturnType<typeof setTimeout> | null = null
   let beerOfTheWeekTimer: ReturnType<typeof setTimeout> | null = null
+
+  async function refreshStats() {
+    ;[stats, activity, hourly, monthly, countries, highlights] = await Promise.all([
+      getGlobalStats(fetch),
+      getGlobalActivity(fetch),
+      getGlobalHourly(fetch),
+      getGlobalMonthly(fetch),
+      getGlobalCountries(fetch),
+      getGlobalHighlights(fetch),
+    ])
+  }
 
   // A reaction anywhere can change which beer leads the week.
   function refetchBeerOfTheWeek() {
@@ -153,7 +151,7 @@
     // untrack: only lastEvent should be a reactive dependency.
     // Reads of feedItems, pendingItems, isNearTop etc. inside here must not
     // re-trigger this effect, or every scroll/state change reruns it with the
-    // same event, causing sessionCount/flashCount to increment on every scroll.
+    // same event, causing flashCount to increment on every scroll.
     untrack(() => {
       liveCount = event.count
 
@@ -165,7 +163,6 @@
         if (wasInFeed) feedOffset = Math.max(0, feedOffset - 1)
         if (event.id === beerOfTheWeek?.id) refetchBeerOfTheWeek()
       } else {
-        sessionCount += 1
         flashCount += 1
 
         if (event.latestBeer) {
@@ -192,23 +189,7 @@
 
       // Debounced aggregate refetch — runs for both additions and removals
       if (refetchTimer) clearTimeout(refetchTimer)
-      refetchTimer = setTimeout(async () => {
-        const [newStats, newActivity, newHourly, newMonthly, newCountries, newHl] =
-          await Promise.all([
-            getGlobalStats(fetch),
-            getGlobalActivity(fetch),
-            getGlobalHourly(fetch),
-            getGlobalMonthly(fetch),
-            getGlobalCountries(fetch),
-            getGlobalHighlights(fetch),
-          ])
-        stats = newStats
-        activity = newActivity
-        hourly = newHourly
-        monthly = newMonthly
-        countries = newCountries
-        highlights = newHl
-      }, 1500)
+      refetchTimer = setTimeout(refreshStats, 1500)
     })
   })
 
@@ -217,39 +198,18 @@
     // Reads getResyncCount() as the sole dependency; everything else is untracked.
     getResyncCount()
     untrack(async () => {
-      const [
-        countData,
-        feedData,
-        newStats,
-        newActivity,
-        newHourly,
-        newMonthly,
-        newCountries,
-        newBeerOfTheWeek,
-        newHighlights,
-      ] = await Promise.all([
+      const [countData, feedData, newBeerOfTheWeek] = await Promise.all([
         getGlobalCount(fetch),
-        getGlobalFeed(fetch, { limit: 20, offset: 0 }),
-        getGlobalStats(fetch),
-        getGlobalActivity(fetch),
-        getGlobalHourly(fetch),
-        getGlobalMonthly(fetch),
-        getGlobalCountries(fetch),
+        getGlobalFeed(fetch, { limit: 20 }),
         getBeerOfTheWeek(fetch),
-        getGlobalHighlights(fetch),
+        refreshStats(),
       ])
       liveCount = countData.count
       feedItems = feedData.items
       feedOffset = feedData.items.length
       feedTotal = feedData.total
       pendingItems = []
-      stats = newStats
-      activity = newActivity
-      hourly = newHourly
-      monthly = newMonthly
-      countries = newCountries
       beerOfTheWeek = newBeerOfTheWeek.beer
-      highlights = newHighlights
     })
   })
 
@@ -313,13 +273,12 @@
     if (loadingMore || !hasMore) return
     loadingMore = true
     try {
-      const res = await fetch(`/api/v1/global/feed?limit=20&offset=${feedOffset}`)
-      if (res.ok) {
-        const pageData = (await res.json()) as { items: FeedItem[]; total: number }
-        feedItems = [...feedItems, ...pageData.items]
-        feedOffset += pageData.items.length
-        feedTotal = pageData.total
-      }
+      const page = await getGlobalFeed(fetch, { limit: 20, offset: feedOffset })
+      feedItems = [...feedItems, ...page.items]
+      feedOffset += page.items.length
+      feedTotal = page.total
+    } catch {
+      // Scrolling back to the end tries again.
     } finally {
       loadingMore = false
     }
@@ -353,7 +312,7 @@
 <div class="page">
   <!-- Hero section — full progress card at top of page -->
   <div class="hero-wrap">
-    <HeroCard count={liveCount} {sessionCount} {flashCount} {stats} />
+    <HeroCard count={liveCount} {flashCount} {stats} />
   </div>
 
   <!-- Tab bar -->
@@ -483,13 +442,6 @@
             <h3 class="chart-title">Activity — Past Year</h3>
             {#if activity.days.length > 0}
               <ContributionGraph days={activity.days} />
-              <div class="heatmap-legend">
-                <span class="legend-label">Less</span>
-                {#each ['#2a1e0e', '#5c3d1a', '#d97706', '#f59e0b', '#fbbf24'] as c}
-                  <span class="legend-swatch" style="background:{c};"></span>
-                {/each}
-                <span class="legend-label">More</span>
-              </div>
             {:else}
               <p class="empty-msg">No activity data yet.</p>
             {/if}
@@ -498,9 +450,9 @@
           <!-- Last 30 days bar chart -->
           <div class="chart-card">
             <h3 class="chart-title">Daily Activity — Last 30 Days</h3>
-            {#if browser && activity.days.length > 0}
+            {#if activity.days.length > 0}
               <ActivityBarChart days={activity.days} />
-            {:else if activity.days.length === 0}
+            {:else}
               <p class="empty-msg">No activity data yet.</p>
             {/if}
           </div>
@@ -511,7 +463,7 @@
               <h3 class="chart-title">
                 When Does the World Drink?{peakHour ? ` · Peak: ${peakHour}` : ''}
               </h3>
-              {#if browser && hourly.hours.some((h) => h.count > 0)}
+              {#if hourly.hours.some((h) => h.count > 0)}
                 <HourlyChart hours={hourly.hours} />
               {:else}
                 <p class="empty-msg">No data yet.</p>
@@ -520,9 +472,7 @@
 
             <div class="chart-card">
               <h3 class="chart-title">
-                This Week by Day{peakWeekday && peakWeekday.count > 0
-                  ? ` · ${peakWeekday.name}`
-                  : ''}
+                This Week by Day{peakWeekday.count > 0 ? ` · ${peakWeekday.name}` : ''}
               </h3>
               {#if weekdayData.some((d) => d.count > 0)}
                 <WeekdayBars days={weekdayData} peakDay={peakWeekday} />
@@ -539,9 +489,9 @@
           <!-- Monthly trend line chart -->
           <div class="chart-card">
             <h3 class="chart-title">Monthly Trend</h3>
-            {#if browser && monthly.months.length > 0}
+            {#if monthly.months.length > 0}
               <MonthlyChart months={monthly.months} />
-            {:else if monthly.months.length === 0}
+            {:else}
               <p class="empty-msg">Not enough data yet.</p>
             {/if}
           </div>
@@ -878,28 +828,6 @@
     text-transform: uppercase;
     color: var(--color-text-muted);
     margin-bottom: 0.85rem;
-  }
-
-  /* ── Heatmap legend ─────────────────────────────── */
-  .heatmap-legend {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    margin-top: 0.6rem;
-    justify-content: flex-end;
-  }
-
-  .legend-label {
-    color: var(--color-text-muted);
-    font-size: 0.65rem;
-    margin: 0 2px;
-  }
-
-  .legend-swatch {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
   }
 
   /* ── Charts pair (stacked → 2-col at 768px) ─────── */

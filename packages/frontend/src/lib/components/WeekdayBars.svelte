@@ -6,7 +6,7 @@
     peakDay,
   }: {
     days: WeekdayEntry[]
-    peakDay: WeekdayEntry | undefined
+    peakDay: WeekdayEntry
   } = $props()
 </script>
 

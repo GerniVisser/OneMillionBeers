@@ -1,11 +1,5 @@
 <script lang="ts">
-  export type StatTile = {
-    label: string
-    value: string
-    note?: string | null
-    /** Colours the note: up is good news, down is plain. */
-    trend?: 'up' | 'down'
-  }
+  import type { StatTile } from '$lib/utils'
 
   let { tiles }: { tiles: StatTile[] } = $props()
 </script>
