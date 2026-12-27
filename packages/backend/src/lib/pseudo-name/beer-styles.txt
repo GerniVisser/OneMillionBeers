@@ -14,3 +14,15 @@ Kolsch
 Wit
 Tripel
 Dubbel
+Helles
+Marzen
+Altbier
+Gueuze
+Lambic
+Kriek
+Quad
+Radler
+Pils
+Shandy
+Gruit
+Sahti
