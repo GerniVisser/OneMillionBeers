@@ -48,7 +48,7 @@ All wordlists live in `packages/backend/src/lib/pseudo-name/`:
 
 ## The pool table
 
-`pseudo_name_pool` is a plain table with a single `TEXT PRIMARY KEY` column. Each name exists once. When a user is created, one row is deleted and the name is theirs permanently. There is no way for a name to be reused — it is gone from the pool the moment it is claimed.
+`pseudo_name_pool` is a plain table with a single `TEXT PRIMARY KEY` column. Each name exists once. When a user is created, one row is deleted and the name is theirs permanently. A name is gone from the pool the moment it is claimed, and nothing returns it.
 
 Two DB functions manage the pool:
 
@@ -107,7 +107,7 @@ To see how many names are left:
 SELECT COUNT(*) FROM pseudo_name_pool;
 ```
 
-When it runs low, follow Option 1 above.
+Every new user takes a name, including people who only react, and nothing warns when the pool runs low. When it does, follow Option 1 above.
 
 ---
 

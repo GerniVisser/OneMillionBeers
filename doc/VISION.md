@@ -1,7 +1,5 @@
 # OneMillionBeers — Product Vision
 
-> Last updated: 2026-03-16
-
 ---
 
 ## 1. Elevator Pitch
@@ -51,43 +49,57 @@ This shared mission is the heartbeat of the platform. It makes logging a beer fe
 
 ## 5. Key Features
 
-### Global Dashboard (`onemillionbeers.app`)
+This section describes what is live today. Planned items are listed at the end.
 
-- Live counter — current global beer total with progress toward 1,000,000
-- Live feed of the most recent beer photos from around the world
-- Global leaderboard — top contributors this week and all time
-- Country leaderboard
+### Home (`onemillionbeers.co.za`)
 
-### Group Page (`onemillionbeers.app/g/[slug]`)
+- Live counter with progress toward 1,000,000 and a banner when a milestone is crossed
+- **Feed:** beer photos from every group as they arrive, and the beer of the week, chosen by reactions
+- **Stats:** a projected finish date at the current pace, activity over time, when the world drinks, top groups
+- **Map:** beers by country, with a country leaderboard
 
-Every connected WhatsApp group gets a public page showing:
+### Group page (`/groups/[slug]`)
 
-- Total beers logged and progress toward a group goal
-- Leaderboard ranked by beers logged
-- Scrollable photo feed of every beer the group has logged
-- Contribution graph showing group activity over time (GitHub-style heatmap)
+- **Feed:** every beer the group has logged
+- **Stats:** pace toward the group's next milestone, totals, activity heatmap, time-of-day and monthly charts
+- **Leaderboard:** everyone who has posted, ranked by beers logged
 
-### Personal Profile (`onemillionbeers.app/u/[slug]`)
+### Personal profile (`/users/[slug]`)
 
-Each participant gets a profile page showing:
+- **Feed:** every beer the person has logged
+- **Stats:** totals, current and longest streak, favourite hour, activity over time
+- Ranks and achievement badges earned by logging beers
 
-- Total beers logged — all time, this month, this year
-- Current streak and longest streak
-- Favourite day and time to drink
-- Personal contribution to the global count
+### Joining and finding
 
-### Beer Logging
+- **Join page (`/join`):** groups that are open to newcomers, with a QR code and invite link for each
+- **Groups (`/groups`)** and **profile search (`/users`)**, by phone number or beer name
+
+### Beer logging
 
 - Triggered entirely by posting a photo in a connected WhatsApp group
 - No commands, no keywords, no confirmation messages from the bot
-- The bot is invisible in the group
+- Emoji reactions to a beer in WhatsApp show up on the site
+- Deleting the WhatsApp message for everyone removes the beer
+
+### Not built yet
+
+- A global leaderboard of people on the site, and a weekly one
+- Deleting your own beers or profile from the website
+- A goal that a group sets for itself; milestones are fixed
+- An admin interface. Opening a group for joining or hiding one is done in the database
 
 ---
 
 ## 6. Identity and Privacy
 
-- Users are identified by their WhatsApp phone number — it is **never publicly displayed** and never stored (only a keyed hash is)
-- Users can delete their own beer logs at any time via the website
+- People appear under a random beer-themed name, never their real name or phone number
+- Phone numbers are never displayed and never stored; only a keyed hash is
+- Anyone who already knows a number can use it to find that person's profile
+- Photos, and everything else on the site, are public
+- People can remove a beer by deleting its WhatsApp message for everyone
+
+[`ARCHITECTURE.md`](ARCHITECTURE.md#identity-and-privacy) lists exactly what is stored.
 
 ---
 

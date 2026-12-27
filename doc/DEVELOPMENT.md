@@ -7,6 +7,7 @@ Never duplicate values into docs — read the file that owns them:
 | What            | Where                                             |
 | --------------- | ------------------------------------------------- |
 | Env vars        | `.env.example` / `.env.local.example`             |
+| Env validation  | `packages/*/src/config.ts`                        |
 | Port numbers    | `docker-compose.local.yml` / `docker-compose.yml` |
 | Node version    | `.nvmrc`                                          |
 | Package scripts | root `package.json`                               |
@@ -15,6 +16,7 @@ Never duplicate values into docs — read the file that owns them:
 | DB schema       | `db/migrations/`                                  |
 | Shared types    | `packages/shared/src/`                            |
 | nginx config    | `packages/gateway/`                               |
+| Infrastructure  | `infra/`                                          |
 
 ---
 
@@ -23,38 +25,81 @@ Never duplicate values into docs — read the file that owns them:
 | Package                       | Name                      | What it is                                                            | What it is not                                                                 |
 | ----------------------------- | ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `packages/backend`            | `@omb/backend`            | Fastify REST API, all business logic, PostgreSQL                      | No image handling, no WhatsApp connection                                      |
-| `packages/collector-core`     | `@omb/collector-core`     | S3 photo upload, backend forwarding, shared Zod env config            | No platform SDK, no entry point — consumed as a library by collector services  |
+| `packages/collector-core`     | `@omb/collector-core`     | S3 photo upload, CDN purge, backend forwarding, shared Zod env config | No platform SDK, no entry point — consumed as a library by collector services  |
 | `packages/collector-whatsapp` | `@omb/collector-whatsapp` | WAHA webhook server (Fastify), photo handler, entry point, Dockerfile | No business logic, no database access                                          |
 | `packages/frontend`           | `@omb/frontend`           | SvelteKit SSR dashboard                                               | No business logic — thin display layer only                                    |
-| `packages/gateway`            | —                         | nginx Dockerfiles and nginx configs                                   | Not a JS package — excluded from `pnpm -r` commands                            |
+| `packages/gateway`            | —                         | nginx Dockerfile and configs                                          | Not a JS package — excluded from `pnpm -r` commands                            |
 | `packages/shared`             | `@omb/shared`             | Zod schemas and inferred TypeScript types                             | No runtime deps — consumed via workspace protocol, not published to a registry |
 
 ---
 
 ## Local development modes
 
-**Hybrid (recommended):** Infrastructure (postgres, minio, WAHA) runs in Docker; backend, frontend, and shared watcher run on the host for native hot reload. Copy `.env.local.example` to `.env.local` on first run. See root `package.json` scripts for the exact commands (`pnpm infra:up`, `pnpm local`).
+### Hybrid (recommended)
 
-**Full Docker:** All services run in Docker — an exact-parity replica of the production topology. Useful for testing nginx config or verifying the full stack before merging. See `docker-compose.dev.yml`.
+PostgreSQL, MinIO and WAHA run in Docker; the backend, frontend, collector and shared watcher run on the host with hot reload.
+
+First run:
+
+```bash
+pnpm install
+cp .env.local.example .env.local
+pnpm build
+```
+
+`pnpm build` matters: `pnpm local` builds only `@omb/shared`, and the collector also needs a built `@omb/collector-core`.
+
+```bash
+pnpm infra:up
+```
+
+That stays in the foreground. In another terminal:
+
+```bash
+pnpm db:migrate:build
+pnpm db:migrate
+pnpm db:seed
+```
+
+`db:seed` is optional. It **clears all beers, users and groups** before inserting fake ones, and downloads sample photos from the internet.
+
+```bash
+pnpm local
+```
+
+| Address                         | What                                         |
+| ------------------------------- | -------------------------------------------- |
+| http://localhost:3001           | Frontend. Vite proxies `/api` to the backend |
+| http://localhost:3000/docs      | Swagger UI on the backend                    |
+| http://localhost:3100/dashboard | WAHA dashboard, for pairing a number         |
+| http://localhost:9001           | MinIO console                                |
+
+**Logging real beers locally:** pair a number in the WAHA dashboard. WAHA runs on the host network so that it can reach the collector on port 8080, which on Docker Desktop requires host networking to be enabled. Do not pair the production number here. If WAHA generates its own dashboard login, it prints it to its logs (`pnpm infra:logs`).
+
+### Full Docker
+
+`pnpm infra:dev:build` builds and runs nginx, the backend, the frontend, PostgreSQL and MinIO from `docker-compose.dev.yml`, served at http://localhost. Use it to test nginx config and the images. It has **no WAHA or collector**, so it cannot ingest beers.
+
+It does not run migrations, and its PostgreSQL port is not published, so `pnpm db:migrate` cannot reach it. It does share its database volume with the hybrid setup: migrate there first, stop it with `pnpm infra:down`, then start this one. Do not run both at once.
 
 ---
 
 ## Non-obvious behaviors
 
-**Database migrations** use Flyway via Docker. Migration files live in `db/migrations/` following Flyway naming convention (`V{n}__{description}.sql`).
+**Database migrations** use Flyway via Docker. Migration files live in `db/migrations/` following Flyway naming convention (`V{n}__{description}.sql`). Never edit one that has been deployed; Flyway checks their checksums.
 
-- **Local:** run `pnpm db:migrate:build` once (or after adding new migration files) to build the local Flyway image, then `pnpm db:migrate` to apply pending migrations. This calls `scripts/dev-db-migrate.sh`, which handles both Docker-networked and host Postgres.
-- **Production:** `deploy.yml` runs `scripts/prod-db-migrate.sh` automatically via the Flyway container image before bringing up new containers. Migrations are never applied manually to prod.
+- **Local:** the migrations are baked into the image, so rerun `pnpm db:migrate:build` after adding one, then `pnpm db:migrate`.
+- **Production:** `deploy.yml` runs `scripts/prod-db-migrate.sh` before starting the new containers. Migrations are never applied manually to prod. The old containers are still serving while a migration runs, so it must not break the code that is live. When dropping something, ship the code that stops using it first (`V17` and `V18` are an example).
 
-**Hot reload chain:** Edit `packages/shared/src/` → `tsc --watch` recompiles to `dist/` → `tsx watch` detects the output change → backend restarts automatically. This means shared changes propagate without manual restarts.
+**Hot reload chain:** Edit `packages/shared/src/` → `tsc --watch` recompiles to `dist/` → `tsx watch` detects the output change → backend restarts automatically. This means shared changes propagate without manual restarts. `@omb/collector-core` is not watched: after editing it, run `pnpm --filter @omb/collector-core build`.
 
-**Zod env validation on startup:** Both services validate all required env vars via Zod before doing anything else. The process exits immediately if any are missing or wrongly typed — fail fast, not at runtime.
+**Zod env validation on startup:** The backend and the collector validate all required env vars via Zod before doing anything else. The process exits immediately if any are missing or wrongly typed — fail fast, not at runtime.
 
 **The internal API needs a shared secret locally too.** `INTERNAL_API_TOKEN` is required by both `@omb/backend` and every collector, must be identical for both, and must be at least 32 characters. `.env.local.example` ships a fixed development value; production uses a random one from SSM Parameter Store. Without it the backend exits at startup, and with a mismatch every beer log is rejected with 401.
 
-**`IDENTITY_HASH_KEY` is required by the backend and the seed script.** It keys the hashes that stand in for phone numbers (`doc/ARCHITECTURE.md`, Identity hashing). Changing it locally orphans the users already in your database.
+**`IDENTITY_HASH_KEY` is required by the backend and the seed script.** It keys the [hashes that stand in for phone numbers](ARCHITECTURE.md#identity-hashing). Changing it locally orphans the users already in your database.
 
-**Git hooks registration:** `pnpm install` registers the pre-commit hook through the root `prepare` script. If it is missing, run `pnpm exec simple-git-hooks`.
+**Git hooks** are registered by `pnpm install`. The pre-commit hook runs ESLint and Prettier on staged files.
 
 **`@omb/shared` consumption:** Other packages consume `@omb/shared` via the workspace protocol (`workspace:*`). It is not published to any registry. All Dockerfiles that consume it use the repo root as the build context.
 
@@ -62,7 +107,7 @@ Never duplicate values into docs — read the file that owns them:
 
 ## Testing
 
-Vitest is the test runner for all packages. Each package has its own `vitest.config.ts`.
+Vitest is the test runner. The backend, frontend and both collector packages each have their own `vitest.config.ts`; `@omb/shared` has no tests. On a fresh clone run `pnpm build` first, because packages import each other's compiled output.
 
 **Testcontainers requires Docker running** — integration tests spin up a real PostgreSQL container. This works by default on GitHub Actions. Run `pnpm -r test` locally with Docker running.
 
@@ -79,7 +124,7 @@ Vitest is the test runner for all packages. Each package has its own `vitest.con
 ## Docker conventions
 
 - Multi-stage builds: a `builder` stage compiles TypeScript; the production stage copies only compiled JS and production dependencies
-- Production stage runs as a non-root user
+- Containers run as root; no image sets a `USER`
 - Images are never tagged `latest` — always tagged with the git SHA
 - `package.json` and `pnpm-lock.yaml` are copied before source to maximise layer caching
 - `@omb/shared` is not containerised — compiled and consumed at build time
@@ -149,9 +194,7 @@ Examples: `feat/beer-count-endpoint`, `fix/s3-upload-retry`, `chore/update-vites
 
 ### Deployment trigger
 
-Every merge to `main` triggers a production deploy automatically:
-
-There is no manual deploy step. Keeping `main` green is the team's highest-priority shared obligation.
+Every merge to `main` triggers a production deploy automatically once CI passes. There is no manual deploy step. Keeping `main` green is the team's highest-priority shared obligation.
 
 ---
 
@@ -159,5 +202,8 @@ There is no manual deploy step. Keeping `main` green is the team's highest-prior
 
 - CI (`ci.yml`) runs on every push and pull request: typecheck → lint → format check → full test suite (including Testcontainers integration tests)
 - Deploy (`deploy.yml`) only runs after CI passes on push to `main`
+- The Flyway image and the production images are first built during the deploy, so a broken Dockerfile passes CI
 - Images are built for `backend`, `collector-whatsapp`, `frontend`, `gateway`, and `flyway`; pushed to GitHub Container Registry tagged with the git SHA
-- Deploy pulls images, runs Flyway migrations against the production DB, restarts containers, and confirms successful start via health check endpoints before the workflow succeeds
+- Deploy pulls images, runs Flyway migrations against the production DB, starts the new containers, and checks the public health endpoints. A failed health check fails the workflow but does not roll back
+
+See [`INFRA.md`](INFRA.md#deploys) for how the deploy reaches the server.

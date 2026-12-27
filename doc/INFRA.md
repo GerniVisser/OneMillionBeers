@@ -1,302 +1,325 @@
-# Infrastructure — OneMillionBeers MVP
+# Infrastructure — OneMillionBeers
 
 ## Overview
 
-Single EC2 instance running Docker Compose (backend + frontend + collector + gateway/nginx) with managed RDS PostgreSQL and S3 for photo storage. No ECS, no EKS, no ALB — Docker Compose on EC2 preserves the existing deploy pipeline with minimal change.
+One EC2 instance runs every container with Docker Compose. PostgreSQL is managed by RDS, photos live in S3 behind CloudFront, and everything is defined in Terraform (`infra/`). No ECS, no EKS, no load balancer: the scale does not call for them.
 
 **AWS region:** `us-east-1`
-**Terraform state:** Remote S3 + DynamoDB locking
+**Terraform state:** S3 with DynamoDB locking
 
 ---
 
 ## Architecture
 
-### Network — Custom VPC
+### Network
 
 ```
 VPC: 10.0.0.0/16
-  ├── Public subnet A   10.0.1.0/24  (us-east-1a)  — EC2, nginx
-  ├── Private subnet A  10.0.2.0/24  (us-east-1a)  — RDS primary
+  ├── Public subnet A   10.0.1.0/24  (us-east-1a)  — EC2
+  ├── Private subnet A  10.0.2.0/24  (us-east-1a)  — RDS
   └── Private subnet B  10.0.3.0/24  (us-east-1b)  — RDS subnet group (AWS requires ≥2 AZs)
 
-Internet Gateway → attached to VPC
-Route table (public):  0.0.0.0/0 → IGW
+Route table (public):  0.0.0.0/0 → Internet Gateway
 Route table (private): local only (no NAT Gateway — saves ~$32/mo)
 ```
 
-No NAT Gateway. EC2 is in the public subnet with its own internet route. RDS never needs outbound internet access.
+RDS never needs outbound internet access.
 
-### Compute — EC2 t3.small
+### Compute — EC2
 
-| Property             | Value                                                        |
-| -------------------- | ------------------------------------------------------------ |
-| AMI                  | Ubuntu 22.04 LTS                                             |
-| Instance type        | t3.small (2 vCPU, 2 GB RAM)                                  |
-| Storage              | 30 GB gp3 root volume                                        |
-| Elastic IP           | Attached (free while attached; stable DNS target)            |
-| IAM Instance Profile | `omb-ec2-role` — grants S3 access without static credentials |
-| IMDSv2               | Enforced (prevents SSRF-via-metadata attacks)                |
+| Property             | Value                                                                 |
+| -------------------- | --------------------------------------------------------------------- |
+| AMI                  | Ubuntu 22.04 LTS                                                      |
+| Instance type        | t3.small (2 vCPU, 2 GB RAM)                                           |
+| Storage              | 30 GB gp3 root volume, encrypted                                      |
+| Elastic IP           | Stable DNS target                                                     |
+| IAM instance profile | `omb-ec2-profile` — AWS access without static credentials             |
+| IMDSv2               | Enforced, with hop limit 2 so that containers can use the IAM profile |
+| SSH key pair         | None. Shell access is through SSM                                     |
 
-All four services (backend, frontend, collector, gateway/nginx) run here via Docker Compose. Let's Encrypt via Certbot sidecar — no ALB/ACM required.
+### Containers
+
+Defined in `docker-compose.yml`. All but certbot restart automatically.
+
+| Service              | Role                                               | Memory limit |
+| -------------------- | -------------------------------------------------- | ------------ |
+| `nginx`              | TLS and routing. The only one with published ports | 128 MB       |
+| `backend`            | API                                                | 256 MB       |
+| `frontend`           | Website                                            | 256 MB       |
+| `collector-whatsapp` | WhatsApp events to beers                           | 256 MB       |
+| `waha`               | WhatsApp connection                                | 640 MB       |
+| `tailscale`          | Private operator access to the WAHA dashboard      | 96 MB        |
+| `certbot`            | Certificate issue and renewal, run on demand       | —            |
+
+The limits exist because an unbounded WAHA once took the whole host down. They add up to about 1.6 GB of the host's 2 GB, so there is little room to raise one.
+
+State that exists only on this host, in Docker volumes: `waha-sessions` (WhatsApp pairings), `tailscale-state` (its network identity) and `certbot-certs`. Nothing backs these up; all can be recreated by hand.
 
 ### Database — RDS PostgreSQL 16
 
-| Property           | Value                                         |
-| ------------------ | --------------------------------------------- |
-| Engine             | PostgreSQL 16                                 |
-| Instance class     | db.t4g.micro (Graviton ARM, ~$12.42/mo)       |
-| Deployment         | Single-AZ (us-east-1a)                        |
-| Storage            | 20 GB gp2, autoscale up to 100 GB             |
-| Public access      | No                                            |
-| Encryption at rest | Enabled (default)                             |
-| Automated backups  | 7-day retention (point-in-time recovery)      |
-| SSL                | Required (`?sslmode=require` in DATABASE_URL) |
+| Property            | Value                                           |
+| ------------------- | ----------------------------------------------- |
+| Instance class      | db.t4g.micro (1 GB RAM)                         |
+| Deployment          | Single-AZ (us-east-1a)                          |
+| Storage             | 20 GB gp2, autoscale up to 100 GB, encrypted    |
+| Public access       | No. Port 5432 is open to the EC2 security group |
+| Automated backups   | 7-day retention (point-in-time recovery)        |
+| Deletion protection | On                                              |
+| SSL                 | Used by the backend, verified against AWS's CA  |
 
-Access: security group allows port 5432 from EC2 security group only.
+### Object storage — S3
 
-### Object Storage — S3
+| Bucket                        | Holds                                         | Access                                                   |
+| ----------------------------- | --------------------------------------------- | -------------------------------------------------------- |
+| `onemillionbeers-photos-prod` | `photos/` and `group-avatars/`                | Public read. Written and deleted by the instance profile |
+| `onemillionbeers-deploy-prod` | `docker-compose.yml` and the migration script | Private. Written by the deploy, read by the instance     |
 
-| Property     | Value                                                                                    |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| Bucket       | `onemillionbeers-photos-prod`                                                            |
-| Public read  | Yes — bucket policy grants `s3:GetObject` to `*` (photos are served by URL)              |
-| Write access | EC2 IAM instance profile only — no static credentials                                    |
-| Versioning   | Disabled (photos are immutable)                                                          |
-| CORS         | GET allowed from `https://onemillionbeers.co.za` and `https://www.onemillionbeers.co.za` |
+Neither is versioned, so a deleted photo cannot be recovered.
 
 ### Photo CDN — CloudFront
 
-`img.onemillionbeers.co.za` is a CloudFront distribution in front of the photos bucket (`infra/cdn.tf`).
+`img.onemillionbeers.co.za` is a CloudFront distribution in front of the photos bucket (`infra/cdn.tf`). New photo URLs point at it.
 
-| Property       | Value                                                                             |
-| -------------- | --------------------------------------------------------------------------------- |
-| Photos         | Edge copy kept 30 days, browser copy 1 day                                        |
-| Group avatars  | Edge and browser copy kept 1 hour — the object is overwritten on every group sync |
-| Revoked photos | Collector deletes the S3 object, then invalidates the path on the distribution    |
-| Bucket access  | Still public — rows logged before the CDN hold direct S3 URLs                     |
+| Property       | Value                                                                          |
+| -------------- | ------------------------------------------------------------------------------ |
+| Photos         | Edge copy kept 30 days, browser copy 1 day                                     |
+| Group avatars  | Edge and browser copy kept 1 hour. A changed avatar gets a new URL             |
+| Revoked photos | Collector deletes the S3 object, then invalidates the path on the distribution |
+| Bucket access  | Still public — rows logged before the CDN hold direct S3 URLs                  |
 
-The collector uses the CDN only when these SSM parameters exist; without them it behaves as before:
+The collector uses the CDN only when these SSM parameters exist:
 
-| Parameter                          | Effect                                         |
-| ---------------------------------- | ---------------------------------------------- |
-| `/omb/STORAGE_CDN_DISTRIBUTION_ID` | Photo deletes also invalidate the edge copy    |
-| `/omb/STORAGE_CDN_URL`             | New photo and avatar URLs are built on the CDN |
+| Parameter                          | Value                               | Effect                                         |
+| ---------------------------------- | ----------------------------------- | ---------------------------------------------- |
+| `/omb/STORAGE_CDN_DISTRIBUTION_ID` | `cdn_distribution_id` output        | Photo deletes also invalidate the edge copy    |
+| `/omb/STORAGE_CDN_URL`             | `https://img.onemillionbeers.co.za` | New photo and avatar URLs are built on the CDN |
 
-Rollout order:
+When setting it up again, create the distribution ID first and the URL second, each followed by a deploy, so that no photo is served from the CDN before deletes can purge it.
 
-1. Apply the CDN resources only — an untargeted apply is not safe on this stack:
+To stop using the CDN, delete `/omb/STORAGE_CDN_URL` and deploy. Rows already written with CDN URLs keep working only while the distribution exists.
 
-   ```bash
-   terraform apply \
-     -target=aws_cloudfront_distribution.photos \
-     -target=aws_route53_record.cdn \
-     -target=aws_iam_policy.s3_photos
-   ```
+### DNS and email
 
-2. Check that an existing photo loads from `https://img.onemillionbeers.co.za/photos/...`.
-3. Create `/omb/STORAGE_CDN_DISTRIBUTION_ID` from the `cdn_distribution_id` output and deploy.
-4. Create `/omb/STORAGE_CDN_URL` (`https://img.onemillionbeers.co.za`) and deploy. Revoke a test photo and confirm both the S3 and the CDN URL stop serving it.
+Route 53 holds the zone, which was created outside Terraform; its records are in `route53.tf`. `www` redirects to the apex.
 
-To roll back, delete `/omb/STORAGE_CDN_URL` and deploy. Rows already written with CDN URLs keep working while the distribution exists.
+`ses.tf` sets up an SES sending identity for the domain, but nothing sends email through it today. Alarm emails go through SNS.
 
-### Security Groups
+### Security groups
 
-**sg-ec2-omb**
+| Group     | Inbound                  | Outbound                                                       |
+| --------- | ------------------------ | -------------------------------------------------------------- |
+| `ec2-omb` | 80 and 443 from anywhere | All: image pulls, AWS APIs, WhatsApp, Tailscale, Let's Encrypt |
+| `rds-omb` | 5432 from `ec2-omb`      | None                                                           |
 
-| Direction | Port | Source               | Reason                                  |
-| --------- | ---- | -------------------- | --------------------------------------- |
-| Inbound   | 80   | 0.0.0.0/0            | HTTP → HTTPS redirect                   |
-| Inbound   | 443  | 0.0.0.0/0            | Public HTTPS                            |
-| Inbound   | 22   | GitHub Actions CIDRs | Deploy pipeline SSH                     |
-| Outbound  | all  | 0.0.0.0/0            | GHCR pulls, Let's Encrypt, S3, WhatsApp |
-
-**Operator shell access: AWS SSM Session Manager**
-No inbound port 22 for operators. SSM Session Manager provides shell access via AWS API (outbound HTTPS from EC2). Requires `AmazonSSMManagedInstanceCore` policy on EC2 role and AWS CLI + Session Manager plugin installed locally.
-
-**sg-rds-omb**
-
-| Direction | Port | Source     | Reason                  |
-| --------- | ---- | ---------- | ----------------------- |
-| Inbound   | 5432 | sg-ec2-omb | Backend connects to RDS |
-| Outbound  | —    | —          | None                    |
+There is no inbound SSH. Operators and deploys use SSM, which works over the instance's own outbound connection.
 
 ### IAM
 
-**Role: `omb-ec2-role`** (EC2 instance profile)
+**`omb-ec2-role`** (the instance, and through it every container):
 
-- `s3:PutObject` on `arn:aws:s3:::onemillionbeers-photos-prod/*`
-- `s3:GetObject` on `arn:aws:s3:::onemillionbeers-photos-prod/*`
-- `s3:ListBucket` on `arn:aws:s3:::onemillionbeers-photos-prod`
-- `AmazonSSMManagedInstanceCore` managed policy (SSM Session Manager)
+- Photos bucket: read, write, delete, list
+- CloudFront: create invalidations on the photo distribution
+- Deploy bucket: read, list
+- SSM Parameter Store: read `/omb/*`
+- CloudWatch Logs: write `/omb/*`
+- `AmazonSSMManagedInstanceCore`, for Session Manager and Run Command
 
-No IAM user for GitHub Actions — images go to GHCR (not ECR), EC2 access is via SSH key.
-
----
-
-## Cost Estimate (Monthly)
-
-| Resource             | Spec                         | Cost        |
-| -------------------- | ---------------------------- | ----------- |
-| EC2 t3.small         | On-demand, us-east-1         | ~$17.00     |
-| EBS gp3 30 GB        | Root volume                  | ~$2.40      |
-| Elastic IP           | Attached to running instance | $0.00       |
-| RDS db.t4g.micro     | PostgreSQL 16, Single-AZ     | ~$12.42     |
-| RDS EBS gp2 20 GB    | DB storage                   | ~$2.30      |
-| S3 — photos bucket   | 10 GB photos                 | ~$0.23      |
-| S3 — terraform state | KB of state files            | ~$0.00      |
-| S3 requests          | 100K PUT + 1M GET            | ~$0.05      |
-| DynamoDB — tf locks  | On-demand, near-zero usage   | ~$0.00      |
-| Data transfer out    | ~5 GB/mo                     | ~$0.45      |
-| Tailscale            | Personal plan (operator VPN) | $0.00       |
-| **Total**            |                              | **~$35/mo** |
-
-Free tier note: RDS db.t4g.micro and EC2 t3.micro are free-tier eligible for 12 months on new AWS accounts.
+**`omb-github-actions-deploy`** (GitHub Actions, through OIDC, from `main` only): run shell commands on the instance through SSM, and upload to the deploy bucket. Those commands run as root, so whoever can push to `main` controls the server.
 
 ---
 
-## Resilience & Failover
+## Secrets and configuration
 
-### What survives EC2 failure
+SSM Parameter Store, under `/omb/`, is the source of truth. **Each deploy rewrites `/opt/onemillionbeers/.env` from it**, so an edit made on the server is lost. To change a value, update the parameter and redeploy.
 
-- **RDS:** all application data safe; managed backups with 7-day point-in-time recovery
-- **S3:** all photos safe; 11 nines durability
+| Parameter                     | Needed   | Notes                                                                                            |
+| ----------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`                | Yes      | `postgres://omb:<password>@<rds endpoint>:5432/omb?sslmode=require`                              |
+| `INTERNAL_API_TOKEN`          | Yes      | Shared by backend and collector, at least 32 characters                                          |
+| `IDENTITY_HASH_KEY`           | Yes      | Keys the hashed phone numbers and group ids, at least 32 characters. **Never change or lose it** |
+| `STORAGE_ENDPOINT`            | Yes      | `https://s3.amazonaws.com`                                                                       |
+| `STORAGE_PUBLIC_URL`          | Yes      | `https://s3.amazonaws.com`, **without** the bucket: the collector adds it                        |
+| `STORAGE_BUCKET`              | Yes      | `onemillionbeers-photos-prod`                                                                    |
+| `STORAGE_REGION`              | Yes      | `us-east-1`                                                                                      |
+| `WAHA_API_KEY`                | Yes      | Shared by WAHA and the collector                                                                 |
+| `WAHA_DASHBOARD_USERNAME`     | Yes      | See [Logging in to the dashboard](#logging-in-to-the-dashboard)                                  |
+| `WAHA_DASHBOARD_PASSWORD`     | Yes      | As above                                                                                         |
+| `ALERT_EMAIL`                 | Yes      | Read by Terraform, not by a service. Must exist before `terraform apply`                         |
+| `STORAGE_CDN_URL`             | Optional | See [Photo CDN](#photo-cdn--cloudfront)                                                          |
+| `STORAGE_CDN_DISTRIBUTION_ID` | Optional | As above                                                                                         |
+| `TS_AUTHKEY`                  | Once     | Only while Tailscale has no saved identity                                                       |
+| `ORIGIN`, `LOG_LEVEL`         | Optional | Default to the production URL and `info`                                                         |
 
-### Recovery procedure (target: <30 min)
+- **No value may contain a single quote.** The deploy refuses to write it and stops.
+- **Create a parameter before deploying code that requires it.** The backend and collector exit at startup when a required value is missing.
+- **There are no storage keys.** The collector gets its AWS access from the instance profile.
 
-1. Launch new EC2 from AMI snapshot (or fresh instance + user-data bootstrap)
-2. Re-associate Elastic IP (DNS unchanged)
-3. Restore `/opt/onemillionbeers/.env` from secure backup
-4. `docker compose pull && docker compose up -d`
-5. Health check passes → service restored
-
-### AMI snapshots (recommended)
-
-Schedule weekly AMI snapshots via AWS Backup (free tier covers 1 backup plan). Reduces recovery to: launch from AMI → re-associate EIP → done (~10 min).
-
-### Container restart policy
-
-All services in `docker-compose.yml` use `restart: unless-stopped`. Containers restart automatically after crash or EC2 reboot.
-
-### SSL certificates
-
-Certbot runs as a one-shot Docker container (not a long-running sidecar). Certs are stored in Docker volume `onemillionbeers_certbot-certs` and survive container restarts. A cron job on the EC2 triggers renewal twice a month — certbot only actually renews when fewer than 30 days remain, so running it twice a month gives a safe buffer within the 90-day Let's Encrypt validity window.
-
-Re-issue required if Elastic IP changes (DNS must point to new IP first).
-
----
-
-## GitHub Actions — Deploy Integration
-
-### GitHub Secrets (set after `terraform apply`)
-
-| Secret        | Value                                            |
-| ------------- | ------------------------------------------------ |
-| `EC2_HOST`    | Elastic IP address (from Terraform output)       |
-| `EC2_USER`    | `ubuntu`                                         |
-| `EC2_SSH_KEY` | Private key PEM (matching key pair in Terraform) |
-
-### Deploy flow
-
-```
-Push to main
-  → CI passes (test / lint / typecheck / build)
-  → Deploy workflow:
-      1. Build images tagged :GIT_SHA (first 8 chars)
-      2. Push to GHCR (ghcr.io/<owner>/omb-{backend,frontend,collector,gateway}:<SHA>)
-      3. SSH to EC2_HOST
-      4. Write .env.sha (GIT_SHA + GITHUB_REPOSITORY)
-      5. docker compose pull
-      6. docker compose up -d
-      7. Health check: curl https://onemillionbeers.co.za/api/health
-```
-
-### Files on EC2 at /opt/onemillionbeers/
-
-```
-/opt/onemillionbeers/
-  docker-compose.yml   — copied during bootstrap
-  .env                 — never committed; secrets; owned by root, chmod 600
-  .env.sha             — injected by deploy pipeline (GIT_SHA)
-```
-
-### Production .env
-
-```bash
-DATABASE_URL=postgres://omb:PASSWORD@<RDS_ENDPOINT>:5432/omb?sslmode=require
-STORAGE_ENDPOINT=https://s3.amazonaws.com
-STORAGE_PUBLIC_URL=https://onemillionbeers-photos-prod.s3.amazonaws.com
-STORAGE_BUCKET=onemillionbeers-photos-prod
-STORAGE_KEY=        # empty — IAM instance profile provides credentials
-STORAGE_SECRET=     # empty — IAM instance profile provides credentials
-STORAGE_REGION=us-east-1
-STORAGE_CDN_URL=              # optional — see Photo CDN
-STORAGE_CDN_DISTRIBUTION_ID=  # optional — see Photo CDN
-ORIGIN=https://onemillionbeers.co.za
-BACKEND_INTERNAL_URL=http://backend:3000
-INTERNAL_API_TOKEN=   # 32+ byte random shared secret for /v1/internal/*
-IDENTITY_HASH_KEY=    # 32+ byte random key for hashed phone numbers and group ids; never change it
-LOG_LEVEL=info
-```
-
-**`INTERNAL_API_TOKEN` must exist in SSM Parameter Store before the deploy that introduces it.** The deploy builds `.env` from `/omb/*`, and both the backend and the collector validate their environment with Zod at startup — a missing token means both containers exit immediately and crash-loop. Create it first:
+For example:
 
 ```bash
 aws ssm put-parameter --name /omb/INTERNAL_API_TOKEN --type SecureString \
   --value "$(openssl rand -hex 32)" --region us-east-1
 ```
 
-Rotating `INTERNAL_API_TOKEN` means updating the parameter and redeploying; backend and collector come up together in the same `docker compose up -d`, so the mismatch window is only as long as the container restart.
+Add `--overwrite` to rotate it, then redeploy. The backend and collector restart together, and WAHA redelivers what fails in between.
 
-**`IDENTITY_HASH_KEY` must also exist before the deploy that introduces it.** Without it the deploy stops at its first `docker compose` command and the running site is left alone.
+### `IDENTITY_HASH_KEY`
 
-```bash
-aws ssm put-parameter --name /omb/IDENTITY_HASH_KEY --type SecureString \
-  --value "$(openssl rand -hex 32)" --region us-east-1
-```
+Unlike the token, this key cannot be rotated: a different one disconnects every user and group from their history. Keep a copy in a password manager, apart from any database backup.
 
-Keep a copy in a password manager, apart from any database backup. Unlike the token it cannot be rotated: a different key disconnects every user and group from their history. The first start converts existing rows and erases stored phone numbers, so if you take a manual snapshot first, delete it once the deploy is confirmed. Other copies made earlier expire on their own: automated RDS backups after 7 days, CloudWatch logs after 14.
+Without it a deploy stops at its first `docker compose` command and leaves the running site alone.
 
-After that conversion, prefer fixing forward. An older backend does not recognise converted rows and creates duplicate users and groups; the next start of the current version merges them.
+The first start of v0.7.29 converts existing rows and erases stored phone numbers. Copies made earlier expire on their own: automated RDS backups after 7 days, CloudWatch logs after 14. A manual snapshot does not, so delete any taken before the conversion once the deploy is confirmed.
 
-`STORAGE_KEY` and `STORAGE_SECRET` are intentionally empty in production. The collector's S3 client omits explicit credentials when these are empty, falling back to the AWS SDK credential chain (EC2 instance profile → IMDS).
+After that conversion, prefer fixing forward to rolling back. An older backend does not recognise converted rows and creates duplicate users and groups; the next start of the current version merges them.
+
+**GitHub repository secrets:**
+
+| Secret                | Value                                                               |
+| --------------------- | ------------------------------------------------------------------- |
+| `AWS_DEPLOY_ROLE_ARN` | `github_actions_role_arn` Terraform output                          |
+| `EC2_INSTANCE_ID`     | `ec2_instance_id` Terraform output. Changes if the host is replaced |
 
 ---
 
-## Terraform Structure
+## Deploys
+
+Every push to `main` that passes CI deploys (`.github/workflows/deploy.yml`):
+
+1. Build the `backend`, `collector-whatsapp`, `frontend`, `gateway` and `flyway` images, tagged with the first 8 characters of the commit, and push them to GHCR
+2. Assume the deploy role through OIDC, and upload `docker-compose.yml` and the migration script to the deploy bucket
+3. On the instance, through SSM Run Command: fetch those files, write `.env` from Parameter Store and `.env.sha` with the image tag, pull images, run migrations, then `docker compose up`
+4. Wait 15 seconds and check `/api/health` and `/health`
+
+WAHA and Tailscale are recreated only when their configuration changes. Changing WAHA's image tag in `docker-compose.yml` therefore upgrades it on the next deploy; the pairings survive. Never rename the `waha` service: read the comment on it first.
+
+**Rolling back.** Nothing rolls back by itself. Revert the commit on `main` and let it deploy, but do not go back past v0.7.29 (see [`IDENTITY_HASH_KEY`](#identity_hash_key)). Migrations are not undone, so a migration needs its own forward fix.
+
+**Running Compose on the server.** Pass both env files, or the image names come out empty:
+
+```bash
+cd /opt/onemillionbeers
+sudo docker compose --env-file .env --env-file .env.sha ps
+```
+
+---
+
+## Monitoring
+
+### Logs
+
+Containers log to CloudWatch, one group each, kept 14 days: `/omb/nginx`, `/omb/backend`, `/omb/frontend`, `/omb/collector-whatsapp`, `/omb/waha`. Tailscale logs only on the host (`docker logs`). Our own services [keep phone numbers out](ARCHITECTURE.md#identity-and-privacy); WAHA's logs may contain them.
+
+```bash
+aws logs tail /omb/collector-whatsapp --since 1h --follow --region us-east-1
+```
+
+### Alarms
+
+Alarms (`infra/alerts.tf`) email `ALERT_EMAIL` when they fire and again when they recover. AWS sends that address a confirmation link when it is first set up, and **nothing is delivered until it is clicked**.
+
+| Alarm (`omb-…`)              | Fires when                                      | Look at first                                                           |
+| ---------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `api-down`                   | `/api/health` fails from outside                | Backend and nginx logs                                                  |
+| `frontend-down`              | `/health` fails from outside                    | Frontend and nginx logs                                                 |
+| `nginx-5xx`                  | 20+ server errors per 5 minutes, twice in a row | nginx logs                                                              |
+| `no-beers-logged`            | No beer for 4 hours                             | WAHA dashboard, then collector logs                                     |
+| `beers-lost`                 | 3+ failed photo attempts in 15 minutes          | Collector logs: storage, backend or WAHA failing                        |
+| `whatsapp-session-unhealthy` | A number is down or unpaired for 15 minutes     | [WAHA dashboard](#waha-dashboard-operator); the log names the session   |
+| `waha-connection-failure`    | WAHA fails to connect 3+ times in 15 minutes    | WAHA logs, before restarting it: often an outdated WhatsApp Web version |
+| `backend-restart-loop`       | 3+ backend starts in an hour                    | Backend logs; probably out of memory                                    |
+| `collector-restart-loop`     | 3+ collector starts in an hour                  | Collector logs                                                          |
+| `ec2-status-check-failed`    | The host is unreachable                         | EC2 console; reboot                                                     |
+| `rds-low-storage`            | Under 2 GB free                                 | Storage autoscaling                                                     |
+| `rds-high-cpu`               | Over 80% for 15 minutes                         | Slow or analytical queries                                              |
+| `rds-low-memory`             | Under 50 MB free for 15 minutes                 | As above                                                                |
+
+`beers-lost` counts failed attempts, not lost beers: WAHA retries most of them, and one failure can log two matching lines. Three or more deploys in an hour also set off the restart alarms.
+
+**Not covered:** host memory and disk, and certificate expiry. A failed certificate renewal raises no alarm until the site breaks.
+
+---
+
+## Terraform
 
 ```
 infra/
-  providers.tf        — AWS provider, Terraform version constraints, remote state backend
-  variables.tf        — aws_region, environment, db_password, ec2_public_key
-  terraform.tfvars    — variable values (gitignored)
-  vpc.tf              — VPC, subnets, IGW, route tables, associations
-  security_groups.tf  — sg-ec2-omb, sg-rds-omb
-  iam.tf              — EC2 instance profile, S3 + SSM policies
-  ec2.tf              — EC2 instance, Elastic IP, key pair
-  rds.tf              — DB subnet group, RDS instance
-  s3.tf               — Photos bucket, bucket policy, CORS
-  cdn.tf              — CloudFront distribution for photos, certificate, DNS
-  outputs.tf          — ec2_public_ip, rds_endpoint, s3_bucket_name
+  providers.tf         — AWS provider, version constraints, remote state backend
+  variables.tf         — aws_region, environment, db_password
+  terraform.tfvars     — variable values (gitignored; see terraform.tfvars.example)
+  vpc.tf               — VPC, subnets, gateway, route tables
+  security_groups.tf   — ec2-omb, rds-omb
+  iam.tf               — instance role and its policies
+  github-oidc.tf       — deploy role for GitHub Actions
+  ec2.tf               — instance, Elastic IP
+  rds.tf               — subnet group, database
+  s3.tf                — photos and deploy buckets
+  cdn.tf               — CloudFront distribution, certificate, DNS
+  route53.tf           — DNS records
+  ses.tf               — SES domain identity (unused)
+  cloudwatch.tf        — log groups
+  alerts.tf            — SNS topic, health checks, log metrics, alarms
+  outputs.tf           — values needed for secrets and parameters
 ```
 
-**Remote state:**
+State is in the bucket `omb-terraform-state`, locked by the DynamoDB table `omb-terraform-locks`.
 
-- Bucket: `omb-terraform-state` (versioning enabled; must exist before `terraform init`)
-- DynamoDB table: `omb-terraform-locks` (partition key: `LockID`, on-demand billing)
-- Both in `us-east-1`
+**Before applying,** read the plan. The instance's root disk holds the WhatsApp pairings and the certificates, so stop if the plan would replace `aws_instance.app`. New Ubuntu images no longer cause that (`ignore_changes` in `ec2.tf`), but changing its subnet, for example, still does. For the same reason, upgrade the operating system deliberately. `-target` limits an apply to what you are changing:
+
+```bash
+terraform apply -target=aws_cloudwatch_metric_alarm.rds_cpu
+```
 
 ---
 
-## Bootstrap Sequence (First-Time Setup)
+## Cost estimate (monthly)
 
-**1. AWS prerequisites**
+An estimate at list prices, not taken from a bill.
 
-```bash
-# Create IAM user terraform-admin with AdministratorAccess
-# Configure ~/.aws/credentials
-```
+| Resource            | Spec                            | Cost        |
+| ------------------- | ------------------------------- | ----------- |
+| EC2 t3.small        | On-demand, us-east-1            | ~$17.00     |
+| EBS gp3 30 GB       | Root volume                     | ~$2.40      |
+| Public IPv4 address | $0.005/hour, even when attached | ~$3.65      |
+| RDS db.t4g.micro    | PostgreSQL 16, Single-AZ        | ~$12.42     |
+| RDS storage gp2     | 20 GB                           | ~$2.30      |
+| S3 — photos bucket  | 10 GB photos                    | ~$0.23      |
+| S3 requests         | 100K PUT + 1M GET               | ~$0.05      |
+| Data transfer out   | ~5 GB/mo                        | ~$0.45      |
+| Tailscale           | Personal plan (operator VPN)    | $0.00       |
+| **Total**           |                                 | **~$39/mo** |
 
-**2. Bootstrap Terraform remote state (one-time, manual)**
+Not included: CloudFront, CloudWatch logs and alarms, the two Route 53 health checks and the hosted zone. The S3 and transfer rows assume small volumes and should be checked against the bill.
+
+---
+
+## Recovery
+
+RDS and S3 survive the loss of the instance. Pairings, certificates and the Tailscale identity do not, unless the volume or a snapshot of it survives. There are no scheduled snapshots of the instance; that would be the cheapest improvement here.
+
+**If the host is only unreachable**, reboot it from the EC2 console. Containers come back by themselves.
+
+**If it must be replaced:**
+
+1. Replace the instance with Terraform, which also moves the Elastic IP. DNS does not change
+2. Update the `EC2_INSTANCE_ID` GitHub secret
+3. Follow steps 5 to 8 of [First-time setup](#first-time-setup): prepare the host, issue the certificate, deploy, schedule renewal
+4. Create a new `TS_AUTHKEY` before that deploy
+5. Pair the WhatsApp numbers again in the WAHA dashboard
+
+Beers posted while the numbers are unpaired may be lost.
+
+**If data was damaged**, restore RDS to a point in time from the last 7 days. That creates a new instance with a new endpoint, so `/omb/DATABASE_URL` has to be updated and deployed.
+
+This procedure has not been rehearsed.
+
+---
+
+## First-time setup
+
+For building the whole stack from nothing.
+
+**1. Terraform state**, with AWS credentials that have administrator access:
 
 ```bash
 aws s3api create-bucket --bucket omb-terraform-state --region us-east-1
@@ -313,176 +336,79 @@ aws dynamodb create-table --table-name omb-terraform-locks \
   --region us-east-1
 ```
 
-**3. SSH key pair**
-
-```bash
-ssh-keygen -t ed25519 -f omb-deploy
-# Add public key to terraform.tfvars as ec2_public_key
-# Store private key as GitHub Secret EC2_SSH_KEY
-```
-
-**4. Terraform**
+**2. Terraform.** The Route 53 zone and `/omb/ALERT_EMAIL` must already exist. `alerts.tf` looks up the running instance and database, so on an empty account create those first:
 
 ```bash
 cd infra
+cp terraform.tfvars.example terraform.tfvars   # then set db_password
 terraform init
-terraform plan   # verify ~15 resources
+terraform apply -target=aws_eip.app -target=aws_db_instance.postgres
 terraform apply
 ```
 
-**5. DNS**
-DNS records for `onemillionbeers.co.za` are managed by `infra/route53.tf` and applied automatically via `terraform apply`.
+Click the confirmation link in the email from AWS.
 
-**6. EC2 bootstrap**
+**3. Parameters.** Create everything marked "Yes" under [Secrets and configuration](#secrets-and-configuration), and `TS_AUTHKEY` from the [Tailscale setup](#one-time-setup).
+
+**4. GitHub secrets.** Set the two listed in the same section.
+
+**5. Prepare the host.** Open a shell:
 
 ```bash
-ssh -i omb-deploy ubuntu@<ELASTIC_IP>
-# Install Docker + compose plugin
-sudo apt-get update && sudo apt-get install -y docker.io docker-compose-plugin
-sudo usermod -aG docker ubuntu
-
-# Create app directory
-sudo mkdir -p /opt/onemillionbeers
-sudo chown ubuntu:ubuntu /opt/onemillionbeers
-
-# Copy docker-compose.yml from repo
-# Create .env with production values (see above)
-chmod 600 /opt/onemillionbeers/.env
+aws ssm start-session --region us-east-1 --target <instance id>
 ```
 
-**7. First deploy**
+Install Docker Engine with the Compose plugin from [Docker's own repository](https://docs.docker.com/engine/install/ubuntu/) (`docker-compose.yml` needs Compose 2.23.1 or newer), and the AWS CLI, which the deploy uses. If the GHCR packages are private, also log Docker in to `ghcr.io` as root.
+
+**6. First certificate.** nginx does not start without a certificate, so issue the first one before it runs, with certbot answering on port 80 itself:
+
+```bash
+sudo docker run --rm -p 80:80 \
+  -v onemillionbeers_certbot-certs:/etc/letsencrypt \
+  certbot/certbot certonly --standalone \
+  -d onemillionbeers.co.za -d www.onemillionbeers.co.za
+```
+
+**7. Deploy.** Rerun the latest Deploy workflow in GitHub, or push to `main`.
+
+**8. Certificate renewal.** The certificate now has to be renewed through the running nginx. Switch it to that method once:
 
 ```bash
 cd /opt/onemillionbeers
-docker compose pull
-docker compose up -d
+sudo docker compose --env-file .env --env-file .env.sha run --rm certbot certonly \
+  --webroot --webroot-path=/var/www/certbot --force-renewal \
+  -d onemillionbeers.co.za -d www.onemillionbeers.co.za
 ```
 
-**8. SSL**
+Then schedule it twice a month. Certbot renews only when less than 30 days remain:
 
 ```bash
-docker compose run --rm certbot certonly --webroot \
-  --webroot-path=/var/www/certbot \
-  -d onemillionbeers.co.za \
-  -d www.onemillionbeers.co.za
+(sudo crontab -l 2>/dev/null; echo "0 3 1,15 * * cd /opt/onemillionbeers && docker compose run --rm certbot renew --cert-name onemillionbeers.co.za && docker exec onemillionbeers-nginx-1 nginx -s reload") | sudo crontab -
 ```
 
-**9. SSL auto-renewal cron job**
+**9. Pair a WhatsApp number** in the [WAHA dashboard](#waha-dashboard-operator).
 
-Set up a cron job that renews the cert twice a month and reloads nginx if renewed:
+**10. Check** that:
 
-```bash
-(crontab -l 2>/dev/null; echo "0 3 1,15 * * cd /opt/onemillionbeers && docker compose run --rm certbot renew --cert-name onemillionbeers.co.za && docker exec onemillionbeers-nginx-1 nginx -s reload") | crontab -
-```
-
-Verify it was added:
-
-```bash
-crontab -l
-```
-
-**11. GitHub Secrets**
-Set `EC2_HOST` (Elastic IP), `EC2_USER` (`ubuntu`), `EC2_SSH_KEY` (private key PEM).
-
-**12. Verify**
-
-```bash
-curl https://onemillionbeers.co.za/api/health
-# → {"status":"ok"}
-```
-
-**13. First automated deploy**
-Push a commit to main → GitHub Actions completes end-to-end.
+- `https://onemillionbeers.co.za/api/health` and `/health` return `{"status":"ok"}`
+- `https://www.onemillionbeers.co.za` redirects to the apex
+- `https://onemillionbeers.co.za/api/v1/internal/beer-log` returns 404
+- A photo posted in a group appears on the site, and disappears when its message is deleted
 
 ---
 
-## Database Access (Operator)
+## Database access (operator)
 
-RDS is in a private subnet with no public endpoint. Access is via an SSH tunnel through the EC2 instance, using SSM Session Manager as the SSH transport — no port 22 exposed, no static IP required.
+The database has no public endpoint. `pnpm db:tunnel` opens a port forward through the instance over SSM, with nothing exposed and no SSH key. Prerequisites and the read-only `analytics` role, which is the right one for queries, are in [`DEVELOPMENT.md`](DEVELOPMENT.md#analytics-access-production-database).
 
-### Prerequisites
+In a GUI client such as DBeaver, connect to host `localhost`, port `15432`, database `omb`, with SSL mode `require` and no SSH tunnel, while `pnpm db:tunnel` is running.
 
-- AWS CLI configured with credentials that have SSM access
-- [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) installed
-- SSH keypair at `~/.ssh/omb` (private) — one-time setup below
-
-### One-time setup
-
-**1. Generate an SSH keypair locally:**
+The `omb` user can change and delete anything. Its password is in the connection string:
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/omb -C "omb-db-access"
+aws ssm get-parameter --name /omb/DATABASE_URL --with-decryption --region us-east-1 \
+  --query Parameter.Value --output text
 ```
-
-**2. Install the public key on EC2 via SSM Run Command:**
-
-```bash
-aws ssm send-command \
-  --instance-ids "$(aws ec2 describe-instances \
-    --filters "Name=tag:Name,Values=omb-app" "Name=instance-state-name,Values=running" \
-    --query "Reservations[0].Instances[0].InstanceId" --output text)" \
-  --document-name "AWS-RunShellScript" \
-  --parameters "commands=[\"mkdir -p /home/ubuntu/.ssh && chmod 700 /home/ubuntu/.ssh && echo '$(cat ~/.ssh/omb.pub)' >> /home/ubuntu/.ssh/authorized_keys && chmod 600 /home/ubuntu/.ssh/authorized_keys\"]"
-```
-
-**3. Add to `~/.ssh/config`:**
-
-```
-Host omb-ec2
-  HostName i-01f6dd64f9a0d4f29
-  User ubuntu
-  IdentityFile ~/.ssh/omb
-  ProxyCommand aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters 'portNumber=%p'
-```
-
-Test it: `ssh omb-ec2` — you should land on the EC2 shell.
-
-### Reconnecting (every session)
-
-**1. Open the SSM port-forward tunnel in a terminal and keep it open:**
-
-```bash
-aws ssm start-session --target i-01f6dd64f9a0d4f29 \
-  --document-name AWS-StartPortForwardingSession \
-  --parameters '{"portNumber":["22"],"localPortNumber":["2222"]}'
-```
-
-**2. Connect DBeaver** using the saved connection profile (see below). The tunnel must be running before clicking Connect.
-
-**3. When done**, close DBeaver and `Ctrl+C` the terminal to tear down the tunnel.
-
-### DBeaver connection profile
-
-| Tab  | Field          | Value                                                   |
-| ---- | -------------- | ------------------------------------------------------- |
-| Main | Host           | `omb-postgres.c1iu6gyko09u.us-east-1.rds.amazonaws.com` |
-| Main | Port           | `5432`                                                  |
-| Main | Database       | `omb`                                                   |
-| Main | Username       | `omb`                                                   |
-| Main | Password       | from `/omb/DATABASE_URL` in SSM Parameter Store         |
-| SSH  | Host/IP        | `localhost`                                             |
-| SSH  | Port           | `2222`                                                  |
-| SSH  | Username       | `ubuntu`                                                |
-| SSH  | Auth method    | Public Key                                              |
-| SSH  | Private key    | `/home/gerni/.ssh/omb`                                  |
-| SSH  | Implementation | SSHJ                                                    |
-
-**To retrieve the password:**
-
-```bash
-aws ssm get-parameter --name "/omb/DATABASE_URL" --with-decryption --query "Parameter.Value" --output text
-# Format: postgres://omb:<password>@<endpoint>:5432/omb?sslmode=require
-```
-
-### How it works
-
-```
-DBeaver → localhost:2222
-              ↓ SSM port-forward tunnel
-          EC2 sshd (port 22) → RDS :5432
-```
-
-SSM authenticates via AWS credentials. SSH authenticates via the `~/.ssh/omb` keypair. No inbound ports are opened in the security group.
 
 ---
 
@@ -644,18 +570,3 @@ the session in a couple of seconds and keeps the pairing.
   `sudo docker exec onemillionbeers-waha-1 sh -c 'curl -s -H "X-Api-Key: $WAHA_API_KEY" localhost:3000/api/sessions'`.
   WAHA's port is not published on the host, so an SSM port-forward does not
   reach it.
-
----
-
-## Verification Checklist
-
-- [ ] `terraform plan` shows ~15 resources, no errors
-- [ ] `terraform apply` completes; outputs show EC2 IP, RDS endpoint, S3 bucket name
-- [ ] SSH to EC2 Elastic IP works with deploy key
-- [ ] `docker compose up -d` brings all 4 containers healthy
-- [ ] `curl https://onemillionbeers.co.za/api/health` → `{"status":"ok"}`
-- [ ] `curl https://onemillionbeers.co.za/health` → 200
-- [ ] `curl -I https://www.onemillionbeers.co.za` → 301 redirect to apex
-- [ ] GitHub Actions deploy completes end-to-end on test push to main
-- [ ] Beer photo upload → S3 URL publicly accessible in browser
-- [ ] `docker exec backend psql $DATABASE_URL -c "SELECT 1"` succeeds with SSL

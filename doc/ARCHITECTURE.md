@@ -1,90 +1,83 @@
 # OneMillionBeers — Architecture
 
-Last updated: 2026-03-18
-
 ## System overview
 
 ```
-Messaging platform ──> [ Collector Service ] ──> S3-compatible
-   (WhatsApp)                   │                   object storage
-                          HTTP POST                  (beer photos)
-                          (metadata + photoUrl)
-                                │
-                                ▼
-Browser ──(HTTPS)──> [ nginx ] ──/api/──> [ Backend API Service ]
-                         │                          │
-                         └────/──> [ SvelteKit      ▼
-                                     Frontend ]  PostgreSQL
-                                                 (app data)
+WhatsApp <──> [ WAHA ] ──webhook──> [ Collector ] ──photo──> S3 ──> CloudFront ──> Browser
+                                          │
+                                     HTTP (metadata + photo URL)
+                                          ▼
+Browser ──HTTPS──> [ nginx ] ──/api/──> [ Backend API ] ──> PostgreSQL
+                       │                  ▲
+                       └──/──> [ SvelteKit frontend ]
+                                (server-side rendering)
 ```
+
+Everything inside brackets is a container on one host. See [`INFRA.md`](INFRA.md) for where it runs.
 
 ---
 
 ## Service responsibilities
 
-| Service             | Owns                                                                                             | Does NOT own                                            |
-| ------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| **Collectors**      | Platform connection (e.g. WhatsApp), photo upload to storage, forwarding metadata to Backend API | Business logic, database, any data beyond what it sends |
-| **Backend API**     | All business logic, database reads/writes, REST API, SSE stream                                  | Image data — photos arrive as a URL only                |
-| **Frontend**        | Display layer, SSR rendering, real-time UI updates                                               | Business logic — all data comes from the API            |
-| **Gateway (nginx)** | SSL termination, routing `/api/*` to backend, `/` to frontend                                    | Any application logic                                   |
+| Service             | Owns                                                                                 | Does NOT own                                             |
+| ------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| **WAHA**            | The WhatsApp connection and paired numbers (third-party image)                       | Anything about beers                                     |
+| **Collector**       | Turning platform events into beers, photo upload and deletion, group metadata sync   | Business logic, database, the state of WhatsApp sessions |
+| **Backend API**     | All business logic, database reads/writes, REST API, SSE stream                      | Image data: photos arrive as a URL only                  |
+| **Frontend**        | Display layer, SSR rendering, real-time UI updates                                   | Business logic: all data comes from the API              |
+| **Gateway (nginx)** | TLS termination, routing `/api/*` to backend and `/` to frontend, blocking internals | Any application logic                                    |
 
-The Collector is not exposed via nginx — it has no public interface.
+WAHA and the collector have no public interface. Operators reach WAHA's dashboard over a private network.
 
 ---
 
-## Data flow: message ingestion
+## Data flow: a beer
 
-1. Collector receives a group message containing a photo from the messaging platform
-2. Collector ignores non-group messages, messages without photos
-3. Collector uploads the image buffer directly to S3-compatible storage, receives a public URL
-4. Collector POSTs metadata (platform group ID, sender identity, timestamp, photo URL) to `POST /v1/internal/beer-log` on the Backend API — no image data in this call
-5. Backend API validates the request (Zod)
-6. Backend API hashes the sender identity (see Identity hashing) and looks up or creates a User record
-7. Backend API hashes the platform group ID and looks up or creates a Group record
-8. Backend API inserts a BeerLog row (including the photo URL from step 4)
-9. Backend API broadcasts the updated count to all connected SSE clients
-10. Backend API returns 201
+1. Someone posts a photo in a WhatsApp group that one of our numbers is in
+2. WAHA receives it and posts a webhook to the collector
+3. The collector filters out everything but JPEG photos in groups, downloads the photo from WAHA and uploads it to object storage
+4. The collector POSTs the metadata (group id, message id, sender, timestamp, photo URL) to `POST /v1/internal/beer-log`
+5. The backend validates it, hashes the sender and group ids, and looks up or creates the user and the group
+6. The backend inserts the beer, unless that message was already logged or has been deleted
+7. The backend broadcasts the new count and beer to all connected SSE clients
 
-### Reactions
-
-The collector also forwards emoji reactions in groups to `POST /v1/internal/beer-log/reaction`.
-The backend stores a reaction only when its target is a beer log, so reactions to anything
-else are dropped. WhatsApp names the reactor only by LID (a device-linked id, not a phone
-number). The collector maps it to a phone from the LID and `participantAlt` pairs it sees on
-group messages. Failing that, it uses the group's participant list (`/groups/{id}/participants/v2`).
-A reactor it cannot map is dropped.
+Deleting the WhatsApp message for everyone removes the beer and its photo. Emoji reactions to a beer are stored too; reactions to anything else are dropped. [`COLLECTOR.md`](COLLECTOR.md) covers filtering, deduplication, retries and identity resolution in detail.
 
 ---
 
 ## Data model
 
-Four entities. See `db/migrations/` for schemas.
+The schema is the sum of the migrations in `db/migrations/`.
 
-**Group** — a messaging group connected to the platform. Has a slug used in public URLs (`/groups/[slug]`). Identified internally by the keyed hash of its platform group ID (`source_group_id`).
+| Table                  | Holds                                                                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `groups`               | A messaging group: name, slug, avatar, invite code and [flags](#group-flags). Identified by `source_group_id`, a [keyed hash](#identity-hashing) of the platform's id |
+| `users`                | Someone who has logged or reacted to a beer. See [Identity and privacy](#identity-and-privacy)                                                                        |
+| `beer_logs`            | One beer photo, belonging to one user and one group. `logged_at` is when the message was sent, `created_at` when the row was inserted                                 |
+| `beer_log_reactions`   | One user's emoji on one beer. A new reaction replaces the old; a removed one stays as a null emoji. Deleted with its beer                                             |
+| `beer_log_revocations` | Deleted messages, so a photo that arrives after its own deletion is refused                                                                                           |
+| `pseudo_name_pool`     | Unclaimed [pseudo-names](PSEUDO_NAMES.md)                                                                                                                             |
 
-**User** — a participant who has logged a beer or reacted to one. Identified by a keyed hash of their platform identity (e.g. phone number) — the number itself is never stored or logged. Has a slug for public URLs (`/users/[slug]`). Created automatically on their first beer log or reaction — no signup.
+Beers are unique per `(group_id, source_message_id)`, because a WhatsApp message id is only unique within its chat.
 
-**BeerLog** — a single beer photo. Belongs to one User and one Group. Stores the public photo URL and two timestamps: when the WhatsApp message was sent, and when the record was inserted.
+### Group flags
 
-**BeerLogReaction** — one User's emoji reaction to a BeerLog. Each person has at most one per photo: a new reaction replaces the old one, and a removed one is kept with a null emoji. Deleted along with its BeerLog.
+There is no admin interface. These columns on `groups` are set by hand with SQL, and all default to false:
+
+| Flag       | Effect when true                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `favorite` | Listed first on the Groups page                                                                                           |
+| `joinable` | Shown on the Join page, with its WhatsApp invite link public                                                              |
+| `hidden`   | Not listed and has no page. **Its beers still count globally and still appear, with the group's name, in global feeds**   |
+| `disabled` | As hidden, and its beers are left out of every global and personal total, feed and leaderboard. New ones are still stored |
+
+`users` has similar `active` and `public` columns, but nothing reads them: setting `public` to false does not hide anyone.
 
 ---
 
-## API structure
+## API
 
-All endpoints are prefixed `/v1/`. Breaking changes introduce `/v2/` without removing `/v1/`.
-
-| Group        | Endpoints                                                 | Consumer                                                            |
-| ------------ | --------------------------------------------------------- | ------------------------------------------------------------------- |
-| **Internal** | Beer log ingestion, group metadata sync                   | Collector only — blocked at the gateway, bearer-token authenticated |
-| **Groups**   | Group info, photo feed, leaderboard                       | Frontend                                                            |
-| **Users**    | User profile, stats                                       | Frontend                                                            |
-| **Global**   | Global count, global feed, global leaderboard, SSE stream | Frontend                                                            |
-
-Full endpoint shapes are defined in `packages/shared/src/` (Zod schemas). The schema is the contract — this document does not duplicate it.
-
-A `/health` endpoint is registered at the root (no version prefix) and returns `{ status: "ok" }`. It is used by infrastructure health checks and is not part of the versioned API contract.
+All endpoints are prefixed `/v1/`. See [`API.md`](API.md) for the full list and its behaviour, and `packages/shared/src/` for the shapes.
 
 ### Internal API protection
 
@@ -105,25 +98,28 @@ The collector reaches the backend directly at `http://backend:3000`, never throu
 
 The real-time stream is unidirectional — the server pushes count and feed updates, the client never sends data over the persistent connection. WebSockets would add handshake overhead and bidirectional complexity for no benefit. SSE requires no client library and reconnects automatically.
 
+The set of connected clients is held in the backend's memory. That is fine for the single instance we run; a second instance would need a shared channel, such as Postgres `LISTEN/NOTIFY`, or its clients would miss events.
+
 ### Provider-agnostic object storage
 
-All storage calls use the S3 API. The provider is determined entirely by environment variables (see `.env.example`). Swapping AWS S3 for Cloudflare R2 or MinIO is a config change, not a code change. No provider-specific SDK in application code.
+Uploads and deletes use the S3 API, and the provider is set entirely by environment variables, so moving between AWS S3, Cloudflare R2 and MinIO is a config change. The one provider-specific piece is optional: when a CloudFront distribution is configured, the collector also invalidates deleted photos there.
+
+Photo URLs are stored whole in the database. Older rows point straight at S3 and newer ones at the CDN, so both must keep working.
 
 ### Identity hashing
 
-Phone numbers are never stored. At ingestion the Backend API replaces the sender's platform identity with `HMAC-SHA256(IDENTITY_HASH_KEY, SHA-256(id))` (`lib/identity.ts`) and keeps only that and the country code. The Collector discards the number after forwarding, apart from an in-memory LID-to-phone map used for reactions.
+Phone numbers are never stored. At ingestion the backend replaces the sender's platform id with `HMAC-SHA256(IDENTITY_HASH_KEY, SHA-256(id))` (`lib/identity.ts`) and keeps only that and the country code. The collector discards the number after forwarding, apart from an in-memory LID-to-phone map used for reactions.
 
 - **Why keyed.** There are few enough phone numbers to hash them all, so a plain SHA-256 can be reversed by trying each one. That search needs the key, which lives in SSM and never in the database, so a leaked database or backup does not reveal numbers.
-- **Phone search** hashes the number being searched and compares hashes. It still confirms whether a given number has a profile; that is the feature.
-- **Group IDs are hashed too.** Old-style WhatsApp group IDs start with the creator's phone number. For the same reason a group ID is never used in a public name, slug or storage key.
-- **Logs.** The backend and nginx log URLs without query strings, and the collector masks phone numbers (`mask-phones.ts`). One gap remains: nginx's error log, whose format is fixed, records the full URL of a phone search that fails to reach the backend. It expires after 14 days.
+- **Phone search** hashes the number being searched and compares hashes.
+- **Group ids are hashed too.** Old-style WhatsApp group ids start with the creator's phone number. For the same reason a group id is never used in a public name, slug or storage key.
 - **The key is permanent.** Changing or losing it disconnects every existing user and group from their history.
 
-Rows from before v0.7.29 are converted when the backend starts (`db/secure-identities.ts`). WAHA, the WhatsApp client itself, keeps its own session data and logs, which this does not cover.
+Rows from before v0.7.29 are converted, and their stored phone numbers erased, when the backend starts (`db/secure-identities.ts`). The `phone_number` column still exists but nothing writes it; it is due to be dropped in a later migration.
 
 ### Schema-first contract
 
-Zod schemas in `@omb/shared` are defined before routes are built. Both services import from `@omb/shared` — if a schema changes, every consumer fails to compile until updated. The TypeScript compiler enforces contracts across service boundaries. Types are inferred from schemas; no separate type definitions needed.
+Zod schemas in `@omb/shared` are defined before routes are built. The services import from `@omb/shared` — if a schema changes, every consumer fails to compile until updated. The TypeScript compiler enforces contracts across service boundaries. Types are inferred from schemas; no separate type definitions needed.
 
 ### No image data in Backend API
 
@@ -135,13 +131,13 @@ Each collector is a standalone deployable service backed by its own package and 
 
 There is no `COLLECTOR` env var. The image itself is the collector type. Adding a new messaging platform means creating a new package that depends on `@omb/collector-core`, with its own `Dockerfile` that produces an independent image.
 
-Multiple collectors can run simultaneously as separate services.
+Multiple collectors can run simultaneously as separate services. WhatsApp is the only one today.
 
 ### Swagger UI — development only
 
-`@fastify/swagger` and `@fastify/swagger-ui` are registered at startup when `NODE_ENV !== 'production'`. In non-production environments the interactive API explorer is available at `/docs` (proxied directly via the dev nginx `location /docs/` block — no `/api/` prefix is needed because Swagger's static assets use absolute paths). The prod nginx config does not expose `/docs/`, and `NODE_ENV=production` must be set in the backend container to prevent the routes from being registered at all.
+`@fastify/swagger` and `@fastify/swagger-ui` are registered when `NODE_ENV` is not `production`, and serve an API explorer at `/docs`. The production nginx config does not expose it either.
 
-`@fastify/swagger` generates an OpenAPI spec from Zod schemas via `fastify-type-provider-zod`. Schemas in `@omb/shared` remain the single source of truth — the spec is derived, not hand-authored.
+It currently lists paths only. Routes validate with Zod inside their handlers rather than declaring schemas to Fastify, so no request or response shapes reach the generated spec. `fastify-type-provider-zod` is installed for this but not wired in.
 
 ### Test-driven development (backend)
 
@@ -153,15 +149,33 @@ All public endpoints are prefixed with a version (`/v1/`, `/v2/`, etc.). A versi
 
 ### No ORM
 
-SQL is written directly using `pg` (node-postgres). Queries are transparent, debuggable, and fully portable across any PostgreSQL host. Migrations are versioned `.sql` files in `db/migrations/` following Flyway naming convention (`V{n}__{description}.sql`). They are applied at deploy time by a dedicated Flyway Docker image built in CI.
+SQL is written directly using `pg` (node-postgres). Queries are transparent, debuggable, and fully portable across any PostgreSQL host. Migrations are versioned `.sql` files in `db/migrations/` following Flyway naming convention (`V{n}__{description}.sql`). They are applied at deploy time by a dedicated Flyway Docker image built in the deploy workflow.
 
 ---
 
-## Identity model
+## Identity and privacy
 
-All data is public. There is no login, no sessions, and no authenticated endpoints in V1.
+All data on the site is public. There is no login, no sessions, and no authenticated endpoint apart from the internal ones.
 
-Users are auto-created on their first beer log — no signup required. Every participant in a connected group gets a profile the moment they post a photo. User records can be deleted via the API.
+Users are created automatically on their first beer or first reaction; there is no signup. Publicly they are shown by a random [pseudo-name](PSEUDO_NAMES.md) and a country flag.
+
+**What is stored about a person** (`users`):
+
+| Column          | Contents                                                     | Public |
+| --------------- | ------------------------------------------------------------ | ------ |
+| `identity_hash` | [Keyed hash](#identity-hashing) of the phone number          | No     |
+| `push_name`     | The person's WhatsApp display name                           | No     |
+| `country_code`  | Derived from the phone number                                | Yes    |
+| `pseudo_name`   | Assigned by the database                                     | Yes    |
+| `display_name`  | Would replace the pseudo-name. Nothing sets it in production | Yes    |
+
+Things to know before making any promise about privacy:
+
+- **Phone search links a number to a profile.** Anyone who knows someone's number can find their pseudo-name and see their beers. That is the feature.
+- **Logs leave phone numbers out.** The backend and nginx log URLs without query strings, and the collector masks numbers (`mask-phones.ts`). One gap remains: nginx's error log, whose format is fixed, records the full URL of a phone search that fails to reach the backend. It expires after 14 days.
+- **WAHA is not covered.** It is the WhatsApp client, and keeps its own session data and logs.
+- **Photos are public** to anyone with the URL.
+- **There is no way to delete a user or their data** through the site or the API. A person can remove a beer by deleting its WhatsApp message for everyone; anything more is manual SQL.
 
 ---
 
@@ -169,27 +183,30 @@ Users are auto-created on their first beer log — no signup required. Every par
 
 Treat these as decided unless there is a compelling reason to revisit:
 
-| Concern            | Decision                                                                     |
-| ------------------ | ---------------------------------------------------------------------------- |
-| Runtime            | Node.js LTS (version in `.nvmrc`)                                            |
-| Language           | TypeScript                                                                   |
-| API framework      | Fastify                                                                      |
-| Package manager    | pnpm workspaces                                                              |
-| Database           | PostgreSQL — plain SQL, no ORM, `pg` driver                                  |
-| DB migrations      | Flyway (Docker, `flyway/flyway:11-alpine`)                                   |
-| Validation         | Zod (schemas in `@omb/shared`)                                               |
-| API docs (dev)     | @fastify/swagger + @fastify/swagger-ui (env-gated; not active in production) |
-| Logging            | Pino (structured JSON to stdout)                                             |
-| HTTP client        | Native fetch (Node 18+)                                                      |
-| Testing            | Vitest + Testcontainers (@testcontainers/postgresql)                         |
-| WhatsApp Collector | WAHA (WhatsApp HTTP API) webhooks via Fastify (`@omb/collector-whatsapp`)    |
-| Object storage     | S3-compatible (MinIO local, AWS S3 prod)                                     |
-| Frontend framework | SvelteKit + `@sveltejs/adapter-node`                                         |
-| Styling            | Tailwind CSS v4                                                              |
-| Charts             | Chart.js via `svelte-chartjs`                                                |
-| Reverse proxy      | Nginx                                                                        |
-| SSL                | Let's Encrypt + Certbot sidecar                                              |
-| CI/CD              | GitHub Actions                                                               |
-| Container registry | GitHub Container Registry                                                    |
-| IaC                | Terraform (AWS target)                                                       |
-| Real-time          | Server-Sent Events                                                           |
+| Concern            | Decision                                                                      |
+| ------------------ | ----------------------------------------------------------------------------- |
+| Runtime            | Node.js LTS (version in `.nvmrc`)                                             |
+| Language           | TypeScript                                                                    |
+| API framework      | Fastify                                                                       |
+| Package manager    | pnpm workspaces                                                               |
+| Database           | PostgreSQL — plain SQL, no ORM, `pg` driver                                   |
+| DB migrations      | Flyway (Docker, `flyway/flyway:11-alpine`)                                    |
+| Validation         | Zod (schemas in `@omb/shared`)                                                |
+| API docs (dev)     | @fastify/swagger + @fastify/swagger-ui (env-gated; not active in production)  |
+| Logging            | Pino (structured JSON to stdout)                                              |
+| HTTP client        | Native fetch (Node 18+)                                                       |
+| Testing            | Vitest + Testcontainers (@testcontainers/postgresql)                          |
+| WhatsApp           | WAHA (WhatsApp HTTP API), NOWEB engine, webhooks to `@omb/collector-whatsapp` |
+| Object storage     | S3-compatible (MinIO local, AWS S3 prod)                                      |
+| Photo CDN          | CloudFront (optional)                                                         |
+| Frontend framework | SvelteKit + `@sveltejs/adapter-node`                                          |
+| Styling            | Tailwind CSS v4                                                               |
+| Charts and map     | Chart.js; d3-geo and TopoJSON for the world map                               |
+| Reverse proxy      | Nginx                                                                         |
+| SSL                | Let's Encrypt, Certbot run from cron                                          |
+| CI/CD              | GitHub Actions                                                                |
+| Container registry | GitHub Container Registry                                                     |
+| IaC                | Terraform (AWS target)                                                        |
+| Real-time          | Server-Sent Events                                                            |
+| Monitoring         | CloudWatch logs and alarms, emailed through SNS                               |
+| Operator access    | Tailscale (WAHA dashboard), SSM Session Manager (shell, database)             |
