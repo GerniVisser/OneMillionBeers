@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3'
 import { CloudFrontClient, CreateInvalidationCommand } from '@aws-sdk/client-cloudfront'
 import { config } from './config.js'
@@ -27,12 +28,9 @@ function publicUrlFor(key: string): string {
   return `${publicUrl}/${config.STORAGE_BUCKET}/${key}`
 }
 
-export async function uploadGroupAvatar(sourceGroupId: string, buffer: Buffer): Promise<string> {
-  const safeId = sourceGroupId
-    .replace(/[^a-z0-9]/gi, '-')
-    .replace(/-+/g, '-')
-    .toLowerCase()
-  const key = `group-avatars/${safeId}.jpg`
+// Named by content, not by group: the URL is public and a group id can hold a phone number.
+export async function uploadGroupAvatar(buffer: Buffer): Promise<string> {
+  const key = `group-avatars/${createHash('sha256').update(buffer).digest('hex')}.jpg`
   await client.send(
     new PutObjectCommand({
       Bucket: config.STORAGE_BUCKET,

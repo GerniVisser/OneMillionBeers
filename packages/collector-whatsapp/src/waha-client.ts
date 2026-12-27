@@ -1,4 +1,5 @@
 import { config } from './config.js'
+import { UNNAMED_GROUP } from './group-name.js'
 
 export type SessionStatus = 'STOPPED' | 'STARTING' | 'SCAN_QR_CODE' | 'WORKING' | 'FAILED'
 
@@ -83,7 +84,7 @@ export async function listAllGroups(
     // WAHA Plus may return an array — handle both
     const toEntry = (g: { id: string; subject?: string }) => {
       const subject = g.subject?.trim()
-      return { id: g.id, subject: subject && !isGarbageSubject(subject) ? subject : g.id }
+      return { id: g.id, subject: subject && !isGarbageSubject(subject) ? subject : UNNAMED_GROUP }
     }
     if (Array.isArray(data)) {
       return (data as Array<{ id: string; subject?: string }>).map(toEntry)

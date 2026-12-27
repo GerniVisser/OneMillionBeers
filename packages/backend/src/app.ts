@@ -9,14 +9,32 @@ import { groupRoutes } from './routes/groups.js'
 import { groupSyncRoutes } from './routes/group-sync.js'
 import { userRoutes } from './routes/users.js'
 import { globalRoutes } from './routes/global.js'
+import { createIdentityHasher } from './lib/identity.js'
+import { loggableUrl } from './lib/loggable-url.js'
 
 export async function buildApp(
   pool: pg.Pool,
   logLevel = 'info',
   nodeEnv = process.env.NODE_ENV ?? 'development',
   internalToken = process.env.INTERNAL_API_TOKEN ?? '',
+  identityHashKey = process.env.IDENTITY_HASH_KEY ?? '',
 ): Promise<FastifyInstance> {
-  const app = Fastify({ logger: { level: logLevel }, trustProxy: 1 })
+  const identity = createIdentityHasher(identityHashKey)
+  const app = Fastify({
+    logger: {
+      level: logLevel,
+      serializers: {
+        req: (req) => ({
+          method: req.method,
+          url: loggableUrl(req.url),
+          host: req.host,
+          remoteAddress: req.ip,
+          remotePort: req.socket?.remotePort,
+        }),
+      },
+    },
+    trustProxy: 1,
+  })
 
   await app.register(cors)
 
@@ -50,10 +68,10 @@ export async function buildApp(
 
   app.get('/health', async () => ({ status: 'ok' }))
 
-  await app.register(beerLogRoutes, { pool, internalToken })
-  await app.register(groupSyncRoutes, { pool, internalToken })
+  await app.register(beerLogRoutes, { pool, internalToken, identity })
+  await app.register(groupSyncRoutes, { pool, internalToken, identity })
   await app.register(groupRoutes, { pool })
-  await app.register(userRoutes, { pool })
+  await app.register(userRoutes, { pool, identity })
   await app.register(globalRoutes, { pool })
 
   return app

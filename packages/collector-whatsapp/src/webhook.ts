@@ -11,6 +11,7 @@ import { type BeerLogOutcome } from '@omb/shared'
 import { handleSessionStatusChange } from './session-monitor.js'
 import { syncGroup } from './group-sync.js'
 import { rememberLid, resolveLid } from './lid-resolver.js'
+import { UNNAMED_GROUP } from './group-name.js'
 import { config } from './config.js'
 
 const MAX_MEDIA_BYTES = 20 * 1024 * 1024 // 20 MB
@@ -58,7 +59,7 @@ export async function handleWebhookEvent(body: unknown, logger: Logger): Promise
     const id = group?.id as string | undefined
     if (!id) return
     logger.info({ session, id }, 'Joined a WhatsApp group — syncing it now')
-    await syncGroup(session, id, (group?.subject as string | undefined) ?? id, logger)
+    await syncGroup(session, id, (group?.subject as string | undefined) ?? UNNAMED_GROUP, logger)
     return
   }
 
@@ -70,7 +71,10 @@ async function handleMessage(body: Record<string, unknown>, logger: Logger): Pro
   if (!payload) return
 
   if (firstMessage) {
-    logger.debug({ payload }, 'First WAHA message payload — verifying field names')
+    logger.debug(
+      { fields: Object.keys(payload) },
+      'First WAHA message payload — verifying field names',
+    )
     firstMessage = false
   }
 
@@ -104,7 +108,9 @@ async function handleMessage(body: Record<string, unknown>, logger: Logger): Pro
 
   // NOWEB's payload.id embeds the receiving participant, so it can differ between
   // our numbers. _data.key.id is the bare hash: the same for all, and what revokes carry.
-  const sourceMessageId = (dataKey?.id as string | undefined) ?? (payload.id as string | undefined)
+  const payloadId = payload.id as string | undefined
+  const sourceMessageId =
+    (dataKey?.id as string | undefined) ?? payloadId?.split('_')[2] ?? payloadId
   if (!sourceMessageId) {
     logger.warn({ chatId }, 'Message has no ID — discarding')
     return
@@ -128,8 +134,8 @@ async function handleMessage(body: Record<string, unknown>, logger: Logger): Pro
   // Don't fetch group name per-message — WAHA NOWEB calls groupFetchAllParticipating
   // under the hood (fetches ALL groups from WhatsApp) which hits rate limits immediately
   // when messages arrive frequently. Group names are kept current by the periodic group
-  // sync; the backend DB guard prevents this JID fallback from overwriting a real name.
-  const groupName = chatId
+  // sync; the backend never lets this placeholder overwrite a real name.
+  const groupName = UNNAMED_GROUP
   const timestamp = new Date((payload.timestamp as number) * 1000).toISOString()
   const mediaUrl = media!.url as string
 
@@ -182,8 +188,10 @@ async function handleMessage(body: Record<string, unknown>, logger: Logger): Pro
 
   const photoHash = createHash('sha256').update(buffer).digest('hex')
   // Every number that receives the message derives this key, so they write one object.
-  const safeMessageId = sourceMessageId.replace(/[^A-Za-z0-9._-]/g, '-')
-  const key = `photos/${chatId.replace('@g.us', '')}/${safeMessageId}.jpg`
+  // Hashed because photo URLs are public and an old-style chat id holds a phone number;
+  // the random message id keeps the hash from being reversed.
+  const photoId = createHash('sha256').update(`${chatId}/${sourceMessageId}`).digest('hex')
+  const key = `photos/${photoId}.jpg`
 
   let photoUrl: string
   try {
@@ -205,7 +213,7 @@ async function handleMessage(body: Record<string, unknown>, logger: Logger): Pro
       sourceMessageId,
       photoHash,
     })
-    logger.info({ sourceGroupId, senderId, key, outcome }, 'Beer log forwarded')
+    logger.info({ sourceGroupId, key, outcome }, 'Beer log forwarded')
   } catch (err) {
     logger.error({ err, sourceGroupId }, 'Failed to forward beer log')
     throw new RetryLater()
@@ -310,7 +318,10 @@ async function handleRevokedMessage(body: Record<string, unknown>, logger: Logge
     ((payload.before as Record<string, unknown> | undefined)?.id as string | undefined)
 
   if (!msgId) {
-    logger.warn({ payload }, 'message.revoked event has no message ID — ignoring')
+    logger.warn(
+      { fields: Object.keys(payload) },
+      'message.revoked event has no message ID — ignoring',
+    )
     return
   }
 

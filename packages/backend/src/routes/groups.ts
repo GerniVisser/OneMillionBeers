@@ -28,7 +28,15 @@ export const groupRoutes: FastifyPluginAsync<{ pool: pg.Pool }> = async (app, { 
     const group = await findGroupBySlug(pool, groupId)
     if (!group) return reply.status(404).send({ error: 'Group not found' })
     const totalBeers = await getGroupTotalBeers(pool, group.id)
-    return reply.send({ ...group, totalBeers })
+    return reply.send({
+      id: group.id,
+      name: group.name,
+      slug: group.slug,
+      avatarUrl: group.avatarUrl,
+      createdAt: group.createdAt,
+      joinable: group.joinable,
+      totalBeers,
+    })
   })
 
   app.get('/v1/groups/:groupId/invite-code', async (request, reply) => {

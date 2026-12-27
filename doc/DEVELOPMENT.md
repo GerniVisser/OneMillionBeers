@@ -33,7 +33,7 @@ Never duplicate values into docs — read the file that owns them:
 
 ## Local development modes
 
-**Hybrid (recommended):** Infrastructure (postgres, minio) runs in Docker; backend, frontend, and shared watcher run on the host for native hot reload. Copy `.env.local.example` to `.env.local` on first run. See root `package.json` scripts for the exact commands (`pnpm infra:up`, `pnpm dev`).
+**Hybrid (recommended):** Infrastructure (postgres, minio, WAHA) runs in Docker; backend, frontend, and shared watcher run on the host for native hot reload. Copy `.env.local.example` to `.env.local` on first run. See root `package.json` scripts for the exact commands (`pnpm infra:up`, `pnpm local`).
 
 **Full Docker:** All services run in Docker — an exact-parity replica of the production topology. Useful for testing nginx config or verifying the full stack before merging. See `docker-compose.dev.yml`.
 
@@ -52,7 +52,9 @@ Never duplicate values into docs — read the file that owns them:
 
 **The internal API needs a shared secret locally too.** `INTERNAL_API_TOKEN` is required by both `@omb/backend` and every collector, must be identical for both, and must be at least 32 characters. `.env.local.example` ships a fixed development value; production uses a random one from SSM Parameter Store. Without it the backend exits at startup, and with a mismatch every beer log is rejected with 401.
 
-**Git hooks registration:** `simple-git-hooks` must be registered once after `pnpm install` with `pnpm exec simple-git-hooks`. The hooks are not installed automatically by pnpm install.
+**`IDENTITY_HASH_KEY` is required by the backend and the seed script.** It keys the hashes that stand in for phone numbers (`doc/ARCHITECTURE.md`, Identity hashing). Changing it locally orphans the users already in your database.
+
+**Git hooks registration:** `pnpm install` registers the pre-commit hook through the root `prepare` script. If it is missing, run `pnpm exec simple-git-hooks`.
 
 **`@omb/shared` consumption:** Other packages consume `@omb/shared` via the workspace protocol (`workspace:*`). It is not published to any registry. All Dockerfiles that consume it use the repo root as the build context.
 
@@ -155,7 +157,7 @@ There is no manual deploy step. Keeping `main` green is the team's highest-prior
 
 ## CI/CD contract
 
-- CI (`ci.yml`) runs on every push and pull request: typecheck → lint → format check → full test suite (including Testcontainers integration tests) → Flyway image build validation
+- CI (`ci.yml`) runs on every push and pull request: typecheck → lint → format check → full test suite (including Testcontainers integration tests)
 - Deploy (`deploy.yml`) only runs after CI passes on push to `main`
 - Images are built for `backend`, `collector-whatsapp`, `frontend`, `gateway`, and `flyway`; pushed to GitHub Container Registry tagged with the git SHA
 - Deploy pulls images, runs Flyway migrations against the production DB, restarts containers, and confirms successful start via health check endpoints before the workflow succeeds

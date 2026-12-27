@@ -38,6 +38,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       NODE_ENV: production
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN}
+      # `:?` stops a deploy without the key before it touches the running containers.
+      IDENTITY_HASH_KEY: ${IDENTITY_HASH_KEY:?create /omb/IDENTITY_HASH_KEY in SSM first, see doc/INFRA.md}
     restart: unless-stopped
     mem_limit: 256m
     logging:

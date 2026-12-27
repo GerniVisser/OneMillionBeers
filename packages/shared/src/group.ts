@@ -20,8 +20,8 @@ export const GroupSummarySchema = z.object({
 })
 export type GroupSummary = z.infer<typeof GroupSummarySchema>
 
-// GET /v1/groups/:groupId
-export const GroupProfileResponseSchema = GroupSchema.extend({
+// GET /v1/groups/:groupId — sourceGroupId never exposed publicly
+export const GroupProfileResponseSchema = GroupSchema.omit({ sourceGroupId: true }).extend({
   totalBeers: z.number().int().nonnegative(),
   joinable: z.boolean(),
 })

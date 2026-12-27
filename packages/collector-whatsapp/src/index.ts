@@ -3,9 +3,14 @@ import { config } from './config.js'
 import { buildServer } from './server.js'
 import { startPolling } from './session-monitor.js'
 import { startGroupPolling } from './group-sync.js'
+import { maskLogFields } from './mask-phones.js'
 
 async function main(): Promise<void> {
-  const logger = pino({ name: 'collector-whatsapp', level: config.LOG_LEVEL })
+  const logger = pino({
+    name: 'collector-whatsapp',
+    level: config.LOG_LEVEL,
+    formatters: { log: maskLogFields },
+  })
 
   logger.info('Starting WhatsApp collector')
 

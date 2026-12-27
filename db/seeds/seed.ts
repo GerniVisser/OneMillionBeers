@@ -1,8 +1,9 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { config } from 'dotenv'
 import { faker } from '@faker-js/faker'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 import pg from 'pg'
+import { createIdentityHasher } from '../../packages/backend/src/lib/identity.js'
 
 config({ path: '.env.local' })
 
@@ -11,6 +12,8 @@ if (!DATABASE_URL) {
   console.error('DATABASE_URL not set — copy .env.local.example to .env.local')
   process.exit(1)
 }
+
+const identity = createIdentityHasher(process.env.IDENTITY_HASH_KEY ?? '')
 
 const STORAGE_ENDPOINT = process.env.STORAGE_ENDPOINT ?? 'http://localhost:9000'
 const STORAGE_BUCKET = process.env.STORAGE_BUCKET ?? 'omb-photos'
@@ -66,10 +69,6 @@ function toSlug(text: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
     .slice(0, 128)
-}
-
-function identityHash(id: string): string {
-  return createHash('sha256').update(id).digest('hex')
 }
 
 function randomPastDate(daysBack = 180): Date {
@@ -138,7 +137,7 @@ async function seedGroups(client: pg.PoolClient) {
 
     const id = randomUUID()
     const slug = toSlug(name)
-    const sourceGroupId = `tg-${faker.string.numeric(10)}`
+    const sourceGroupId = identity.hash(`tg-${faker.string.numeric(10)}`)
 
     await client.query(
       `INSERT INTO groups (id, source_group_id, name, slug, created_at)
@@ -157,15 +156,14 @@ async function seedUsers(client: pg.PoolClient) {
 
   for (let i = 0; i < NUM_USERS; i++) {
     const id = randomUUID()
-    const phoneNumber = faker.string.numeric(10)
-    const hash = identityHash(phoneNumber)
+    const hash = identity.hash(`wa:${faker.string.numeric(11)}`)
     const displayName = Math.random() > 0.15 ? faker.person.firstName() : null
     const slug = `user-${id.slice(0, 8)}`
     const countryCode = COUNTRY_POOL[Math.floor(Math.random() * COUNTRY_POOL.length)]
 
     await client.query(
-      `INSERT INTO users (id, identity_hash, display_name, slug, country_code, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
+      `INSERT INTO users (id, identity_hash, identity_keyed, display_name, slug, country_code, created_at)
+       VALUES ($1, $2, TRUE, $3, $4, $5, $6)`,
       [id, hash, displayName, slug, countryCode, randomPastDate(365)],
     )
     users.push({ id, slug })

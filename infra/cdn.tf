@@ -63,7 +63,7 @@ resource "aws_cloudfront_cache_policy" "photos" {
   }
 }
 
-# Group avatars are overwritten in place on every group sync.
+# Avatars are named by content now; ones written before that were overwritten in place.
 resource "aws_cloudfront_cache_policy" "avatars" {
   name        = "omb-avatars"
   min_ttl     = 0
