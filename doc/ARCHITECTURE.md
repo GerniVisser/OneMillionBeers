@@ -40,8 +40,8 @@ The Collector is not exposed via nginx — it has no public interface.
 3. Collector uploads the image buffer directly to S3-compatible storage, receives a public URL
 4. Collector POSTs metadata (platform group ID, sender identity, timestamp, photo URL) to `POST /v1/internal/beer-log` on the Backend API — no image data in this call
 5. Backend API validates the request (Zod)
-6. Backend API hashes the sender identity (SHA-256) and looks up or creates a User record
-7. Backend API looks up or creates a Group record by platform group ID
+6. Backend API hashes the sender identity (see Identity hashing) and looks up or creates a User record
+7. Backend API hashes the platform group ID and looks up or creates a Group record
 8. Backend API inserts a BeerLog row (including the photo URL from step 4)
 9. Backend API broadcasts the updated count to all connected SSE clients
 10. Backend API returns 201
@@ -61,9 +61,9 @@ A reactor it cannot map is dropped.
 
 Four entities. See `db/migrations/` for schemas.
 
-**Group** — a messaging group connected to the platform. Has a slug used in public URLs (`/groups/[slug]`). Identified internally by the platform-specific group ID (`source_group_id`).
+**Group** — a messaging group connected to the platform. Has a slug used in public URLs (`/groups/[slug]`). Identified internally by the keyed hash of its platform group ID (`source_group_id`).
 
-**User** — a participant who has logged a beer or reacted to one. Identified by a SHA-256 hash of their platform identity (e.g. phone number) — plaintext is never stored or logged at any point. Has a slug for public URLs (`/users/[slug]`). Created automatically on their first beer log or reaction — no signup.
+**User** — a participant who has logged a beer or reacted to one. Identified by a keyed hash of their platform identity (e.g. phone number) — the number itself is never stored or logged. Has a slug for public URLs (`/users/[slug]`). Created automatically on their first beer log or reaction — no signup.
 
 **BeerLog** — a single beer photo. Belongs to one User and one Group. Stores the public photo URL and two timestamps: when the WhatsApp message was sent, and when the record was inserted.
 
@@ -111,7 +111,15 @@ All storage calls use the S3 API. The provider is determined entirely by environ
 
 ### Identity hashing
 
-The sender's platform identity (phone number, numeric user ID, or similar) is hashed with SHA-256 at the point of ingestion in the Backend API. Plaintext is never written to the database, never logged, and the Collector discards it after forwarding. There is no mechanism to reverse a stored hash. The hash is platform-agnostic — the Backend API never knows or cares which messaging platform sent the identity string.
+Phone numbers are never stored. At ingestion the Backend API replaces the sender's platform identity with `HMAC-SHA256(IDENTITY_HASH_KEY, SHA-256(id))` (`lib/identity.ts`) and keeps only that and the country code. The Collector discards the number after forwarding, apart from an in-memory LID-to-phone map used for reactions.
+
+- **Why keyed.** There are few enough phone numbers to hash them all, so a plain SHA-256 can be reversed by trying each one. That search needs the key, which lives in SSM and never in the database, so a leaked database or backup does not reveal numbers.
+- **Phone search** hashes the number being searched and compares hashes. It still confirms whether a given number has a profile; that is the feature.
+- **Group IDs are hashed too.** Old-style WhatsApp group IDs start with the creator's phone number. For the same reason a group ID is never used in a public name, slug or storage key.
+- **Logs.** The backend and nginx log URLs without query strings, and the collector masks phone numbers (`mask-phones.ts`). One gap remains: nginx's error log, whose format is fixed, records the full URL of a phone search that fails to reach the backend. It expires after 14 days.
+- **The key is permanent.** Changing or losing it disconnects every existing user and group from their history.
+
+Rows from before v0.7.29 are converted when the backend starts (`db/secure-identities.ts`). WAHA, the WhatsApp client itself, keeps its own session data and logs, which this does not cover.
 
 ### Schema-first contract
 

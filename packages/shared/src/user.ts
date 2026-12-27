@@ -4,7 +4,6 @@ import { UuidSchema, IsoDatetimeSchema, SlugSchema, Sha256HexSchema } from './pr
 export const UserSchema = z.object({
   id: UuidSchema,
   identityHash: Sha256HexSchema,
-  phoneNumber: z.string().nullable(),
   pushName: z.string().nullable(),
   displayName: z.string().min(1).max(256).nullable(),
   pseudoName: z.string().min(1).max(20).nullable(),
@@ -29,7 +28,6 @@ export type UserSummary = z.infer<typeof UserSummarySchema>
 // GET /v1/users/:userId — internal fields never exposed publicly
 export const UserProfileResponseSchema = UserSchema.omit({
   identityHash: true,
-  phoneNumber: true,
   pushName: true,
   active: true,
   public: true,

@@ -129,6 +129,19 @@ describe('waha-client', () => {
     expect(groups[0].subject).toBe('Beer Crew')
   })
 
+  it('listAllGroups never uses the group id as a name', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [{ id: '27831234567-1612345678@g.us' }],
+      }),
+    )
+    const { listAllGroups } = await import('../waha-client.js')
+    const [group] = await listAllGroups('default')
+    expect(group.subject).toBe('WhatsApp group')
+  })
+
   it('listAllGroups returns empty array on non-2xx', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }))
     const { listAllGroups } = await import('../waha-client.js')

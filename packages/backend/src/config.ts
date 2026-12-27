@@ -6,6 +6,7 @@ const ConfigSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   INTERNAL_API_TOKEN: z.string().min(32),
+  IDENTITY_HASH_KEY: z.string().min(32),
 })
 
 const result = ConfigSchema.safeParse(process.env)

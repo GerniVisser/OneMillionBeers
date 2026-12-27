@@ -59,12 +59,12 @@ describe('uploader with a CDN configured', () => {
     expect(url).toBe('https://img.example.com/photos/120363XXXX/ABC123.jpg')
   })
 
-  it('returns a group avatar URL on the CDN', async () => {
+  it('returns a group avatar URL on the CDN, named by content', async () => {
     const { uploadGroupAvatar } = await import('../uploader.js')
 
-    const url = await uploadGroupAvatar('wa:120363XXXX@g.us', Buffer.from('x'))
+    const url = await uploadGroupAvatar(Buffer.from('x'))
 
-    expect(url).toBe('https://img.example.com/group-avatars/wa-120363xxxx-g-us.jpg')
+    expect(url).toMatch(/^https:\/\/img\.example\.com\/group-avatars\/[0-9a-f]{64}\.jpg$/)
   })
 
   it('does not invalidate on upload', async () => {

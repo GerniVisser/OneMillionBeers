@@ -165,6 +165,7 @@ describe('GET /v1/groups/:groupId', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}` })
     expect(res.statusCode).toBe(200)
 
+    expect(res.json()).not.toHaveProperty('sourceGroupId')
     const parsed = GroupProfileResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.totalBeers).toBe(2)
@@ -585,7 +586,7 @@ describe('GET /v1/groups/:groupId/invite-code', () => {
       headers: internalHeaders,
       payload: { name: 'Sync Group', avatarUrl: null, inviteCode: 'syncCode99' },
     })
-    await pool.query(`UPDATE groups SET joinable = TRUE WHERE source_group_id = 'wa:sync-group'`)
+    await pool.query(`UPDATE groups SET joinable = TRUE WHERE slug = 'sync-group'`)
 
     const res = await app.inject({ method: 'GET', url: '/v1/groups/sync-group/invite-code' })
     expect(res.statusCode).toBe(200)

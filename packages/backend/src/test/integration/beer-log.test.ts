@@ -1,7 +1,14 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import type pg from 'pg'
 import { buildApp } from '../../app.js'
-import { startDb, stopDb, clearTables, internalHeaders, INTERNAL_TEST_TOKEN } from '../helpers.js'
+import {
+  startDb,
+  stopDb,
+  clearTables,
+  internalHeaders,
+  testIdentity,
+  INTERNAL_TEST_TOKEN,
+} from '../helpers.js'
 import type { FastifyInstance } from 'fastify'
 
 let pool: pg.Pool
@@ -94,26 +101,19 @@ describe('POST /v1/internal/beer-log', () => {
     expect(rows[0].identity_hash).toMatch(/^[0-9a-f]{64}$/)
   })
 
-  it('stores phone_number stripped of wa: prefix', async () => {
-    await app.inject({
-      method: 'POST',
-      url: '/v1/internal/beer-log',
-      headers: internalHeaders,
-      payload: zaPayload,
-    })
-    const { rows } = await pool.query('SELECT phone_number FROM users')
-    expect(rows[0].phone_number).toBe('27831234567')
-  })
+  it('stores no phone number and no raw group id in any table', async () => {
+    const sourceGroupId = 'wa:27831234567-1612345678@g.us'
+    await post({ ...zaPayload, sourceGroupId })
+    await react({ ...reaction, sourceGroupId, reactorId: 'wa:27821112222' })
+    await revoke('OTHER', sourceGroupId)
 
-  it('stores null phone_number for senderId without wa: prefix', async () => {
-    await app.inject({
-      method: 'POST',
-      url: '/v1/internal/beer-log',
-      headers: internalHeaders,
-      payload: validPayload,
-    })
-    const { rows } = await pool.query('SELECT phone_number FROM users')
-    expect(rows[0].phone_number).toBeNull()
+    for (const table of ['users', 'groups', 'beer_logs', 'beer_log_reactions']) {
+      const { rows } = await pool.query(`SELECT * FROM ${table}`)
+      expect(rows.length).toBeGreaterThan(0)
+      expect(JSON.stringify(rows)).not.toMatch(/27831234567|27821112222/)
+    }
+    const { rows } = await pool.query('SELECT source_group_id FROM beer_log_revocations')
+    expect(rows).toEqual([{ source_group_id: testIdentity.hash(sourceGroupId) }])
   })
 
   it('stores push_name when provided', async () => {
@@ -138,29 +138,15 @@ describe('POST /v1/internal/beer-log', () => {
     expect(rows[0].push_name).toBeNull()
   })
 
-  it('backfills phone_number and push_name on second log from existing user', async () => {
-    // First log: no phone_number or push_name (simulates an existing hashed-only user)
-    await app.inject({
-      method: 'POST',
-      url: '/v1/internal/beer-log',
-      headers: internalHeaders,
-      payload: validPayload,
+  it('backfills push_name on a later log from the same user', async () => {
+    await post(zaPayload)
+    await post({
+      ...anotherMessage('MSGID002'),
+      senderId: zaPayload.senderId,
+      pushName: 'Test User',
     })
-    // Second log: same sender via wa: prefix, with push_name
-    await app.inject({
-      method: 'POST',
-      url: '/v1/internal/beer-log',
-      headers: internalHeaders,
-      payload: { ...anotherMessage('MSGID002'), senderId: 'wa:27831234567', pushName: 'Test User' },
-    })
-    // Each senderId hashes to a different identity_hash, so we get two users here.
-    // What we verify is that the wa: user row has phone_number and push_name set.
-    const { rows } = await pool.query(
-      `SELECT phone_number, push_name FROM users WHERE phone_number IS NOT NULL`,
-    )
-    expect(rows).toHaveLength(1)
-    expect(rows[0].phone_number).toBe('27831234567')
-    expect(rows[0].push_name).toBe('Test User')
+    const { rows } = await pool.query('SELECT push_name FROM users')
+    expect(rows).toEqual([{ push_name: 'Test User' }])
   })
 
   it('stores country code from phone number prefix', async () => {
@@ -386,7 +372,7 @@ describe('DELETE /v1/internal/beer-log/by-message/:sourceMessageId', () => {
       `SELECT g.source_group_id FROM beer_logs bl JOIN groups g ON g.id = bl.group_id`,
     )
     expect(rows).toHaveLength(1)
-    expect(rows[0].source_group_id).toBe('group-tg-1')
+    expect(rows[0].source_group_id).toBe(testIdentity.hash('group-tg-1'))
   })
 
   it('returns 400 when sourceGroupId is absent', async () => {
@@ -431,10 +417,12 @@ describe('POST /v1/internal/beer-log/reaction', () => {
     await post(validPayload)
     await react(reaction)
     const { rows } = await pool.query(
-      `SELECT u.phone_number, u.country_code FROM beer_log_reactions r
+      `SELECT u.identity_hash, u.country_code FROM beer_log_reactions r
          JOIN users u ON u.id = r.user_id`,
     )
-    expect(rows).toEqual([{ phone_number: '27831234567', country_code: 'ZA' }])
+    expect(rows).toEqual([
+      { identity_hash: testIdentity.hash(reaction.reactorId), country_code: 'ZA' },
+    ])
   })
 
   it('links the reaction to the existing user when the reactor has posted', async () => {

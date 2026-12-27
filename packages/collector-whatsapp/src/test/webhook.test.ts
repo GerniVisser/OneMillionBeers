@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { createHash } from 'node:crypto'
 import { pino } from 'pino'
+
+import { maskLogFields } from '../mask-phones.js'
 
 const mockUploadPhoto = vi.fn()
 const mockDeletePhoto = vi.fn()
@@ -38,6 +41,8 @@ vi.mock('../config.js', () => ({
 }))
 
 const logger = pino({ level: 'silent' })
+
+const PHOTO_KEY = `photos/${createHash('sha256').update('120363XXXX@g.us/MSGID123').digest('hex')}.jpg`
 
 function mockImageFetch() {
   vi.stubGlobal(
@@ -110,7 +115,7 @@ describe('webhook', () => {
 
     expect(mockUploadPhoto).toHaveBeenCalledOnce()
     const [key] = mockUploadPhoto.mock.calls[0]!
-    expect(key).toBe('photos/120363XXXX/MSGID123.jpg')
+    expect(key).toBe(PHOTO_KEY)
 
     expect(mockForwardBeerLog).toHaveBeenCalledOnce()
     const [beerLog] = mockForwardBeerLog.mock.calls[0]!
@@ -130,9 +135,35 @@ describe('webhook', () => {
     )
 
     const [key] = mockUploadPhoto.mock.calls[0]!
-    expect(key).toBe('photos/120363XXXX/MSGID123.jpg')
+    expect(key).toBe(PHOTO_KEY)
     const [beerLog] = mockForwardBeerLog.mock.calls[0]!
     expect(beerLog.sourceMessageId).toBe('MSGID123')
+  })
+
+  it('sends and logs nothing public that holds a phone number from an old-style group id', async () => {
+    mockImageFetch()
+    const lines: string[] = []
+    const captured = pino(
+      { level: 'debug', formatters: { log: maskLogFields } },
+      { write: (line: string) => void lines.push(line) },
+    )
+    const { handleWebhookEvent } = await import('../webhook.js')
+    await handleWebhookEvent(
+      makeImagePayload({
+        chatId: '27831234567-1612345678@g.us',
+        participant: '27821112222@s.whatsapp.net',
+        id: 'false_27831234567-1612345678@g.us_MSGID9_27821112222@c.us',
+        _data: {},
+      }),
+      captured,
+    )
+
+    expect(mockUploadPhoto.mock.calls[0]![0]).toMatch(/^photos\/[0-9a-f]{64}\.jpg$/)
+    const [beerLog] = mockForwardBeerLog.mock.calls[0]!
+    expect(beerLog.groupName).toBe('WhatsApp group')
+    expect(beerLog.sourceMessageId).toBe('MSGID9')
+    expect(lines.join('')).toContain('Beer log forwarded')
+    expect(lines.join('')).not.toMatch(/27831234567|27821112222/)
   })
 
   it('deletes the object it just uploaded when the backend reports the message was revoked', async () => {
@@ -141,7 +172,7 @@ describe('webhook', () => {
     const { handleWebhookEvent } = await import('../webhook.js')
     await handleWebhookEvent(makeImagePayload(), logger)
 
-    expect(mockDeletePhoto).toHaveBeenCalledWith('photos/120363XXXX/MSGID123.jpg')
+    expect(mockDeletePhoto).toHaveBeenCalledWith(PHOTO_KEY)
   })
 
   it('leaves the object alone when the backend reports a duplicate', async () => {

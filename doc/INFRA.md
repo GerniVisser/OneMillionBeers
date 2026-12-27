@@ -234,6 +234,7 @@ STORAGE_CDN_DISTRIBUTION_ID=  # optional — see Photo CDN
 ORIGIN=https://onemillionbeers.co.za
 BACKEND_INTERNAL_URL=http://backend:3000
 INTERNAL_API_TOKEN=   # 32+ byte random shared secret for /v1/internal/*
+IDENTITY_HASH_KEY=    # 32+ byte random key for hashed phone numbers and group ids; never change it
 LOG_LEVEL=info
 ```
 
@@ -244,7 +245,18 @@ aws ssm put-parameter --name /omb/INTERNAL_API_TOKEN --type SecureString \
   --value "$(openssl rand -hex 32)" --region us-east-1
 ```
 
-Rotating it means updating the parameter and redeploying; backend and collector come up together in the same `docker compose up -d`, so the mismatch window is only as long as the container restart.
+Rotating `INTERNAL_API_TOKEN` means updating the parameter and redeploying; backend and collector come up together in the same `docker compose up -d`, so the mismatch window is only as long as the container restart.
+
+**`IDENTITY_HASH_KEY` must also exist before the deploy that introduces it.** Without it the deploy stops at its first `docker compose` command and the running site is left alone.
+
+```bash
+aws ssm put-parameter --name /omb/IDENTITY_HASH_KEY --type SecureString \
+  --value "$(openssl rand -hex 32)" --region us-east-1
+```
+
+Keep a copy in a password manager, apart from any database backup. Unlike the token it cannot be rotated: a different key disconnects every user and group from their history. The first start converts existing rows and erases stored phone numbers, so if you take a manual snapshot first, delete it once the deploy is confirmed. Other copies made earlier expire on their own: automated RDS backups after 7 days, CloudWatch logs after 14.
+
+After that conversion, prefer fixing forward. An older backend does not recognise converted rows and creates duplicate users and groups; the next start of the current version merges them.
 
 `STORAGE_KEY` and `STORAGE_SECRET` are intentionally empty in production. The collector's S3 client omits explicit credentials when these are empty, falling back to the AWS SDK credential chain (EC2 instance profile → IMDS).
 

@@ -86,7 +86,7 @@ Each participant gets a profile page showing:
 
 ## 6. Identity and Privacy
 
-- Users are identified by their WhatsApp phone number — it is **never publicly displayed** and never stored in plaintext (SHA-256 hash only)
+- Users are identified by their WhatsApp phone number — it is **never publicly displayed** and never stored (only a keyed hash is)
 - Users can delete their own beer logs at any time via the website
 
 ---

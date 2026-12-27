@@ -1,6 +1,6 @@
 # Pseudo-names
 
-Every user on the platform is automatically assigned a unique, beer-themed pseudo-name (e.g. `MajesticCrispPilsner`, `BoldAle`, `ZuluHoppyStout`). It is shown publicly in feeds and on leaderboards in place of the user's real identity.
+Every user on the platform is automatically assigned a unique, beer-themed pseudo-name (e.g. `MajesticCrispPilsner`, `BoldAle`, `CosmicFizzyLager`). It is shown publicly in feeds and on leaderboards in place of the user's real identity.
 
 ---
 
@@ -28,26 +28,21 @@ All names are PascalCase with no separators, capped at 20 characters. Three temp
 
 `beer-styles.txt` is used exclusively in the three-word template so that brewing role words (`Brewer`, `Maltster`, etc.) from `beer-nouns.txt` never appear as the final word in a three-word name.
 
-The current wordlists produce **8,283 unique base names**.
+The current wordlists produce **109,023 unique names**.
 
 ### Wordlists
+
+These names describe real people. Leave out words that could read as a comment on someone's race or body, including colours such as white, black or pale. Prefer short words: the 20-character cap rules out many combinations of long ones. Keep each word in only one of `adjectives.txt` and `epic-descriptors.txt`.
 
 All wordlists live in `packages/backend/src/lib/pseudo-name/`:
 
 | File                   | Contents                                                                          |
 | ---------------------- | --------------------------------------------------------------------------------- |
-| `adjectives.txt`       | 27 beer-flavour adjectives (Hoppy, Crisp, Bold, …)                                |
-| `epic-descriptors.txt` | 18 grand-sounding words (Majestic, Imperial, Legendary, …)                        |
-| `beer-nouns.txt`       | 23 beer styles + brewing roles (Stout, Ale, Brewer, Taproom, …)                   |
-| `beer-styles.txt`      | 16 styles only — subset of `beer-nouns.txt`                                       |
+| `adjectives.txt`       | 69 beer-flavour adjectives (Hoppy, Crisp, Fizzy, …)                               |
+| `epic-descriptors.txt` | 57 grand-sounding words (Majestic, Imperial, Cosmic, …)                           |
+| `beer-nouns.txt`       | 43 beer styles, brewing roles and drinkware (Stout, Brewer, Tankard, …)           |
+| `beer-styles.txt`      | 28 styles only — subset of `beer-nouns.txt`                                       |
 | `name-pool.txt`        | Pre-generated exhaustive list of all valid base names (committed, auto-generated) |
-| `geo-words.json`       | Per-country flavour words — **not currently used at assignment time** (see below) |
-
----
-
-## Geo words (reserved for future use)
-
-`geo-words.json` maps ISO country codes to arrays of place/culture words (e.g. `ZA → ["Cape", "Karoo", "Springbok", …]`). The original design prepended a geo word to the base name 40 % of the time to add geographic flavour (`ZuluHoppyStout`). This logic has been removed from the current application path — name assignment is now fully handled by the DB trigger which does not apply geo prefixes. The file is kept because the feature may be re-introduced at the DB level.
 
 ---
 
@@ -59,7 +54,7 @@ Two DB functions manage the pool:
 
 ### `claim_pseudo_name() → TEXT`
 
-Called by the trigger. Deletes and returns a random row. Returns `NULL` when the pool is empty, which causes the trigger to raise an exception.
+Called by the trigger. Deletes and returns a random row. Returns `NULL` when the pool is empty.
 
 ### `load_pseudo_name_pool(names TEXT[]) → INTEGER`
 
@@ -82,18 +77,16 @@ This script (`scripts/generate-name-pool.ts`):
 1. Reads all four wordlist files
 2. Generates every valid combination for the three name templates, filtered to ≤ 20 characters, deduplicated, and sorted alphabetically
 3. Writes the full list to `name-pool.txt`
-4. Auto-detects the next Flyway migration version by scanning `db/migrations/`, then writes `V{n}__load_pseudo_name_pool.sql` — a ready-to-commit migration that calls `load_pseudo_name_pool()` with the full current list
+4. Auto-detects the next Flyway migration version by scanning `db/migrations/`, then writes `V{n}__load_pseudo_name_pool.sql` — a ready-to-commit migration with only the names that were not in `name-pool.txt` before. With nothing new, it writes no migration
 
 Commit both `name-pool.txt` and the generated migration file. The next deployment runs the migration automatically, loading any new names into the pool.
-
-> **Only commit the generated migration when the wordlists actually changed.** Running `generate:names` without editing the wordlists produces a migration that would call `load_pseudo_name_pool()` with names already in the pool — it would be a no-op but creates unnecessary migration noise. Delete the generated file if you ran the script by accident.
 
 ### Option 2 — Write a migration by hand
 
 If you want to add a specific set of names without touching the wordlists, create a new migration directly:
 
 ```sql
--- db/migrations/V12__load_pseudo_name_pool.sql
+-- db/migrations/V{n}__load_pseudo_name_pool.sql
 SELECT load_pseudo_name_pool(ARRAY[
   'SpecialEditionAle',
   'GoldenCentennial'
@@ -106,13 +99,15 @@ SELECT load_pseudo_name_pool(ARRAY[
 
 ## What happens when the pool runs out
 
-The trigger raises an exception and the insert fails with:
+New users still join, but without a name (since `V12`): the site shows them as "Anonymous" and their slug is the start of their identity hash. Once the pool is refilled they get a name with their next beer or reaction. Their slug does not change.
 
-```
-pseudo_name_pool is exhausted — add a new migration that calls load_pseudo_name_pool()
+To see how many names are left:
+
+```sql
+SELECT COUNT(*) FROM pseudo_name_pool;
 ```
 
-At 8,283 names the pool supports a large number of users before this becomes a concern. When it does, expand the wordlists and follow Option 1 above.
+When it runs low, follow Option 1 above.
 
 ---
 

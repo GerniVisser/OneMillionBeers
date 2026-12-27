@@ -1,6 +1,7 @@
 import type pg from 'pg'
 import { withTransaction, type Queryable } from './client.js'
 import { normalisePhoneForSearch } from '../lib/phone.js'
+import type { IdentityHasher } from '../lib/identity.js'
 import type {
   Group,
   GroupListItem,
@@ -279,26 +280,24 @@ export async function upsertUser(
   pool: pg.Pool,
   params: {
     identityHash: string
-    phoneNumber: string | null
     pushName: string | null
     countryCode: string | null
   },
 ): Promise<User> {
-  const { identityHash, phoneNumber, pushName, countryCode } = params
+  const { identityHash, pushName, countryCode } = params
   const { rows } = await pool.query<User>(
-    `INSERT INTO users (identity_hash, country_code, phone_number, push_name)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO users (identity_hash, identity_keyed, country_code, push_name)
+     VALUES ($1, TRUE, $2, $3)
      ON CONFLICT (identity_hash) DO UPDATE SET
        country_code = COALESCE(users.country_code, EXCLUDED.country_code),
-       phone_number = COALESCE(users.phone_number, EXCLUDED.phone_number),
        push_name    = COALESCE(users.push_name,    EXCLUDED.push_name),
        pseudo_name  = COALESCE(users.pseudo_name,  EXCLUDED.pseudo_name),
        slug         = COALESCE(users.slug,         EXCLUDED.slug)
      RETURNING id, identity_hash AS "identityHash", display_name AS "displayName",
                pseudo_name AS "pseudoName", slug, country_code AS "countryCode",
-               created_at AS "createdAt", phone_number AS "phoneNumber",
+               created_at AS "createdAt",
                push_name AS "pushName", active, public`,
-    [identityHash, countryCode, phoneNumber, pushName],
+    [identityHash, countryCode, pushName],
   )
   return rows[0]
 }
@@ -307,7 +306,7 @@ export async function findUserById(pool: pg.Pool, id: string): Promise<User | nu
   const { rows } = await pool.query<User>(
     `SELECT id, identity_hash AS "identityHash", display_name AS "displayName",
             pseudo_name AS "pseudoName", slug, country_code AS "countryCode",
-            created_at AS "createdAt", phone_number AS "phoneNumber",
+            created_at AS "createdAt",
             push_name AS "pushName", active, public
      FROM users WHERE id = $1`,
     [id],
@@ -319,7 +318,7 @@ export async function findUserBySlug(pool: pg.Pool, slug: string): Promise<User 
   const { rows } = await pool.query<User>(
     `SELECT id, identity_hash AS "identityHash", display_name AS "displayName",
             pseudo_name AS "pseudoName", slug, country_code AS "countryCode",
-            created_at AS "createdAt", phone_number AS "phoneNumber",
+            created_at AS "createdAt",
             push_name AS "pushName", active, public
      FROM users WHERE slug = $1`,
     [slug],
@@ -329,11 +328,12 @@ export async function findUserBySlug(pool: pg.Pool, slug: string): Promise<User 
 
 export async function searchUsers(
   pool: pg.Pool,
+  identity: IdentityHasher,
   q: string,
   limit: number,
 ): Promise<import('@omb/shared').UserSummary[]> {
   // Try to parse as a phone number first. If libphonenumber accepts it as a
-  // valid E.164 number, do an exact match against phone_number in the DB.
+  // valid E.164 number, hash it as ingestion does and match on identity_hash.
   const normalisedPhone = normalisePhoneForSearch(q)
 
   if (normalisedPhone !== null) {
@@ -341,9 +341,9 @@ export async function searchUsers(
       `SELECT id, display_name AS "displayName", pseudo_name AS "pseudoName",
               slug, country_code AS "countryCode"
        FROM users
-       WHERE phone_number = $1
+       WHERE identity_hash = $1
        LIMIT $2`,
-      [normalisedPhone, limit],
+      [identity.hash(`wa:${normalisedPhone}`), limit],
     )
     return rows
   }

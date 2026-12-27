@@ -42,7 +42,7 @@ export function normalisePhoneForSearch(raw: string): string | null {
   try {
     const parsed = parsePhoneNumberWithError(stripped)
     if (!parsed.isValid()) return null
-    // E.164 is "+27831234567"; drop the leading + to match DB storage format
+    // E.164 is "+27831234567"; drop the leading + to match the collector's senderId format
     return parsed.format('E.164').slice(1)
   } catch {
     return null

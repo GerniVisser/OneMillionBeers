@@ -6,6 +6,7 @@ import {
   stopDb,
   clearTables,
   internalHeaders,
+  testIdentity,
   INTERNAL_TEST_TOKEN,
   nextMessageId,
 } from '../helpers.js'
@@ -210,7 +211,9 @@ describe('GET /v1/global/beer-of-the-week', () => {
   it('skips beers in disabled groups', async () => {
     await postBeer('HIDDEN', daysAgo(1), 'group-hidden')
     await react('HIDDEN', ['wa:1', 'wa:2'], '🍻', 'group-hidden')
-    await pool.query(`UPDATE groups SET disabled = TRUE WHERE source_group_id = 'group-hidden'`)
+    await pool.query('UPDATE groups SET disabled = TRUE WHERE source_group_id = $1', [
+      testIdentity.hash('group-hidden'),
+    ])
     expect(await winner()).toBeNull()
   })
 })
@@ -257,8 +260,12 @@ describe('GET /v1/global/highlights', () => {
   it('leaves out hidden and disabled groups', async () => {
     await post('group-hidden', 'H1')
     await post('group-off', 'O1')
-    await pool.query(`UPDATE groups SET hidden = TRUE WHERE source_group_id = 'group-hidden'`)
-    await pool.query(`UPDATE groups SET disabled = TRUE WHERE source_group_id = 'group-off'`)
+    await pool.query('UPDATE groups SET hidden = TRUE WHERE source_group_id = $1', [
+      testIdentity.hash('group-hidden'),
+    ])
+    await pool.query('UPDATE groups SET disabled = TRUE WHERE source_group_id = $1', [
+      testIdentity.hash('group-off'),
+    ])
     expect((await highlights()).topGroups).toEqual([])
   })
 })

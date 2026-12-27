@@ -56,7 +56,7 @@ export async function syncGroup(
     if (pictureUrl) {
       const buffer = await downloadBuffer(pictureUrl)
       if (buffer) {
-        avatarUrl = await uploadGroupAvatar(sourceGroupId, buffer)
+        avatarUrl = await uploadGroupAvatar(buffer)
       }
     }
   } catch (err) {

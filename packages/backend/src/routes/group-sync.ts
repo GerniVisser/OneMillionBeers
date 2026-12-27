@@ -2,12 +2,14 @@ import type { FastifyPluginAsync } from 'fastify'
 import type pg from 'pg'
 import { GroupSyncRequestSchema } from '@omb/shared'
 import { upsertGroup } from '../db/queries.js'
+import type { IdentityHasher } from '../lib/identity.js'
 import { requireInternalToken } from '../lib/internal-auth.js'
 
 export const groupSyncRoutes: FastifyPluginAsync<{
   pool: pg.Pool
   internalToken: string
-}> = async (app, { pool, internalToken }) => {
+  identity: IdentityHasher
+}> = async (app, { pool, internalToken, identity }) => {
   app.addHook('onRequest', requireInternalToken(internalToken))
 
   app.put(
@@ -21,7 +23,7 @@ export const groupSyncRoutes: FastifyPluginAsync<{
       }
 
       const { name, avatarUrl, inviteCode } = parse.data
-      await upsertGroup(pool, sourceGroupId, name, avatarUrl, inviteCode)
+      await upsertGroup(pool, identity.hash(sourceGroupId), name, avatarUrl, inviteCode)
       return reply.status(204).send()
     },
   )

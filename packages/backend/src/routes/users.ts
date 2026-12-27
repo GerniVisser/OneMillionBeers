@@ -10,13 +10,17 @@ import {
   getUserMonthly,
   searchUsers,
 } from '../db/queries.js'
+import type { IdentityHasher } from '../lib/identity.js'
 
-export const userRoutes: FastifyPluginAsync<{ pool: pg.Pool }> = async (app, { pool }) => {
+export const userRoutes: FastifyPluginAsync<{ pool: pg.Pool; identity: IdentityHasher }> = async (
+  app,
+  { pool, identity },
+) => {
   app.get('/v1/users/search', async (request, reply) => {
     const parse = UserSearchQuerySchema.safeParse(request.query)
     if (!parse.success) return reply.status(400).send({ error: 'Invalid query' })
     const { q, limit } = parse.data
-    const results = await searchUsers(pool, q, limit)
+    const results = await searchUsers(pool, identity, q, limit)
     return reply.send({ results })
   })
 
