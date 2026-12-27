@@ -348,7 +348,7 @@
   </div>
   <div class="badges-scroll">
     {#each badges as badge (badge.name)}
-      <div class="badge-tile card" class:badge-locked={!badge.unlocked} title={badge.desc}>
+      <div class={['badge-tile card', { 'badge-locked': !badge.unlocked }]} title={badge.desc}>
         <div class="badge-icon-wrap">
           <span class="badge-icon">{badge.icon}</span>
           {#if !badge.unlocked}
@@ -363,8 +363,7 @@
   <!-- ── Tab bar ───────────────────────────────────────────────── -->
   <div class="tab-bar" role="tablist" aria-label="Profile sections">
     <button
-      class="tab-btn"
-      class:tab-active={activeTab === 'feed'}
+      class={['tab-btn', { 'tab-active': activeTab === 'feed' }]}
       role="tab"
       aria-selected={activeTab === 'feed'}
       onclick={() => (activeTab = 'feed')}
@@ -387,8 +386,7 @@
       Photos
     </button>
     <button
-      class="tab-btn"
-      class:tab-active={activeTab === 'stats'}
+      class={['tab-btn', { 'tab-active': activeTab === 'stats' }]}
       role="tab"
       aria-selected={activeTab === 'stats'}
       onclick={() => (activeTab = 'stats')}

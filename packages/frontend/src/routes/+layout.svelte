@@ -16,7 +16,7 @@
 
 <Nav />
 
-<main class="layout-main" class:loading={!!navigating.to}>
+<main class={['layout-main', { loading: !!navigating.to }]}>
   {@render children()}
 </main>
 

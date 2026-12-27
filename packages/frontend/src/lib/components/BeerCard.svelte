@@ -50,10 +50,9 @@
   }
 </script>
 
-<div class="card-wrap" class:has-reactions={reactionTotal > 0}>
+<div class={['card-wrap', { 'has-reactions': reactionTotal > 0 }]}>
   <div
-    class="card"
-    class:card-new={animating}
+    class={['card', { 'card-new': animating }]}
     onpointerdown={handlePointerDown}
     onclick={handleClick}
     onkeydown={handleKeydown}
@@ -67,14 +66,13 @@
     Masonry a stable, measurable height before any image loads.
   -->
     <div class="photo-wrap">
-      <div class="skeleton" class:skeleton-hidden={imageLoaded} aria-hidden="true"></div>
+      <div class={['skeleton', { 'skeleton-hidden': imageLoaded }]} aria-hidden="true"></div>
 
       <img
         src={item.photoUrl}
         alt="Beer logged by {displayName}"
         loading="lazy"
-        class="photo"
-        class:photo-loaded={imageLoaded}
+        class={['photo', { 'photo-loaded': imageLoaded }]}
         onload={() => (imageLoaded = true)}
       />
 

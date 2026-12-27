@@ -318,8 +318,7 @@
   <!-- Tab bar -->
   <div class="tab-bar" role="tablist" aria-label="Home page sections">
     <button
-      class="tab-btn"
-      class:tab-btn--active={activeTab === 'feed'}
+      class={['tab-btn', { 'tab-btn--active': activeTab === 'feed' }]}
       role="tab"
       aria-selected={activeTab === 'feed'}
       aria-controls="panel-feed"
@@ -344,8 +343,7 @@
       Feed
     </button>
     <button
-      class="tab-btn"
-      class:tab-btn--active={activeTab === 'stats'}
+      class={['tab-btn', { 'tab-btn--active': activeTab === 'stats' }]}
       role="tab"
       aria-selected={activeTab === 'stats'}
       aria-controls="panel-stats"
@@ -369,8 +367,7 @@
       Stats
     </button>
     <button
-      class="tab-btn"
-      class:tab-btn--active={activeTab === 'map'}
+      class={['tab-btn', { 'tab-btn--active': activeTab === 'map' }]}
       role="tab"
       aria-selected={activeTab === 'map'}
       aria-controls="panel-map"
@@ -514,17 +511,14 @@
               </div>
               <ol class="country-lb-list">
                 {#each countries as country, i}
-                  {@const name = regionNames.of(country.countryCode) ?? country.countryCode}
-                  {@const podiumColor = PODIUM_COLORS[i]}
                   <li
-                    class="country-lb-row"
-                    class:country-lb-row--podium={podiumColor}
-                    style={podiumColor ? `--podium-color: ${podiumColor}` : undefined}
+                    class={['country-lb-row', { 'country-lb-row--podium': i < 3 }]}
+                    style:--podium-color={PODIUM_COLORS[i]}
                   >
                     <span class="country-lb-rank">{i + 1}</span>
                     <CountryFlag countryCode={country.countryCode} size={16} />
                     <span class="country-lb-name-wrap">
-                      <span class="country-lb-name">{name}</span>
+                      <span class="country-lb-name">{regionNames.of(country.countryCode)}</span>
                       <span class="country-lb-users">
                         {country.userCount.toLocaleString()}
                         {country.userCount === 1 ? 'user' : 'users'}

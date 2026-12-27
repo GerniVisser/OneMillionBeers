@@ -11,7 +11,7 @@
       <span class="tile-value">{tile.value}</span>
       <span class="tile-label">{tile.label}</span>
       {#if tile.note}
-        <span class="tile-note" class:tile-note--up={tile.trend === 'up'}>{tile.note}</span>
+        <span class={['tile-note', { 'tile-note--up': tile.trend === 'up' }]}>{tile.note}</span>
       {/if}
     </div>
   {/each}

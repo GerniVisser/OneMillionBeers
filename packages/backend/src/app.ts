@@ -33,7 +33,9 @@ export async function buildApp(
         }),
       },
     },
-    trustProxy: 1,
+    // Trust one hop: nginx, or the frontend server passing on the header nginx gave it. The
+    // rate limiter keys on this address. Fastify ignores a plain hop count, so this is a function.
+    trustProxy: (_address, hop) => hop === 0,
   })
 
   await app.register(cors)

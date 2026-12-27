@@ -45,9 +45,10 @@
     <div class="sidebar-section">
       <a
         href="/"
-        class="sidebar-link"
-        class:active={isActive('/')}
-        class:nav-loading={!!navigating.to && isActive('/')}
+        class={[
+          'sidebar-link',
+          { active: isActive('/'), 'nav-loading': !!navigating.to && isActive('/') },
+        ]}
       >
         <svg
           width="18"
@@ -69,9 +70,10 @@
 
       <a
         href="/groups"
-        class="sidebar-link"
-        class:active={isActive('/groups')}
-        class:nav-loading={!!navigating.to && isActive('/groups')}
+        class={[
+          'sidebar-link',
+          { active: isActive('/groups'), 'nav-loading': !!navigating.to && isActive('/groups') },
+        ]}
       >
         <svg
           width="18"
@@ -93,9 +95,10 @@
 
       <a
         href="/users"
-        class="sidebar-link"
-        class:active={isActive('/users')}
-        class:nav-loading={!!navigating.to && isActive('/users')}
+        class={[
+          'sidebar-link',
+          { active: isActive('/users'), 'nav-loading': !!navigating.to && isActive('/users') },
+        ]}
       >
         <svg
           width="18"
@@ -116,9 +119,10 @@
 
     <a
       href="/join"
-      class="join-cta"
-      class:active={isActive('/join')}
-      class:nav-loading={!!navigating.to && isActive('/join')}
+      class={[
+        'join-cta',
+        { active: isActive('/join'), 'nav-loading': !!navigating.to && isActive('/join') },
+      ]}
     >
       <span class="join-cta-text">Join a Group</span>
       <span class="join-cta-arrow">→</span>
@@ -173,9 +177,7 @@
 <nav class="bottom-nav">
   <a
     href="/"
-    class="nav-item"
-    class:active={isActive('/')}
-    class:nav-loading={!!navigating.to && isActive('/')}
+    class={['nav-item', { active: isActive('/'), 'nav-loading': !!navigating.to && isActive('/') }]}
   >
     <svg
       width="19"
@@ -197,9 +199,10 @@
 
   <a
     href="/groups"
-    class="nav-item"
-    class:active={isActive('/groups')}
-    class:nav-loading={!!navigating.to && isActive('/groups')}
+    class={[
+      'nav-item',
+      { active: isActive('/groups'), 'nav-loading': !!navigating.to && isActive('/groups') },
+    ]}
   >
     <svg
       width="19"
@@ -221,9 +224,10 @@
 
   <a
     href="/join"
-    class="nav-item nav-item--join"
-    class:active={isActive('/join')}
-    class:nav-loading={!!navigating.to && isActive('/join')}
+    class={[
+      'nav-item nav-item--join',
+      { active: isActive('/join'), 'nav-loading': !!navigating.to && isActive('/join') },
+    ]}
   >
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="10" fill="rgba(245, 158, 11, 0.55)" />
@@ -239,9 +243,10 @@
 
   <a
     href="/users"
-    class="nav-item"
-    class:active={isActive('/users')}
-    class:nav-loading={!!navigating.to && isActive('/users')}
+    class={[
+      'nav-item',
+      { active: isActive('/users'), 'nav-loading': !!navigating.to && isActive('/users') },
+    ]}
   >
     <svg
       width="19"
@@ -260,8 +265,7 @@
   </a>
 
   <button
-    class="nav-item nav-item--more"
-    class:active={moreOpen}
+    class={['nav-item nav-item--more', { active: moreOpen }]}
     onclick={toggleMore}
     aria-label="More options"
     aria-expanded={moreOpen}

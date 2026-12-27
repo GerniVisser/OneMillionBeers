@@ -24,6 +24,11 @@
   const name = (e: LeaderboardEntry) => e.user.displayName ?? e.user.pseudoName ?? 'Anonymous'
   const rankColor = (rank: number) => RANK_COLORS[rank] ?? 'var(--color-beer-amber)'
 
+  function gapText(entry: LeaderboardEntry, above: LeaderboardEntry): string {
+    const gap = above.beerCount - entry.beerCount
+    return gap > 0 ? `${gap.toLocaleString()} behind #${above.rank}` : `Level with #${above.rank}`
+  }
+
   const podium = $derived(entries.slice(0, 3))
   const rest = $derived(entries.slice(3))
   const leaderCount = $derived(entries[0]?.beerCount ?? 0)
@@ -51,9 +56,13 @@
       <ol class="podium" aria-label="Top three">
         {#each podiumOrder as entry (entry.user.id)}
           <li
-            class="podium-spot"
-            class:podium-spot--first={entry === podium[0]}
-            class:podium-spot--third={entry === podium[2]}
+            class={[
+              'podium-spot',
+              {
+                'podium-spot--first': entry === podium[0],
+                'podium-spot--third': entry === podium[2],
+              },
+            ]}
             style="--rank-color: {rankColor(entry.rank)}"
           >
             <a href="/users/{entry.user.slug}" class="podium-person">
@@ -81,8 +90,6 @@
     {#if rest.length > 0}
       <ol class="rows">
         {#each rest as entry, i (entry.user.id)}
-          {@const above = i === 0 ? podium[podium.length - 1] : rest[i - 1]}
-          {@const gap = above.beerCount - entry.beerCount}
           <li>
             <a href="/users/{entry.user.slug}" class="row">
               <span class="row-rank">{entry.rank}</span>
@@ -105,9 +112,8 @@
               <span class="row-score">
                 <span class="row-count">{entry.beerCount.toLocaleString()}</span>
                 <span class="row-gap">
-                  {gap > 0
-                    ? `${gap.toLocaleString()} behind #${above.rank}`
-                    : `Level with #${above.rank}`}
+                  <!-- rest starts at the fourth entry, so entries[i + 2] is the one above -->
+                  {gapText(entry, entries[i + 2])}
                 </span>
               </span>
             </a>

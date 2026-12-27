@@ -311,8 +311,7 @@
 <!-- ── Sticky tab bar ─────────────────────────────────────────────────── -->
 <div class="tab-bar" role="tablist" aria-label="Group page sections">
   <button
-    class="tab-btn"
-    class:tab-btn--active={activeTab === 'feed'}
+    class={['tab-btn', { 'tab-btn--active': activeTab === 'feed' }]}
     role="tab"
     aria-selected={activeTab === 'feed'}
     aria-controls="panel-feed"
@@ -337,8 +336,7 @@
     Feed
   </button>
   <button
-    class="tab-btn"
-    class:tab-btn--active={activeTab === 'stats'}
+    class={['tab-btn', { 'tab-btn--active': activeTab === 'stats' }]}
     role="tab"
     aria-selected={activeTab === 'stats'}
     aria-controls="panel-stats"
@@ -362,8 +360,7 @@
     Stats
   </button>
   <button
-    class="tab-btn"
-    class:tab-btn--active={activeTab === 'leaderboard'}
+    class={['tab-btn', { 'tab-btn--active': activeTab === 'leaderboard' }]}
     role="tab"
     aria-selected={activeTab === 'leaderboard'}
     aria-controls="panel-leaderboard"

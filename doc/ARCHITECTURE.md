@@ -137,7 +137,7 @@ Multiple collectors can run simultaneously as separate services. WhatsApp is the
 
 `@fastify/swagger` and `@fastify/swagger-ui` are registered when `NODE_ENV` is not `production`, and serve an API explorer at `/docs`. The production nginx config does not expose it either.
 
-It currently lists paths only. Routes validate with Zod inside their handlers rather than declaring schemas to Fastify, so no request or response shapes reach the generated spec. `fastify-type-provider-zod` is installed for this but not wired in.
+It currently lists paths only. Routes validate with Zod inside their handlers rather than declaring schemas to Fastify, so no request or response shapes reach the generated spec.
 
 ### Test-driven development (backend)
 

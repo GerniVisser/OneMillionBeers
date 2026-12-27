@@ -94,9 +94,3 @@ Import schemas and inferred types from `@omb/shared` via the workspace protocol.
 The design is mobile-first. Smooth navigation and controls on phones are the main focus. The user should never be confused about what to do next or what they are looking at. The style is fun and a little cartoonish, close to a social media feed, with engagement and statistics at the centre.
 
 Theme colours and fonts are defined once, in `src/app.css`. Use those variables rather than new hex values. On phones the navigation is a bar at the bottom; from 768 px it is a sidebar.
-
----
-
-## Unused components
-
-Nothing imports `Footer`, `GroupSearch`, `LiveBadge`, `LoadMoreButton` or `StatCard`, and the home page imports `StatsStrip` without rendering it. They are leftovers from earlier designs.

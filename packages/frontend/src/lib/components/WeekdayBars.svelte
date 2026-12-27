@@ -16,8 +16,7 @@
       <span class="weekday-label">{day.name}</span>
       <div class="weekday-track">
         <div
-          class="weekday-fill"
-          class:weekday-fill--peak={day === peakDay && day.count > 0}
+          class={['weekday-fill', { 'weekday-fill--peak': day === peakDay && day.count > 0 }]}
           style="width:{day.pct * 100}%"
         ></div>
       </div>

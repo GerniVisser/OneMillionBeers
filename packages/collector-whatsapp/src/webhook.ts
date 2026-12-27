@@ -232,8 +232,7 @@ async function handleMessage(body: Record<string, unknown>, logger: Logger): Pro
 
 function isHdChild(payload: Record<string, unknown>): boolean {
   const message = (payload._data as Record<string, unknown> | undefined)?.message as
-    | Record<string, unknown>
-    | undefined
+    Record<string, unknown> | undefined
   const contextInfo = message?.messageContextInfo as Record<string, unknown> | undefined
   const association = contextInfo?.messageAssociation as Record<string, unknown> | undefined
   return association?.associationType === 'HD_IMAGE_DUAL_UPLOAD'
@@ -328,8 +327,7 @@ async function handleRevokedMessage(body: Record<string, unknown>, logger: Logge
   // payload.after is the revoke itself, posted in the same chat as its target.
   const after = payload.after as Record<string, unknown> | undefined
   const afterKey = (after?._data as Record<string, unknown> | undefined)?.key as
-    | Record<string, unknown>
-    | undefined
+    Record<string, unknown> | undefined
   const groupJid = (after?.from ?? afterKey?.remoteJid) as string | undefined
   if (!groupJid?.endsWith('@g.us')) {
     logger.warn({ msgId }, 'message.revoked event has no group JID — ignoring')
