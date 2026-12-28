@@ -480,7 +480,8 @@ What to do with each outcome:
 | Outcome                                     | Action                                                                      |
 | ------------------------------------------- | --------------------------------------------------------------------------- |
 | Valid, no hold reasons                      | Show                                                                        |
-| Valid, with hold reasons                    | Hold                                                                        |
+| Valid, only reason is `beer.present:no`     | Ask once more. Hold only if the second answer has a hold reason too         |
+| Valid, any other hold reason                | Hold                                                                        |
 | The model refused (`ModelError.refused`)    | Hold, reason `refused`                                                      |
 | `decodeAnalysis` throws                     | Ask again at once. After 3 unusable answers, hold, reason `unusable`        |
 | Timeout, network error, 429, 5xx            | Keep waiting and retry: 30 s, then doubling, up to 15 min                   |
@@ -488,6 +489,8 @@ What to do with each outcome:
 | The stored photo gives 404                  | Hold, reason `photo_missing`                                                |
 
 Our own faults must never hold a beer, and must never show one unchecked.
+
+Asking twice follows "if in doubt, count it". In the two full passes, no beer was held both times, while 56 of the 60 non-beer photos were. Only photos about to be held for showing no beer are asked again, so it costs almost nothing.
 
 ## What not to trust yet
 
