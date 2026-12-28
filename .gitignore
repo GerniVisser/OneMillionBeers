@@ -51,3 +51,6 @@ doc/TODO
 # Ideas
 ideas/
 talk/
+
+# Photo benchmark: downloaded photos, model answers and review marks
+packages/photo-bench/data/
