@@ -372,6 +372,7 @@
           ['Real beers wrongly held', (s) => pc(s.beerHeld, s.beer)],
           ['Beers held for another concern', (s) => s.flagged],
           ['Valid JSON', (s) => pc(s.valid, s.answered)],
+          ['Answers unwrapped from a list', (s) => s.unwrapped],
           ['API errors', (s) => s.errors],
           ['Typical time per photo', (s) => `${(s.medianMs / 1000).toFixed(1)} s`],
           ['Cost of this run', (s) => `$${s.usd.toFixed(3)}`],

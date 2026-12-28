@@ -12,6 +12,10 @@ export interface ModelConfig {
   name: string
   direct: { via: 'anthropic' | 'openai' | 'dashscope'; model: string }
   openrouter: string
+  /** Overrides openrouter_routing for this model only. */
+  openrouter_routing?: Record<string, unknown>
+  /** Set this when the supplier caps new accounts. */
+  max_per_minute?: number
   thinking: 'off' | 'low' | 'medium' | 'high'
   usd_per_million: { in: number; out: number }
 }

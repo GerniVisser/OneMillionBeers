@@ -98,7 +98,7 @@ export function createAsk(
     openrouter: {
       max_tokens: config.max_output_tokens,
       reasoning: { effort },
-      provider: config.openrouter_routing,
+      provider: { ...config.openrouter_routing, ...model.openrouter_routing },
       usage: { include: true },
     },
     openai: { max_completion_tokens: config.max_output_tokens, reasoning_effort: effort },

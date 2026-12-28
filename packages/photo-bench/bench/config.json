@@ -16,6 +16,7 @@
       "name": "GPT-6 Luna",
       "direct": { "via": "openai", "model": "gpt-6-luna" },
       "openrouter": "openai/gpt-6-luna",
+      "max_per_minute": 18,
       "thinking": "low",
       "usd_per_million": { "in": 0.1, "out": 0.5 }
     },
@@ -23,6 +24,7 @@
       "name": "Qwen3.7-Flash",
       "direct": { "via": "dashscope", "model": "qwen3.7-flash" },
       "openrouter": "qwen/qwen3.7-flash",
+      "openrouter_routing": { "require_parameters": false },
       "thinking": "off",
       "usd_per_million": { "in": 0.03, "out": 0.13 }
     }

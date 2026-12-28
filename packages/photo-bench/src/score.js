@@ -4,7 +4,7 @@
 /**
  * @typedef {'beer' | 'not_beer' | 'unclear'} Truth
  * @typedef {{ show_when: Record<string, unknown[]>, review_field: string, review_if_any: string[] }} Rules
- * @typedef {{ photo: string, model: string, status: 'ok' | 'invalid' | 'refused' | 'error', output?: unknown, error?: string, ms: number, tokens_in: number, tokens_out: number, usd: number }} Result
+ * @typedef {{ photo: string, model: string, status: 'ok' | 'invalid' | 'refused' | 'error', output?: unknown, error?: string, unwrapped?: boolean, ms: number, tokens_in: number, tokens_out: number, usd: number }} Result
  */
 
 /** @param {unknown} value @param {string} path @returns {unknown} */
@@ -50,6 +50,7 @@ export function score(results, rules, truth) {
     answered: 0,
     errors: 0,
     valid: 0,
+    unwrapped: 0,
     notBeer: 0,
     notBeerHeld: 0,
     beer: 0,
@@ -69,6 +70,7 @@ export function score(results, rules, truth) {
     s.usd += r.usd
     times.push(r.ms)
     if (r.status === 'ok') s.valid++
+    if (r.unwrapped) s.unwrapped++
     const d = decide(r, rules)
     if (d.beer && d.decision === 'hold') s.flagged++
     if (truth[r.photo] === 'not_beer') {
