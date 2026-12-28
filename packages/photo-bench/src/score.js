@@ -3,7 +3,7 @@
 
 /**
  * @typedef {'beer' | 'not_beer' | 'unclear'} Truth
- * @typedef {{ show_when: Record<string, unknown[]>, review_field: string, review_if_any: string[] }} Rules
+ * @typedef {{ show_when: Record<string, unknown[]>, review_field: string, review_if_any: string[], interest_from?: string[] }} Rules
  * @typedef {{ photo: string, model: string, status: 'ok' | 'invalid' | 'refused' | 'error', output?: unknown, error?: string, unwrapped?: boolean, ms: number, tokens_in: number, tokens_out: number, usd: number }} Result
  */
 
@@ -84,4 +84,30 @@ export function score(results, rules, truth) {
   times.sort((a, b) => a - b)
   s.medianMs = times[Math.floor(times.length / 2)] ?? 0
   return s
+}
+
+/**
+ * How often a photo people reacted to gets a higher score than one nobody reacted to. 0.5 is
+ * guessing and 1 is perfect. Ties count as half. Null when there is nothing to compare.
+ * @param {Result[]} results @param {Rules} rules @param {Record<string, number | undefined>} reactions
+ * @returns {{ chance: number, popular: number, ordinary: number } | null}
+ */
+export function interest(results, rules, reactions) {
+  const paths = rules.interest_from ?? ['scores.composition', 'scores.scenery', 'scores.fun']
+  /** @type {number[]} */
+  const popular = []
+  /** @type {number[]} */
+  const ordinary = []
+  for (const r of results) {
+    const count = reactions[r.photo]
+    if (r.status !== 'ok' || count === undefined) continue
+    const total = paths.reduce((sum, path) => sum + Number(field(r.output, path)), 0)
+    if (Number.isNaN(total)) continue
+    ;(count > 0 ? popular : ordinary).push(total)
+  }
+  if (!popular.length || !ordinary.length) return null
+  let wins = 0
+  for (const a of popular) for (const b of ordinary) wins += a > b ? 1 : a === b ? 0.5 : 0
+  const chance = wins / (popular.length * ordinary.length)
+  return { chance, popular: popular.length, ordinary: ordinary.length }
 }

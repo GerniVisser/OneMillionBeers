@@ -29,7 +29,7 @@ Edit the prompt, schema or rules on the page, start with 20 photos, and press **
 | `bench/prompt.txt`  | The prompt sent with every photo                                       |
 | `bench/schema.json` | The JSON format every answer must follow                               |
 | `bench/config.json` | Models, prices, spending limit, and the rules that decide show or hold |
-| `bench/photos.json` | The 500 photos and their expected answers                              |
+| `bench/photos.json` | The 637 photos and their expected answers                              |
 | `bench/labels.json` | Labels you corrected and photos you checked. Commit it to share them   |
 | `data/`             | Downloaded photos, runs and "best answer" picks. Ignored by git        |
 
@@ -38,6 +38,16 @@ Changing `rules` needs no new run: the page re-scores the saved answers. If you 
 ## The photos
 
 Almost every photo on the site is a real beer, so most of the "not a beer photo" examples are made from real ones: a crop with no beer in it, or a mock chat screenshot. A caption or sticker on a real beer photo still counts as a beer, and so does an empty glass or a drink that might be a beer. `make` in `photos.json` holds the recipe. To test real memes or other images, drop them into `data/extra/not_beer/` or `data/extra/beer/`. They go to the front of the list.
+
+Three groups show what people liked and disliked, using the WhatsApp reactions from 12 November to 28 December 2026:
+
+- `most_reactions`: photos with 5 or more reactions.
+- `no_reactions`: for each of those, the photo nobody reacted to that was posted closest in time in the same WhatsApp group.
+- `crossed_out`: photos that got a ❌ or 👎, mostly from two or more people.
+
+The results show how often each model scores a popular photo above an ordinary one. It adds up the composition, scenery and fun scores. To use other fields, list them in `rules.interest_from`.
+
+Deleted photos can't be tested. Deleting the WhatsApp message removes the photo from storage for good.
 
 The expected answers were labelled by Claude by eye. Correct them under **Check photos** before trusting a score. Click a photo for the original file, label it with the keys 1, 2 and 3, and move with the arrow keys. **Score only photos I have checked** leaves the rest out of the results.
 

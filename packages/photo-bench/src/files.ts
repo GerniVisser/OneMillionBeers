@@ -38,6 +38,8 @@ export interface Photo {
   truth: Truth
   /** Why the label is uncertain or easy to get wrong. */
   note?: string
+  /** Emoji reactions in WhatsApp. Only set on photos chosen to test the scores. */
+  reactions?: number
   /** How to turn a real beer photo into a test image that should be held. */
   make?: { crop?: [number, number, number, number]; meme?: [string, string]; screenshot?: string }
 }

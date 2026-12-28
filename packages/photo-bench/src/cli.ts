@@ -12,7 +12,7 @@ const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     port: { type: 'string', default: '4400' },
-    limit: { type: 'string', default: '500' },
+    limit: { type: 'string' },
     model: { type: 'string', multiple: true },
     retry: { type: 'string' },
     out: { type: 'string', default: 'photo-bench.html' },
@@ -25,7 +25,11 @@ async function runFromTerminal(): Promise<void> {
   const names = (JSON.parse(settings.config) as Config).models.map((m) => m.name)
   const run = values.retry
     ? await readRun(values.retry)
-    : await createRun(settings, photos.slice(0, Number(values.limit)), values.model ?? names)
+    : await createRun(
+        settings,
+        photos.slice(0, Number(values.limit ?? photos.length)),
+        values.model ?? names,
+      )
   if (!run) throw new Error(`No run called ${values.retry}`)
   console.log(`Run ${run.id}: ${run.photos.length} photos, ${run.models.join(', ')}`)
   const stop = new AbortController()

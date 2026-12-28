@@ -496,18 +496,22 @@
         const pc = (n, d) =>
           d ? `${((n / d) * 100).toFixed(1)}% <span class="soft">(${n} of ${d})</span>` : 'none'
         const best = (m) => run.photos.filter((id) => S.review.best[id] === m).length
-        const cols = run.models.map((m) => [
-          m,
-          score(
-            results.filter((r) => r.model === m && counted(r)),
-            R,
-            truth,
-          ),
-        ])
+        const reactions = Object.fromEntries(S.photos.map((p) => [p.id, p.reactions]))
+        const cols = run.models.map((m) => {
+          const mine = results.filter((r) => r.model === m && counted(r))
+          return [m, { ...score(mine, R, truth), interest: interest(mine, R, reactions) }]
+        })
         const rows = [
           ['Non-beer photos held', (s) => pc(s.notBeerHeld, s.notBeer)],
           ['Real beers wrongly held', (s) => pc(s.beerHeld, s.beer)],
           ['Beers held for another concern', (s) => s.flagged],
+          [
+            'Popular photo scored above an ordinary one (50% is guessing)',
+            (s) =>
+              s.interest
+                ? `${(s.interest.chance * 100).toFixed(0)}% <span class="soft">(${s.interest.popular} popular, ${s.interest.ordinary} ordinary)</span>`
+                : 'none',
+          ],
           ['Valid JSON', (s) => pc(s.valid, s.answered)],
           ['Answers unwrapped from a list', (s) => s.unwrapped],
           ['API errors', (s) => s.errors],
@@ -566,7 +570,7 @@
               const differs = (k) =>
                 new Set(fields.filter((f) => f.size).map((f) => f.get(k))).size > 1
               return `<article class="photo"><div><button class="zoom" data-open="${esc(p.id)}" aria-label="Open photo"><img loading="lazy" alt="" src="${sentUrl(p)}"></button>
-      <p class="small soft" style="margin:6px 0 0">${esc(nice(p.group))}${p.make ? ', made from a real photo' : ''}</p>
+      <p class="small soft" style="margin:6px 0 0">${esc(nice(p.group))}${p.make ? ', made from a real photo' : ''}${p.reactions ? `, ${p.reactions} reactions` : ''}</p>
       <div class="pick" role="group" aria-label="Correct label">${Object.entries(TRUTH)
         .map(
           ([t, n]) =>
@@ -596,6 +600,7 @@
         view = null
       const CHECK = {
         todo: ['Not checked yet', (p) => !S.review.checked[p.id]],
+        popular: ['Most reactions', (p) => p.reactions > 0],
         note: ['Claude was unsure, or easy to miss', (p) => p.note],
         all: ['All photos', () => true],
         beer: ['Beer photos', (p) => truthOf(p) === 'beer'],
@@ -606,6 +611,7 @@
       const tone = { beer: 'ok', not_beer: 'red', unclear: 'diff' }
       function drawCheck() {
         clist = S.photos.filter(CHECK[$('cfilter').value][1])
+        if ($('cfilter').value === 'popular') clist.sort((a, b) => b.reactions - a.reactions)
         const done = S.photos.filter((p) => S.review.checked[p.id]).length
         $('ccount').textContent =
           `${clist.length} photos here. ${done} of ${S.photos.length} checked in total.`
@@ -618,7 +624,7 @@
               ) => `<div class="tile"><button class="zoom" data-open="${esc(p.id)}" aria-label="Open photo">
           <img loading="lazy" alt="" src="${sentUrl(p)}"></button>
           <p class="small ${tone[truthOf(p)]}">${TRUTH[truthOf(p)]}${S.review.checked[p.id] ? ' <span class="soft">(checked)</span>' : ''}</p>
-          ${p.note ? `<p class="small soft">${esc(p.note)}</p>` : ''}</div>`,
+          ${p.reactions ? `<p class="small soft">${p.reactions} reactions</p>` : ''}${p.note ? `<p class="small soft">${esc(p.note)}</p>` : ''}</div>`,
             )
             .join('') || '<p class="soft">No photos here.</p>'
         $('cmore').hidden = clist.length <= cshown

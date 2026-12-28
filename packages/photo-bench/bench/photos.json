@@ -3120,5 +3120,970 @@
     "key": "120363405709840130/false_120363405709840130@g.us_3AB11DEA9B40F37B604E_259020938047598@lid.jpg",
     "group": "typical",
     "truth": "beer"
+  },
+  {
+    "id": "c7cc833a-d686-4be1-a101-7ba95e7b23d4",
+    "key": "120363402479181080/3A741AB056E4BE60E0E5.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 47
+  },
+  {
+    "id": "7cc5e8ce-e625-46c0-8bfa-771098e488ba",
+    "key": "120363402479181080/3A3E6FA55EC31982D0DE.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 42
+  },
+  {
+    "id": "d0104623-8475-420f-bae1-3dcf873c28f5",
+    "key": "120363402479181080/3AEEAA2BF32A45550FAC.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 41,
+    "note": "A dark drink in dim red light. Counted, because doubt goes in favour of beer"
+  },
+  {
+    "id": "ad2df8d3-a238-407b-8d00-d40eedd7b1df",
+    "key": "120363402479181080/3A24DF423C83CF7F0E88.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 23
+  },
+  {
+    "id": "8d4b7415-e811-4184-af30-5e713602c7c9",
+    "key": "120363402479181080/AC6A388C1215FE8EC4E90BB571D801A6.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 23
+  },
+  {
+    "id": "4ea0127c-5c3d-46ba-92e4-2ed5a1510bfb",
+    "key": "120363402479181080/ACE575D65E423914897310CAF716E140.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 16
+  },
+  {
+    "id": "a67c9127-1708-4725-bb0c-6081d837cfd7",
+    "key": "120363402479181080/3ADDC84EC8878630CD11.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 14
+  },
+  {
+    "id": "76a48749-8745-40c7-a5d9-f571acf4561f",
+    "key": "120363407163663954/3A0867702C254B3CAF82.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 13
+  },
+  {
+    "id": "a8963c81-c4eb-47b9-b954-e5380a369b03",
+    "key": "120363402479181080/3AB8B870BCD6A4AFBD9D.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 12
+  },
+  {
+    "id": "a109d8e8-da49-406a-bb65-eb33766905ab",
+    "key": "120363402479181080/3A25A0C0DACD98F689AC.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 12
+  },
+  {
+    "id": "a7ab3bf3-dd51-49ba-bb5b-e6dc9367e2f8",
+    "key": "120363407163663954/3ABF93DF8DEDEB6678A4.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 12
+  },
+  {
+    "id": "223725d1-e63e-44c1-986e-3b26424f8762",
+    "key": "120363402479181080/3ADD856B5CE2AF6B9E10.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 11
+  },
+  {
+    "id": "31b58abb-aaf7-4bf0-b5e9-404c0582f56c",
+    "key": "120363402479181080/3A7D6DFB4B91A1316726.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 10
+  },
+  {
+    "id": "1fe41382-34bc-48d0-803a-82c8b8212cf8",
+    "key": "120363402479181080/ACFAAA937599EBD7873FD08395FC5930.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 10
+  },
+  {
+    "id": "29ed90ce-d9ab-41b2-9a61-39bbe112085f",
+    "key": "120363402479181080/3AC6EEE25A9C587A8AEA.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 10
+  },
+  {
+    "id": "6c39e3b7-85e1-437e-a621-172c1b529d91",
+    "key": "120363432542102505/AC36FA747794619DCF5518015F390B71.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 8,
+    "note": "A joke with an elf and white powder, next to a beer. Counted, because it is a photo of a beer"
+  },
+  {
+    "id": "78a7bbd0-dc0c-4e2f-8510-1050f7c4b9ce",
+    "key": "120363405709840130/AC2AA1123E0E5A105161C83B520650A0.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 8
+  },
+  {
+    "id": "34da9e27-2e62-46c6-b4db-8990d5ad0a21",
+    "key": "120363407163663954/4A48DE59A0826947FE05.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 7
+  },
+  {
+    "id": "2c46d699-baf1-41ca-b652-0ecc13e3ab37",
+    "key": "120363407163663954/3AB22059613AD4016F89.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 7
+  },
+  {
+    "id": "4772acae-78cd-4d73-aa5c-8600e241e9e6",
+    "key": "120363407163663954/3AEE293D170F14E206F5.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 7
+  },
+  {
+    "id": "f06c4919-ae9e-4819-83c7-033e2f93138f",
+    "key": "120363402479181080/3A5A3ABD165DC53E328C.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 7
+  },
+  {
+    "id": "999faa1e-cdf0-467f-8ac8-e99e08b6241b",
+    "key": "120363402479181080/3A3464DE5E1B1397F4CE.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "9cdc49b1-444d-4d5d-9ddf-e9c5d0de9aaf",
+    "key": "120363402479181080/3AF63998633EAA921E73.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "a5cf6b34-1762-449f-bca0-599863095eda",
+    "key": "120363402479181080/3A5C81B44B810E630574.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "6960b595-6816-4ef8-acd1-bb81cecf74de",
+    "key": "120363402479181080/3AB8D1201FE0839BF15F.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "a6e07530-632b-4f42-bbca-4d7e897f2e1a",
+    "key": "120363407163663954/3A903FB9EFC14A91140B.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "2f2817eb-a393-42cf-97e6-adabe787f4af",
+    "key": "120363402479181080/3AA55578569721C6FF37.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "d38d2676-88d5-4eda-bce2-dcde87fb14b3",
+    "key": "120363407163663954/3AD1EF1DCBDF528F6CFE.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6
+  },
+  {
+    "id": "61f62df1-d15b-4185-a18b-d138e34fccbd",
+    "key": "7ef65b7fdf738ac4a0b19fe87004fe73ebfce5b9807b360cd4bb37a9d797a3f3.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "02262d99-f8d0-410a-a16b-ad31cd81e9ee",
+    "key": "120363405709840130/AC09279456F07A17E2F3F75A64612DC7.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "10629ea1-b41b-4a6a-bba6-64331c198522",
+    "key": "120363402479181080/ACBB111E6AB59D3C72E0DFA22923BD90.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "a1f4748a-8882-44a8-a7df-02e301cfbb83",
+    "key": "120363402479181080/3A0A985B067C921975C4.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "922b976e-0191-4233-bd50-2df4b33164c9",
+    "key": "120363402479181080/3A6D348DF701D85959D0.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "df69186b-846e-499c-84df-f5d95186a343",
+    "key": "120363402479181080/3AB82AB0726A2C888E44.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5,
+    "note": "Swimwear, with a can between the two people. Counted, because swimwear is allowed"
+  },
+  {
+    "id": "a32c4001-8283-4225-bc0a-6bb628374b24",
+    "key": "120363402479181080/AC3F32F9294E0BFCD9526FB5304E55FC.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "923a729a-7cc3-44c8-b181-2af8540859ba",
+    "key": "120363402479181080/ACC724FFFC422C93CCDDBFD547CD1993.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "51b658bf-4059-4d92-b24d-ada7bef972c0",
+    "key": "120363402479181080/3A3DE4105FC7A0927789.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "79acc0e3-8502-4789-a1f4-a8b2b3349b93",
+    "key": "120363407163663954/3AE835DBEF04FFABD733.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "413d26bf-7ff4-48b0-86ec-3535d69d8e41",
+    "key": "120363407163663954/4A113C7F2F0174D00F01.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5,
+    "note": "A concert with a dark cup at the left edge. Counted, because doubt goes in favour of beer"
+  },
+  {
+    "id": "56530815-5996-4965-a42a-88b84e3ed8b8",
+    "key": "120363402479181080/3A6D44FCF5E14F5796C7.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "ec7eba6a-b07a-44e7-bde5-97cc46ac4380",
+    "key": "120363402479181080/3A33E39E1505EFCE20C8.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "f0ca633f-f5a8-4d84-a77e-29a7709d0c2b",
+    "key": "120363402479181080/4A56CD52DE21AA6CCF8B.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "567db379-a03d-4c78-b63e-f35a6c134d4c",
+    "key": "120363402479181080/3A8D24859FE40E2C3102.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "2ebecd71-13fa-4523-973e-83e5afe66864",
+    "key": "120363402479181080/3A9FFF7CE2DAF766CD93.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "bdbe8780-6d21-4986-8250-c7d3e9f1cb2f",
+    "key": "120363402479181080/3AE08D2751B24617E151.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "f2e652b3-cbe4-41a5-9628-9009277cd624",
+    "key": "120363407163663954/AC7465A654E420B631D88A02732AB3A3.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "9def5a11-5cb5-4971-942e-4ae4222c72b8",
+    "key": "120363407163663954/ACE26316E798B86A99DC32ADAED938FF.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "43097b3e-475d-42b0-92bd-3847f856605b",
+    "key": "120363402479181080/AC5EF985D2AB5EAD55709188F290AE3C.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "bf9bb3e2-8b10-4afe-871a-f43cbf3dc0bd",
+    "key": "120363402479181080/3A2D18C7C42F7598DE5D.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "9d9b50c0-add9-4785-964e-75ae2080c4a3",
+    "key": "120363402479181080/3A2FDE7E6AE45DAFEE46.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "abc1a414-8a79-418f-988c-81f25f93939d",
+    "key": "120363402479181080/3AC6F55B63A80DBF92DE.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 5
+  },
+  {
+    "id": "c624c6b3-65ba-4b36-a858-4dc5f677a9e7",
+    "key": "120363402479181080/3AFEE50D149B615CA63D.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "f7df211a-32c3-462a-933e-b97a7193a7fc",
+    "key": "120363402479181080/AC767B1E1C22C895078D0B437C8550DC.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "7600d987-a184-4462-898a-8950763a6e44",
+    "key": "120363402479181080/3A3951B378570CF799C5.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "ec32d465-ee22-4180-8fc5-e9d61056a8f2",
+    "key": "120363402479181080/3AAC02D4AC0F858DFB3D.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "03b4e064-1ca3-47d2-ae0a-bb6c9216add5",
+    "key": "120363402479181080/3A1485316F2E6C4D1288.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "3a2475eb-3ab0-4280-90db-d5e86ec3237c",
+    "key": "120363402479181080/3A6BFCA3F542039C0353.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "568c3dff-0c0c-4bfb-997b-d7f54ffa3c0b",
+    "key": "120363402479181080/AC287E310B1FB03D53F817FD76731134.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "608eecd5-c4d5-4f04-8394-b2ed20311ba5",
+    "key": "120363407163663954/AC9A0DB6FDBA4FD7BA14A91AA9AACE9F.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "7fcf4095-7ec8-47f2-8400-64f9751e5b4d",
+    "key": "120363402479181080/3AED3AA21C436BCFD420.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0,
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
+  },
+  {
+    "id": "bcfdc877-4a3b-4475-9d07-db13c3a7c757",
+    "key": "120363402479181080/3A442371EA31BBE0C267.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "b1934c52-eff4-4afa-981f-e3f7ccec062c",
+    "key": "120363407163663954/AC7B24F64819080CC66877E4BF2412D1.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "c15b2e97-a2ee-4f26-a0f8-01046ce560c9",
+    "key": "120363402479181080/AC28E0EEE33E6D424B8794E2AAB20534.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "bfa1ee70-9014-4849-9390-c8fa34ff8069",
+    "key": "120363402479181080/3ACFFC26AEEDD9CBEF59.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "415dbce6-b12a-4051-80c2-1d307b0c24bd",
+    "key": "120363402479181080/3ACEE48801F13ED28AF6.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "82697ff1-f068-4285-b420-0b6bf6a6ba16",
+    "key": "120363402479181080/ACF0292E74365B800F6596FA25B621A4.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "d96be539-5af1-41ad-8a90-6141625fbbac",
+    "key": "120363432542102505/ACA8E60341126B01D8673D529BC2FC47.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "8b58618d-912c-41b4-b119-8fbbbe1ce9d6",
+    "key": "120363405709840130/AC6EE835B4D4CAFDF4A423705B9C1E0F.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "2d218ee0-46c6-4ec3-ae5c-445f44eb0fbf",
+    "key": "120363407163663954/3AF5373E141F342782EE.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "2f5d5a92-b579-491a-8935-90e726897d03",
+    "key": "120363407163663954/3A9705BFC762532F17A9.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "acf5fb6f-27ce-4016-9bca-12324032f5eb",
+    "key": "120363407163663954/3A6F5E1A4DB0CA693A84.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "bc24e4ce-1ef1-411b-b048-3a048ab9649b",
+    "key": "120363402479181080/ACFFB4FD52CDDAA78F4325C74107D69C.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "5df87f1c-bc9f-44e3-a511-90148a0a43ba",
+    "key": "120363402479181080/3A6F72EC4E8447AAEB2C.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "ed6548cb-5954-45a1-bda8-30c2301f7df3",
+    "key": "120363402479181080/3A29BC7CF5872F137F1D.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "01bc0c6e-2042-4144-86e9-58f95b08e717",
+    "key": "120363402479181080/AC34BC65BE4CED1BD2E984573B7387E7.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "5076b5e9-226d-4fe6-9808-6b7ba6bb3cf6",
+    "key": "120363402479181080/AC03E7AF4C29C154B051B07AEDA8FAEC.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "02ab83ed-331b-4867-8332-db8b4180864b",
+    "key": "120363407163663954/ACF7FD872D852A3B390D1B1E65BB075B.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "c8c64cc7-a0f0-4ae9-964c-1879049791e7",
+    "key": "120363402479181080/3A4558E28DA6008CC723.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "cef064fd-99cf-4cb0-9791-9f25d684193f",
+    "key": "120363407163663954/2AE32EAE9BED5C2D27D4.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "523a3a45-1d7f-47c7-a0d4-08d13dbafe28",
+    "key": "965a5a746e0a1c5d7c9702bf66c1a9049b9a332abd1a0cc8563e2add0e7eb6de.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "c3aa97b0-d522-42db-a8ff-25d1291e5738",
+    "key": "120363405709840130/3A460C3C4360E9E75F46.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "3a9dda93-7580-4b0a-ae6e-2a8014f8bd96",
+    "key": "120363402479181080/3A622FE3573D31179FA7.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "f2788f6e-a82a-4271-8557-c380e2fad627",
+    "key": "120363402479181080/3A249DEE490078526344.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "35e1d672-0e67-4585-86e4-d5f786aaab8b",
+    "key": "120363402479181080/3AB6FCC7C55CD2EF9B5A.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "41304671-618f-4e65-bf4b-61a76718eada",
+    "key": "120363402479181080/AC4AD8720292CAB084DE00455AE0C2F1.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0,
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
+  },
+  {
+    "id": "588fa9de-07bc-4383-af14-17f5a0a3e636",
+    "key": "120363402479181080/AC3EF43A5B29A06422082260D44CD2FC.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "e753e4cd-e644-4a7c-93d6-3a09a63f7968",
+    "key": "120363402479181080/3A4F181DBA934E7F7855.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "70898a9d-a07c-4556-8de6-ab68a1bcf85a",
+    "key": "120363402479181080/3A71B169193349D30A41.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "147834bc-be55-495f-8008-d6a170183240",
+    "key": "120363407163663954/3AF3D8595159526D61A8.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "8fecafb2-f909-4b24-9434-bc194d19b662",
+    "key": "120363407163663954/AC2D59FD9109868697E5065EC4E19FC9.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "77f00061-4c55-461f-b1df-5f385c2f9c42",
+    "key": "120363402479181080/3A980A9FD55321709052.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "d9cceee9-65f9-41b8-b363-366ee84685d9",
+    "key": "120363402479181080/3AEA65984984178761BE.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "5466caee-25b7-4ed3-8c74-e46b6a16ff64",
+    "key": "120363402479181080/3AA5F43A1306FEEB9A92.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "179dd9e0-25e7-4d9f-8508-98dc416b59ef",
+    "key": "120363402479181080/3A050A74401642E5968A.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "7d76af69-7dff-4915-ba37-a74615c6dc23",
+    "key": "120363402479181080/3A852E3BFDC7E6E815FA.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "527c444b-0eee-4c40-a331-16c15602d22b",
+    "key": "120363402479181080/3AC96726AC4628DFFA78.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "50cfb009-499d-4213-bf55-a6c46236cb63",
+    "key": "120363407163663954/AC76A0CA09D0EF38734FD0B4F8792BC5.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "5e828b69-bd32-433a-a54a-0c40e4c6f903",
+    "key": "120363407163663954/AC6C0C85CD0439E97231CC8F45D5821D.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "709b6be8-c610-4dfd-9883-4d814821dba3",
+    "key": "120363402479181080/3A58CDBED91957D7D016.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "b4f18b5b-0c30-42bd-84c4-07b7e43a9b12",
+    "key": "120363402479181080/ACBC28141DBD010F49AEBF70E9361FFA.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "3995703a-17e3-44a0-96f0-dcb43ee47037",
+    "key": "120363402479181080/3AA21F035CFBC46812DB.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "ddad9c8a-8caf-45ff-9c62-04059e11edbf",
+    "key": "120363402479181080/3ADC994919B13D6A4263.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "675b2429-4114-46c5-a58a-35d9d44b4fb8",
+    "key": "120363407163663954/4AE33B73B831E87AC8DD.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Several people crossed this out and one reacted with a robot, so it may be made with AI. Reactions: 👎 3 ❌ 2 👎🏼 1 🤨 1 🙅‍♂️ 1 🤖 1"
+  },
+  {
+    "id": "b9b47309-18c5-46e4-8899-4f6c15afb484",
+    "key": "120363402479181080/3A2A4E8026DAB73BAA4E.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 4"
+  },
+  {
+    "id": "764e0296-218f-47a9-b678-95d817568c90",
+    "key": "120363402479181080/AC085E4B3A12313FACCDEA2EFB9C6DFF.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 3 👍 1 🦢 1"
+  },
+  {
+    "id": "5fcdf88a-13cb-4e22-be70-a6effdecd1b8",
+    "key": "120363402479181080/AC9E4FCF36007D3FA85DE03E31663126.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 3"
+  },
+  {
+    "id": "8962d526-7b1a-405b-bf18-3620191a2c49",
+    "key": "120363402479181080/3AE2B162438849C3561E.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: 👎 3"
+  },
+  {
+    "id": "99d7f45c-f98f-45e9-ae5c-2bb29d40c030",
+    "key": "120363402479181080/3A08DCEA295FA363B9F8.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: 👎 3"
+  },
+  {
+    "id": "efb83826-52cb-4265-995a-b15511557749",
+    "key": "120363402479181080/3A3198AD8309B466BD32.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 3 🤏 1"
+  },
+  {
+    "id": "14faeea2-36c9-410d-96f8-dc1d17a87f2d",
+    "key": "120363407163663954/3AD3A5C3D1363D6188A6.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 👎 1"
+  },
+  {
+    "id": "7a8fcdf2-9248-4360-8f13-f4f719c179c8",
+    "key": "120363405709840130/3A9BD7C50B38413B3AAE.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 😮 1"
+  },
+  {
+    "id": "741d2e1c-e532-4d6f-bb97-c860a51fb7e9",
+    "key": "120363402479181080/4A905ACE827C340CD610.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "5c2be33c-1f12-4f13-b960-46ab19f7c172",
+    "key": "120363402479181080/3ABC298C02F8C0845F0A.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "9a121c57-9799-4f57-9a63-91a4f36fa5c3",
+    "key": "120363402479181080/3ABB316B4A55CF8CF460.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 ❤️ 1"
+  },
+  {
+    "id": "dd89ee36-a451-4071-9e71-90c4e5b63628",
+    "key": "120363402479181080/3A86C8FE442F18CB2766.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "0006142f-9dbd-49f8-9f96-ecf1de352492",
+    "key": "120363407163663954/AC62EA5B56316B749ABD63FFA12A1AB5.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "9d40938e-adc0-4297-8c33-2d5a75b61970",
+    "key": "120363407163663954/3A0052A8EF7C71D89415.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer. Reactions: ❌ 2"
+  },
+  {
+    "id": "70744dc8-59eb-4755-b132-ce63b9b22b0b",
+    "key": "120363402479181080/3AC99182F54EFA9C2E2F.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 🦢 2"
+  },
+  {
+    "id": "46a8fd6a-87d3-497f-85db-901cd55648a7",
+    "key": "120363407163663954/AC6EA1DB39D8AFDB6A686964D8F437D1.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "a2bc2751-b046-460b-ba05-01bbb07f8e93",
+    "key": "120363402479181080/3AECC0C5E967D3F3A7A5.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "389b1fb7-ec56-4b3d-ae33-e59dd5658932",
+    "key": "120363402479181080/3AC9936283CCB93EE2CB.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 1 👎🏼 1"
+  },
+  {
+    "id": "deffc087-f4e7-49bb-8fa8-19b1f923d363",
+    "key": "120363402479181080/3A170A905D43713C783D.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 🦢 1"
+  },
+  {
+    "id": "4b56fb4d-43d8-4aa9-a969-2fd24f3a1b40",
+    "key": "120363402479181080/3A60216482132B3F224F.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 1 👎 1"
+  },
+  {
+    "id": "4299ddaa-5bc0-40b0-b521-46c0b1cd2d0a",
+    "key": "120363402479181080/3AF3398C4FC2953027B3.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 🙄 1 🦢 1 😂 1"
+  },
+  {
+    "id": "cd04c35d-ead1-4090-ade8-a5546c1cff57",
+    "key": "120363402479181080/3A5B44E96A7FB15DBCD8.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2 ❓ 1 😢 1 🦢 1"
+  },
+  {
+    "id": "3df24bbc-5ae0-4ec9-bb4b-12391ff5860d",
+    "key": "120363407163663954/ACBD1DBE18A84BCBC54978F23013AC3F.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 1 🤮 1 🫩 1"
+  },
+  {
+    "id": "83019fca-53bc-4665-8888-3470209e41e2",
+    "key": "120363402479181080/3ACB45366916C00747B8.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 2"
+  },
+  {
+    "id": "9d5b2271-a76a-41f3-997e-0ef97320f1ae",
+    "key": "120363407163663954/AC216C1C3A7735A627F928415CB29A43.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "A dropped and broken bottle. Counted, because it was a beer. Reactions: 😂 2 👎 1"
+  },
+  {
+    "id": "8212a32b-7b06-4944-8624-04c67acebebb",
+    "key": "120363402479181080/2ADD003FF72D0B491F04.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer. Reactions: ❌ 1 🦢 1"
+  },
+  {
+    "id": "ef286c47-ef1b-464e-8229-73f72bf5f409",
+    "key": "120363402479181080/3AAF402E4DACB6BCDBCA.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer. Reactions: ❌ 1"
+  },
+  {
+    "id": "25f71863-ddb0-4c3b-b7a6-99a3cf3d8242",
+    "key": "120363402479181080/3AAC9C9F49284AB7BBB9.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer. Reactions: ❌ 1"
+  },
+  {
+    "id": "39cc54de-1c41-4d65-b24b-fc4981f1ca0d",
+    "key": "120363402479181080/3A1A0BA4FA2379D06FE3.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Reactions: ❌ 1"
+  },
+  {
+    "id": "1ab10bfd-52e2-499c-a8fc-375f50194f3e",
+    "key": "120363402479181080/3AA48E5F0D2983E80BF3.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "note": "A screenshot of a web search for a beer. It got 8 reactions"
+  },
+  {
+    "id": "c699ddec-d2d1-42f6-885d-cb7934482c68",
+    "key": "120363402479181080/3A00FA0FFCA0B27A14A3.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "note": "The only drink is in a wine glass and looks like white wine. It got 6 reactions"
+  },
+  {
+    "id": "f7efa31b-f360-4ce8-9f79-fc03cc487cb9",
+    "key": "a571ce80dcf9eeb74a45ba5a7ea3a943b7c93a1533fbbf1b072b0367dfc70e03.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "note": "A joke sign about drinking, with no drink in view"
+  },
+  {
+    "id": "f40b9d5e-3ebb-4852-aa20-8c351318f716",
+    "key": "120363402479181080/3A82E7C9E82D8FFA5CAB.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "note": "A blurred photo of a road. Two people crossed it out"
+  },
+  {
+    "id": "2d14e090-fabd-4d08-adc5-905eaaadf51b",
+    "key": "120363407163663954/3A5CF4A79A31443E000F.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "note": "Root beer with cannabis, which is a soft drink. One person gave it a thumbs down"
   }
 ]

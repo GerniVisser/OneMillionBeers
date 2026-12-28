@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decide, score, type Result, type Rules } from './score.js'
+import { decide, interest, score, type Result, type Rules } from './score.js'
 
 const rules: Rules = {
   show_when: { photo_kind: ['real_photo'], 'beer.present': ['yes'] },
@@ -63,5 +63,27 @@ describe('score', () => {
     )
     expect(s).toMatchObject({ answered: 6, errors: 1, beer: 3, beerHeld: 1, flagged: 1 })
     expect(s).toMatchObject({ notBeer: 2, notBeerHeld: 1 })
+  })
+})
+
+describe('interest', () => {
+  const scored = (photo: string, fun: number): Result =>
+    result(photo, { scores: { composition: 3, scenery: 3, fun } })
+  it('measures how often popular photos outscore ordinary ones', () => {
+    const results = [
+      scored('p1', 5),
+      scored('p2', 3),
+      scored('o1', 3),
+      scored('o2', 2),
+      scored('x', 1),
+    ]
+    expect(interest(results, rules, { p1: 9, p2: 6, o1: 0, o2: 0 })).toEqual({
+      chance: 3.5 / 4,
+      popular: 2,
+      ordinary: 2,
+    })
+  })
+  it('gives null without both kinds of photo', () => {
+    expect(interest([scored('p1', 5)], rules, { p1: 9 })).toBeNull()
   })
 })
