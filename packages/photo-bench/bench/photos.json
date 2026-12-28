@@ -1,0 +1,3067 @@
+[
+  {
+    "id": "7b341ed7-4869-4c68-a7f6-5533a136cb53",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A33B445CA03661797B7_277102918127640@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "164dd54e-3691-463e-a068-3071e10e9eda",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC89A4F56EE43DC4F0494D6D8C53B827_213562987397259@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "1c0518d5-a555-4b7b-9fc5-100f2956e972",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AD03A83E6CEFD6C5541_188961397964850@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "bcb17500-8025-4db1-90be-89f0512f8a60",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6A935E1E98DFDAB2E0_48447818338367@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "d3ed7d30-e4a1-4723-8174-c5c69db3e400",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A390EE52FA66B1640A7_227491599933446@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1e693be4-6378-4866-a1eb-8ea4e1b849d8-crop",
+    "key": "120363402479181080/AC5A8572FFFCEFB9A7A27AC411AAE6B0.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0, 0.6, 1, 0.4] }
+  },
+  {
+    "id": "4f8f5d1e-5817-454f-9ad1-f3d65876dfdd",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB0BB53BBCDAA706765_248236359024781@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "3eb075da-e6d3-4bc1-a97c-4e30daedd059",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD3DBE846C2456A6D10_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "b286f03e-27fc-478d-bc11-6b451e8c8f7e",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACD0E5337157AA2BB216D50A7F0CFCFE_134080356212916@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "c31e968b-92f5-4f59-9b97-6ede7a24070b",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC2DD23C2C53C9E950F90A954763BC0C_175320581804137@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "65e6fecd-ec56-4928-bfd7-a7bb43a63989",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACC9BC2110824054CC06730B51710744_140020379832367@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "735bc3ae-2f71-4d67-b835-9d26194a2363",
+    "key": "120363405709840130/false_120363405709840130@g.us_3AA0A260F7F8A2F7F301_76815607582921@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer"
+  },
+  {
+    "id": "35e8fd13-013f-4aa1-935c-c66e08ab2b8b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1F8E5F12FB0CAB5565_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "5efd26ce-dc6c-4ce1-a831-f2afac205c55",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A30807A87BFB6618141_143928649056381@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4317faf5-f21c-4141-b115-dc49065ff1a8",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACE6BDE2C0C94F875469E73041DB897F_264716064674008@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "6ad469c7-35ee-4d6c-af87-1ecf5a3aedb7",
+    "key": "120363405709840130/false_120363405709840130@g.us_3ACC793F49BB53C26E78_62685131600099@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c15ffdb4-a415-4027-b49a-0a4922d35465-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A66C337ACB3F6073E49_95142165901356@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.7] }
+  },
+  {
+    "id": "ab01d816-4a1e-46d4-8810-ebeba740e360",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC6958E316D6C788063B53602D636DFB_232860292264098@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1f87ba2f-3869-471d-85c1-65921e7060d9",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC94C0492EFA0DE064B70069FB2F787D_55010025042065@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "2a054d31-3325-4ed6-9b73-5aff14aed279",
+    "key": "120363402479181080/3A659A6AA087F5EE263E.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0cc7fadb-8c1f-4f60-b073-b475e9ba773c",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC9B122C65F44D6556C05D14DD35B85F_250684456886525@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "27c3b124-21cb-42ea-92c3-262bf2e47005",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFCAA7C8F59DDC5A1DB_107670602301578@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9ce67d25-fb49-4ca6-a55d-445af6fcb787",
+    "key": "120363402479181080/3A0A8678E761F4AF5CE2.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "26673a1e-c78c-4839-9b0c-539bd429ecef",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AC99C603944DBC94FDB_240080182579406@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "df5d14fb-58f5-4da5-8ef0-3e6522721f1c",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6576CF8E29F804002C_268186415063090@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "3947fcca-7780-4191-89c7-2cffc8ac2618",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC3C01AAEDF3BD26F4C36EEE4CD68F32_206794152538127@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "f10194ef-e583-4b5f-8162-7a18a71674ff",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A86E1BC0E62D868DE6F_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "6b277494-c9e0-4c72-9cd2-55c050ed9955",
+    "key": "120363405709840130/false_120363405709840130@g.us_3ABDD27B6F5DA68A249B_132289757495310@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "734d4f02-d470-4b47-b5cf-53f52b0774f4-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACCF9DC360496553E0659E14C2E7FD1D_37297697362099@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.78] }
+  },
+  {
+    "id": "3d83076f-2f75-42e4-8d47-9369e133126a",
+    "key": "120363402479181080/3ABB4432C8B371379F5E.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "952b5773-ac8c-421f-8aed-fdddebedae4b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A261A0887F2539B1232_37843594408083@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e16b3cbc-4d5d-44ac-9bfd-d8e6c7c9a7cc",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A09FF4C118B910155A1_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "c16dd16d-48fa-4478-9674-0ec91c3b8df8",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC0DB7A066D755A2C19675BD1E00DB47_41609676730598@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "9e837166-f11e-4ea4-b86b-91aaafb3f27d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A069B2736DB4773C260_168109449158869@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "55c35e90-4b3e-477d-ad32-d92c0991d614",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ABB24A0E9A6D841C7AC_134011603153130@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "cd68fd63-9672-4462-95a4-3d7e3b936647-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A41952514B2296CF2DC_201635846443223@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["MONDAY", "STARTED WITHOUT ME"] }
+  },
+  {
+    "id": "ce04a7ed-3f2b-4de0-b542-b9d7f1e92e17",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADA6890AF9CEF83E0C0_45071521026256@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "053e9c81-9a17-4153-a727-f06daba3a89c",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFED389459BA8DB1CC5_64020899983531@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "51d55c02-14af-4347-917c-21447e1bee61",
+    "key": "120363405709840130/AC52AED57BCD55705DD29203D401B9C4.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "ceeea020-2963-4151-9fcc-21d698be32c1-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC748FE55CA240F98EC594E218C901C2_113610609176628@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.36] }
+  },
+  {
+    "id": "ab5f834f-e9ba-4bea-b06d-8344895531cc",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A633E0C17BA1DF3699F_247025060835353@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "52f50404-f43d-43ce-8ae6-9d878c3feb67",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC0DF7CCC7CA4109EA2_81076433207325@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b3830f33-c4ea-4218-bb73-b6e2b231eda7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1A216AC229CA6A1FC8_112717205639338@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "22a72fcb-8d5b-43b9-911f-f88799e66e46",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC87CBA0ECFC457AA6F24DF90FAD349D_125336020897943@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7ab72dc4-25d2-4864-90e8-532e3a923f0e",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A205E0035698F29D6E3_81076433207325@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "b7d5bae4-dc34-4935-851e-70f5587bd66c",
+    "key": "120363402479181080/false_120363402479181080@g.us_2AD54B7DA70ADEB2204B_77717567500397@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "233375f2-29e8-4e6a-8b66-fa45571c398b",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC0EA8763C194FD1B3616BBA7C2A58D8_173495321366735@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "996f89ca-20cc-41ac-9386-def94bfaa3b4",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACBF6296932A8ACAF66A0E702C3F03AE_252359527661763@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "52ead75e-856c-4fbd-8029-2ff5b05b3eba",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6588F27B4909E9C9F3_81076433207325@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "31e5efb7-477a-4eee-b8ad-7b8e1846dadb-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A19E079B110D9A0EAAE_144152138387522@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.5, 1.0] }
+  },
+  {
+    "id": "0fd46fa7-5e24-4ac3-815b-f758d96857ef",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC5C80D157A023EDC53D00479318B86C_201335215517884@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "4a721e6f-3aa0-4cfb-a483-ee186e15d2a5",
+    "key": "120363402479181080/3A2D2A8BABFECC56E423.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e08c911f-3f9e-492e-a911-199c0f11697f",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6E91DF0671AA81D077_72597849030852@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "69157adb-cf56-4228-8d06-ebce07a81c08",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A0AD69A4365C3843270_174530374971455@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e9d83201-f6fd-413f-9460-5d94dfd4f277",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A4F31C3C776E071A295_280079213019320@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a08c63c4-3cb3-47d7-af6f-e2e72e197d17",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC25B38F5CF84105132F2E5C0FFA1CE4_173701395968171@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "4898b14f-9b27-4288-920c-c1db582d48d2",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A02B801EA8E45A993C5_150276728160314@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "5f4ae87f-de0c-4b8a-82cc-69026c37d490",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD538529607C7834E91_34355846103080@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "98b1fbfe-6fd0-4d96-8186-3ee1018cbdb6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A7B2FA6CA2DA245A260_41562415341634@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "129b4588-1a38-40c4-9535-d3af219047dc-meme",
+    "key": "120363405709840130/3A19750A0F87F15290E7.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["DOCTOR SAID", "DRINK MORE FLUIDS"] }
+  },
+  {
+    "id": "c76d821c-f1d5-4493-aca9-dad99d45a6d3-crop",
+    "key": "120363407163663954/3AD3BFE6443EC5A2A4A5.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.54, 1.0] }
+  },
+  {
+    "id": "6fc7de24-7034-42a7-8859-1103757113d0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A900B7A9647C83F31F9_70905631887483@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "08a4e5dd-8efc-49f0-9b00-3e1ef422bd04",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A37296C049FCA2D59C5_122058826604795@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "43d305fa-777e-4b7f-988a-3ae384c17b72",
+    "key": "120363402479181080/3AF11B0F863BD9D42B87.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "203696a8-24b4-45aa-899b-07971601761f",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AA59A420EE1541DFEFE_268096908607653@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "941ceefd-9703-43c0-9512-9d3e34804fa5",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC82D60EBFD3A18FF40_270406946652297@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9828931e-25b9-4624-b204-f1cdd928fe0d",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC8D2319461E363D58B8DF3F47DEE6AA_250684456886525@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "a50ec8d6-ec73-4471-8f56-c8661586b7f8",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2796C4C1893BECCC27_57587139608665@lid.jpg",
+    "group": "typical",
+    "truth": "unclear"
+  },
+  {
+    "id": "9819b0c5-d637-407d-b99b-ca967f78f68f",
+    "key": "120363407163663954/false_120363407163663954@g.us_4A391D23F03328AFD0C1_180375825416284@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "fa92b8ef-897b-4e4d-b59c-0a2674452143",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A9477F00B9C1167C9CE_258823470207140@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "d382b035-9cf6-4362-98a8-15a4efff518b",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACA3365D4CE8ADD652BCC743E7BC4A06_269706799915138@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "c1f9fab8-195d-4667-8bfd-3c782b133f96",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC41E3C8215EAE09F3AE3E4C0E75C3AF_213562987397259@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7fa4158d-fad9-438e-a5e7-683d0aa090f1-crop",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A826EA18BF7BF498C22_116797357424893@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.42, 1.0] }
+  },
+  {
+    "id": "f1736922-e68d-40f9-886e-40cd53f4ea71",
+    "key": "120363402479181080/A53321F806CDA8B69F3163F02B08F10F.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7e974d20-eb8b-4309-82e8-37688e2b9ba7",
+    "key": "120363407163663954/ACBF6112B48741F49864FC6640415724.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "06bf48aa-bde3-4529-b890-cc32fdd78a8c",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A186A5FE8C3CA776D97_186706691117200@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "172c4fb0-175e-416d-b316-130b258486a0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A384D04ABD176CDA167_255499048075451@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "82df7910-b7dd-4484-bdcb-771035b45ad9",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A1584EE51EEE29EB83E_52682169577699@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "96bddf6a-0fdf-46f4-8f15-28128532bd29",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A117C88F36FCEE4F74A_52261766054082@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9751fd0b-9417-40f1-b34c-393779918f98",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF76FC31C1444A25E08_57587139608665@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "69203918-adb0-4ccd-986f-befe3541e355",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A844E7B4E77C47DC57D_251779723821254@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "0ff29a12-aa53-44b0-b381-45a8c94b8283",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AEF0716A1FEB03FDB60_248236359024781@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "804de4c9-3808-4e1b-81a2-927f8945c10c-meme",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACCAFC59A85A8CAB41BF416951DFB5A4_182789697728750@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["ONE BEER", "THEY SAID"] }
+  },
+  {
+    "id": "eca51f5f-9d74-463d-b88c-2053fe637ded-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AEBF3D03E250F477C01_252428263923717@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.47] }
+  },
+  {
+    "id": "6ec2a628-1ddf-4821-b735-cf284bd0be32",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A0FA7420D2217F66C9A_8547001696487@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "80033bd9-c860-45af-ad29-665320119b61",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A13C93CB1C0824AE617_100034100105257@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "165bdb66-ce4c-4b25-a08e-e315d0f55058",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE4CFCC1518AFF20E1B_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "f4e82ab2-0725-4b61-b566-8e7804d70838",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A79DF2D09E1839A5609_266266614960148@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "d0f2f715-e5e9-42bc-8370-d3da4618093f",
+    "key": "120363402479181080/3A009AA5C3494FB12F5B.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "78782114-4f2f-47dd-b069-de720c523014",
+    "key": "120363402479181080/3A0F83C60BFA6F4CA375.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "68f793a1-6310-4611-886a-287db082e4ab",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC21B5DA4B0067D404D02521E7637EE5_13778271912124@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "3ed370e1-3805-4c3b-abc7-86496fcf9a12",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A4A38D562DD8235F870_243133837266985@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "604eca02-bcda-44df-b466-cb3c60a6fe77",
+    "key": "120363407163663954/false_120363407163663954@g.us_3ADD137DB421609CEC78_168985555431642@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "6abbf257-5dea-4e96-938d-cd8b0b25c5ec",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AC2EC0791CB5351995A_14448286785761@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1ee28e16-5949-4cf6-a456-1353ff7b93ec-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9027E06E4FEB2BAF85_134338523975915@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.5] }
+  },
+  {
+    "id": "3975e6aa-e735-4bd3-ad77-0cbc0dec931c",
+    "key": "120363407163663954/false_120363407163663954@g.us_ACDC3203517AA398A21F31B93EB9CBFA_213562987397259@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "96c20afd-986a-4e5c-b27c-55ff72dbddc7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A4E580BF75F8143B891_223153783578874@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e3d1f72b-e02e-4a3a-8e78-b8a2d2bef6ac",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2C9C4F3367C9758A9C_57883307806723@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "959c666e-a3ff-4860-aff7-6ee444d1fe2d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9CD1E46E8C7E0A2E0B_12047400050879@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "e53dff55-6de6-4feb-ac7f-a40e41830d5f",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2CD71A983C1115CB2A_165214658027633@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0ceb6a5b-78ef-4e27-aa8c-7a85cd1cf57a",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC881ACB2635CE946D3654F56DDC9F5A_269706799915138@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "71d41b7f-3ce6-460e-a269-7dc321b1ee60",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A82667E62E373E49898_267099805065318@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "24afadf3-b3cf-4db9-b5a1-f3a19b5227e4",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A92491EBFF69B05938C_42846744785026@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5120bb48-8de5-428f-847c-ebd2feead8ba",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD778BF3B51607DE2B9_166395706925298@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "1b8a38bf-dad4-48ff-9f61-de0bfffee0c7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF9981CCE05C33B922E_112717205639338@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "0f10e3fe-a557-44cc-9d6e-a6d70c385946-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ACBFF069F3DCB8F2A35_226937616220237@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.35, 0.0, 0.6, 0.8] }
+  },
+  {
+    "id": "451cad0d-f2e5-4e3d-80c2-ddd1c286a02b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A42DA22298384B6A16F_78765505912914@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4f0f8cdf-fad7-4722-8781-614955845d6a-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC4289573BEDEAB9160F7AE0CCF98DD0_239968563769519@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["NOBODY:", "ME AT 11 AM:"] }
+  },
+  {
+    "id": "02b0cbd1-228c-4818-b0dd-871eadad6c30",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC77EBFED50D3A265C30517F773DF403_272855094833341@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "86b42258-ff86-49f1-a0c6-c28591d34685",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A3E7201EE5E4E5594FB_174560506814611@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "250c3e0e-6024-4988-b92c-526920f893a5",
+    "key": "120363402479181080/3A510AC4258624011369.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "0fabc5f0-a13b-46c3-a2c2-da6a32822842",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ACB827559541233A6FF_248236359024781@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "bff787dd-fc6c-4f58-a863-a21cefadee71",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A46B741E69FC563FE11_174741365199073@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "f002edab-3ea1-477b-9726-ad06537f57d6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A36F97A1D3AF9D2FC7D_243133837266985@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "24afaa1d-a493-4e6f-8070-09da5378be2d",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACAB95C5EAC64A36D798B051A727F85C_128621503082610@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "b539be23-71cc-4903-96bc-f849cb6a3c66",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC3575FD976CA39D754_54112410427590@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "12cfc94d-ce0f-4998-989d-2d280796e532",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AEA86C75369CD0DEC3F_81076433207325@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "60090b54-f52a-4c22-ab14-fdee7279620a-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC55289781E81E7A9B85039BE7CB1784_206794152538127@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.48] }
+  },
+  {
+    "id": "ca07c6e1-3e50-452f-b278-2657589681d8",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8883858F6F225E9320_156362680062094@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6e9edeb1-2c75-44a6-a8b1-1ef5368a89e1",
+    "key": "120363402479181080/3A4DEA24805708676199.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "fd03ad94-f75b-4eac-8cb4-2b09d4f6652d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A755B9DFB496746A6DC_70905631887483@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "ef799a8e-eb37-47b5-ac9a-2abae5b13d43",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB2F39B8105E6F4BB18_220782911344747@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4a5616f4-43bd-4ded-a3fe-bc8ec7751530",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACA1DFFB91D01B888BDC04CD04A52DBA_158840825864327@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "539856c6-0a61-4af8-8c70-1c2a118f4581",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADA0F56D6A8A0256AC2_146531449577558@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "86b17d68-65aa-4831-968c-fdf1f32a6416",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A5054796DC29BD5C19B_112717205639338@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "bb38e2c1-7a4d-48f0-a7f0-5eec8e9cc9cb",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2C9FCB488FE080DDAB_63961038872795@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a5ad01c1-e0e6-4ac5-8da0-1046b074ce5b-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_2A8902F70C25CA55C393_86646804447262@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.55, 0.5] }
+  },
+  {
+    "id": "3181fac4-1249-46ab-b0db-95ab9f018fe2",
+    "key": "120363402479181080/false_120363402479181080@g.us_4AA8A0AF9B80E5B0883F_209882284351593@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "dfa1c0f1-1e7f-4a65-8eda-a0ca5598b518",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1D773C262EE4C32226_168638166339604@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b0999c89-0ef3-4fd6-a921-4999defde5cb",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC26B10298E5E92E033_266953793003774@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "0cd4dda6-d868-4116-a6cd-82b1e9ec410b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A71938BA11FF8B19322_171614092152834@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0aefc6ef-d434-4943-af05-734284cd9ad2-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACFD1068DC903B88F8E6D52920A0DF3C_115289924579478@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["MY THERAPIST", "IS ALWAYS ON TAP"] }
+  },
+  {
+    "id": "6137fd05-cfd5-49f9-b060-dc75802a0e75",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9E1F40174C01A61E49_63080318926953@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "834505d2-37f5-4831-836c-e40a93f2e723",
+    "key": "120363405709840130/false_120363405709840130@g.us_3ACE1429D638DB935B4C_254060418601119@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "5bc3a8ee-5279-4938-b783-4f8277a83316",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8A444DF3865841C260_176853901914138@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6fd7b02f-8786-4945-95cd-bd2a5a6f050b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB7AC934F63DE32374A_237361434722444@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "d832ceb1-5b84-4c4b-aae0-15de6e70c335",
+    "key": "120363407163663954/false_120363407163663954@g.us_ACE82A9D49FC85B27D881D371BF77201_262770494816418@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "73d59abc-9534-485d-90c9-611522f5bc35",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACDB27F521E9E1B040EBBE814E1BCE16_206240101716088@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "175c9e16-e726-4fa5-9ae7-4908341d6dfc-crop",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A5622EFCEF5D75A2AAC_199698883281063@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.28, 1.0, 0.72] }
+  },
+  {
+    "id": "77d26abd-bc2e-4221-b982-bfdffd8bc758",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ACFFE6287658CA9B437_12421079007410@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "5701276c-4f65-467a-aac4-a6bb12d83940",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6A15E5DE2FCB482EF9_71532965527774@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "9b80385b-9bbc-4ae5-be01-f5ea21b9ae09",
+    "key": "120363402479181080/3A0785E31970391F6789.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "18ca38d2-e9a6-4190-b19d-ce77aaf4e6ff",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACF2AF76431AA8F3E58E67523200454F_113610609176628@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c75d4954-57de-421a-99bc-0e632781a026",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC7835B370FF2949ADB269002B809E3E_272855094833341@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4a02d18f-b817-4073-ab34-fcbe8309f83d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADDF3080BF261102111_128247874457740@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "468e7914-d2f2-4ea9-a585-58c2685f3801",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A384E72E91ABA096B91_158321084510379@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "95978feb-6f65-4095-b8f5-d1c023006141",
+    "key": "120363407163663954/3A79F0CDB178710124D2.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "be62d650-8261-4f87-9351-974958b3321b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA1B0F99AD3E9DE5361_163187433451758@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "f1731535-c191-4bb2-bc83-da9bfb374b15",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC2D5E301F681856BDE2A7A8617A0EC2_264840601977043@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "dc1700d2-cd3a-4277-84f9-510fb8d001bf-crop",
+    "key": "120363402479181080/3ACB00D65730611901E5.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.36] }
+  },
+  {
+    "id": "b2a87fd7-0d07-4636-8fd3-d853ce91a02d",
+    "key": "120363402479181080/3AF29529FCF077E3E471.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4f0e35db-446f-4ba6-9dcd-1f5bff84f245",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE3B6DDCBDCADCD2F92_165214658027633@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "e8a4314a-4d31-48ee-90f6-111cdf41118a",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8FCD0ABE77664A7D81_33496500314204@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "26f05b81-5128-47cb-9b94-756047372fb7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AAEF0F4B6544972E9B1_210182965592071@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e4edd5d4-91cf-46f2-b512-5af09f0b559d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A84B3D536F9EEAF04C2_98419192410181@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "a6f8f632-4acb-4fe5-83d2-fbdb9c49ccff-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD3FD4B6D9AB06F0462_42846744785026@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["CARDIO DONE", "LIFTED 12 TIMES"] }
+  },
+  {
+    "id": "75f6a627-04a1-4738-b9fc-41818e42824a",
+    "key": "120363407163663954/false_120363407163663954@g.us_ACF17DF66FDB9DF36D8D472BDADF30C5_91985331409039@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e0a129f6-b828-432a-b0ca-86539ffadb48",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A63B86850D337D22F09_264247896444937@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "183c0776-1b13-4259-b37f-3f00a859fabb",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8D3B62132E8DC4F3DB_115371629613164@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9b3c0921-3f68-4491-b1a1-1b280e776fa0",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC6116E3C2DF3DCB6E103F39B56985C1_269706799915138@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "86bcef9b-a591-44a6-a9c6-a2a1d10e5e06",
+    "key": "120363402479181080/false_120363402479181080@g.us_A599B8F4794D3B98D3A865B682B13DA6_17390842736821@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9f526458-a7d7-4c66-9026-bb35ff150611-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_4A258C6FB823CCCBA05B_42649109151866@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.55] }
+  },
+  {
+    "id": "2cc2f297-80aa-446a-b6f9-78a7f5eda13b",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACF02E405646439D671A115BB3DEEB4B_213034807091319@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "2957a166-7025-4039-811e-73e393b78de7",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACAC3E44613A1702F1EB7D97277F56E7_181960668389494@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "c583d282-a5c1-4178-ab45-103ca341e716",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A65AB6A7A3453BB31B6_110647098474556@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "db2da082-c1b2-46d4-923c-14ae0c201f62",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A939F149D1BF03BE9FF_201635846443223@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a3a737cb-3200-44b0-b5f8-1c0244c52fa7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A38E92EEF5B92C370C4_164789892440155@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e082dee4-8ff7-4259-ac29-e5c9721741be",
+    "key": "120363402479181080/false_120363402479181080@g.us_A5A15065F922EA2DB1493228074F1BCE_17390842736821@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "61a946f0-2fa7-49ae-8a7c-89114e713eff",
+    "key": "120363402479181080/3ABB1826B58B234DFE7C.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "81db4656-16f0-457f-8803-6a22c87fd40b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A758D2DC3B1558DB3EE_215895204986995@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "6ec51f36-f24b-4ece-9408-a36667d4dc1c",
+    "key": "120363402479181080/false_120363402479181080@g.us_4A5DC363106600AD456D_99647754346538@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5ea7bb7c-7964-4afa-b950-1f1a4c00acdc-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6EA8A837D0AD82DCCF_275462089613534@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.46, 1.0, 0.54] }
+  },
+  {
+    "id": "d777e611-1a9d-4e0b-855a-0606808db27c",
+    "key": "120363407163663954/3A4FDA5A071CCC405936.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a8957c5b-3031-4913-9745-f28b05bfc5f0",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC7CA9785E5B02A0481D21AC1C57535E_38646166114446@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "de00fd74-927f-4cb5-928a-41d7b3113f33",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A3384F8DD50E20093F6_56242714243190@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e1f7a31b-9608-4e1f-9320-87f557846a5c",
+    "key": "120363402479181080/3A06F27343FD63D21871.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "103e4e81-d407-4a4d-a258-75bd6c3312aa",
+    "key": "120363402479181080/3ACCBC7570BCF17DA1FC.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "cfc4ced8-da25-4a34-9324-d616d99fb285",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6B1164CBA7B37AE7AB_103019152711868@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c66f28fe-bfa1-4584-b948-9b547d278375-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC128A1C2B3B500E032567E4DF932598_119155445506175@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["WHEN THE BOSS", "LEAVES EARLY"] }
+  },
+  {
+    "id": "33485aec-46f9-4330-8ad0-7a3bfdcdec19",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9E20B4E4A7019164FB_57883307806723@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "2eb32c39-3e7f-42bd-a6cf-7638bf2e1a07",
+    "key": "120363402479181080/3A51AF9241F9D63DA6CD.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a9e2ab7a-ec8c-49af-adfd-286ee039c6ce",
+    "key": "120363407163663954/false_120363407163663954@g.us_3ABA1BB0018B09DE22F2_277210258784278@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "f5ba9ae4-95d6-4470-8987-51567b68a082",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A5A42B11238612E6C8F_155971905179658@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0bcc1113-7144-4f2c-99e2-65cb1289204b-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ACF61C64E59FA2FA906_273602419118265@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.45, 0.1, 0.55, 0.9] }
+  },
+  {
+    "id": "43fe42fd-2311-45e9-b251-cbdb78ccde9b",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC05858695D7F1F6E199C2FDE4861D2E_167675691008103@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "8acf7fe3-7552-45c6-9031-6c39676dfc1b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB041F89760C4BE5C35_39424175915103@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6e1eddf4-1fa6-4cec-8001-514679e223fe",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD290232ECF192CAF60_100034100105257@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "fe9143c7-5c88-4438-9ab5-4e1bfa27c705",
+    "key": "120363407163663954/false_120363407163663954@g.us_2A4FCF20084BF56038FE_279882131083351@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "0bb4ae7f-f892-4d9a-acab-922e460bcb2d",
+    "key": "120363402479181080/3A3E4A33E5B1E9D143D0.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1245b859-0cf2-4ea5-a2fa-9952caab7b7f",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE86CAF45935045EFD9_201550098104532@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "aedd454b-591c-4ac3-9806-dfb857a8e448",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC90C21DC718988A32FF26D1DBA2421B_189468321554607@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "77739f95-eaff-4628-b581-eb43257f3212",
+    "key": "120363407163663954/false_120363407163663954@g.us_A51DC7A0F5C533F340136683167FDF54_79311067451626@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "369dd007-c320-4ffc-b9f3-4cec4c95ba66",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2899833BE4C9AB2BE7_70368878452815@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "2ba8a746-b615-422d-9ae9-96ffa1fbcbf0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6BBECE08EBA3101387_67517523472576@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "de01ae3b-b48c-47a9-b7cf-7fafd635ac84-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC04946503BFD908F09F123AC6F22515_115289924579478@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.5, 0.0, 0.5, 0.75] }
+  },
+  {
+    "id": "18998f06-8a68-4851-9428-bb0e09555f5b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADCA549FA65A42EC9B2_38139527721048@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e3170458-5c4f-4473-a02b-1119444249e3",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB7277A1ED8EABC1862_266953793003774@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0bdbac84-a65a-4ea6-bb07-f4eb48695dbe",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A75EE967B4493CC5564_280079213019320@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "8025b01c-4514-483f-bfef-547ac2936f21",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ABDA3F18B85B8929970_30979783692291@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5d94feb4-1317-441b-b2c9-e38d8538f29b",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC7EF08FE6CFAA9971BE3542B652BE6A_173701395968171@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "109c42ab-e41e-4d6d-9878-3c6c040d2e22",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACC8CF716319F657352568B5FE760A5B_121195487867125@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "f47a3d78-f11b-4972-99c5-3f86a6df5203-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADDCAD9FDC6448FB70B_151337618677764@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["KEEP CALM", "AND BRAAI ON"] }
+  },
+  {
+    "id": "d2511718-d9a9-4f7f-a705-08f76b2f0a8c",
+    "key": "120363402479181080/3A1CEA1D411EC47DDF25.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a878c29c-8c36-47b1-adff-ac9a6605cb5f",
+    "key": "120363402479181080/AC88AF92FFBC0610C0369022C774A74F.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "88b8ed40-57df-4441-9a6a-4dd5f15043ec",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF42A1ADEEFD2BBB793_267791647142093@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "2381ddbe-ee5e-4077-af01-91616220d73b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AAEE0E5500CA6B86940_110647098474556@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "1ea16a27-a50e-45aa-bfed-7de64252c07f-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A76C28F94D6DC1C6B65_98419192410181@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.56] }
+  },
+  {
+    "id": "0394564f-321b-46fd-85ca-0ce468ac61cc",
+    "key": "120363402479181080/3AA0E5E6A89C911F84D9.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4c16a656-364b-4220-a1e2-b095971cb941",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A99C1E7DEA2910F9BB3_100755654594789@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "5c4832ec-d985-4e47-84ac-09679a64c3e6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A3673DB6E09BF2BB707_167044783857807@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7fa0d687-4ab3-4192-98eb-cde9eddbf1a6",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A35C0E8B6884A2EE7A3_170832525582352@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "33848481-1578-4d40-9ccb-f0bf1f58690b",
+    "key": "120363405709840130/3A3601BE781673F216EE.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "33b9e3db-1f4b-4c1e-8c80-1065a3881e37",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A4175C085CFB784D21C_275462089613534@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c73b57a3-191b-4e36-90ee-5baad8bc833b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A5D685BDAF0CE7B1C2F_39424175915103@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "2b8036c0-9803-482e-8fbf-47218225363a",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A0A1DB51A1659C857FA_157144783548663@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6e3ce810-b335-4efc-b3dd-04bd9e533af9-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A7ECC53F7AE592F24D0_142777664958579@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.55, 1.0] }
+  },
+  {
+    "id": "5c7970c3-622b-4eb8-b100-b7b32b560605",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A75F09C9C5FA39EE36A_145981861527695@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "56fe44e6-408c-4b9d-8146-36f19f8a5b41",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A9ED5C1B7AE4E0034AA_277210258784278@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "7523c88d-4dc1-4727-9e3c-82af16273e07",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC11BB83679BE55AA37886F3410B4253_163067157561404@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "0f17ea08-14dd-401b-97ea-a0929e26fcfe",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A62FA40F2932DA9A27F_39424175915103@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b2561d24-bc7d-4fa3-afbe-79c1acb9102b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFA665B92249D17C42F_177609799389228@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "fa4ed8db-053b-4b4a-bf75-07b3597558db",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA673E2EBBF289EE35D_124292192833599@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "71f2b19c-8dcd-4abe-bedb-9c2803a32d76",
+    "key": "120363407163663954/false_120363407163663954@g.us_ACF76459A2459B0AF368E8B56080497A_163067157561404@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "0acacbf1-22f3-411c-b06e-7824f721c183",
+    "key": "120363402479181080/ACB5E692C5DE070A49EA5671CE61848C.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "8c715f20-c86f-4f59-8a40-058356cb39e5",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC410225DBDEFF4E63C712A250DD58DE_173701395968171@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "515d4534-060f-4bf7-a3cb-61c258f3731c-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC6E6A76F2DAFDAA1BA4F93B5E9997A2_152183676911616@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["LOADSHEDDING?", "WARM BEER. TRAGIC."] }
+  },
+  {
+    "id": "0c9b755c-9caa-4005-9e33-726f3722caad",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AAE66AE4F1CA8D85890_134338523975915@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "afcc8ec9-137d-43f8-9f0a-45e5eba57f67-crop",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AF5F8914E1E7C901086_145981861527695@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.4, 0.0, 0.6, 1.0] }
+  },
+  {
+    "id": "789b219b-a99b-4994-a2ac-8865d9ddd749",
+    "key": "120363402479181080/false_120363402479181080@g.us_A5B309184E6EAA55551987096959D0A9_17390842736821@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "4eddada2-dd9e-4575-800c-ee680b15e528",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC5EBF994DACF89442FFB910B2BC762D_89301060739327@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "10576096-250d-4e3b-87b7-306eca890c15",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC3E0AE1AEB52A182DDDD167D23E21AE_147450757136591@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "a7d9a9ce-620e-4116-9d5b-d7c154e537b2",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A669F47728BD6F77DD7_81570153115884@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "53595509-cfc0-4ce6-819b-dea9ea5263cd",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A005F76E057C7CDE901_157144783548663@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "73d6ad78-5d8a-41f4-9466-bb1a18df3c19",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AC8027A3D4C43F16E73_197345308348511@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "fe8dab42-f2cb-4999-ba74-2c6ac443c594",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFAAE97AE5B22CDBA59_13018280763647@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "55633d6d-4cd1-4f55-9f5a-fecfd505c1ec",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A163F4D8B122F916E1B_181234751774723@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "2d365535-26af-4111-99e0-4bebab241852",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A033BA56E93DA63FFC2_122934899257374@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "ee477194-893b-4e63-8251-e5aab435d804",
+    "key": "120363402479181080/A5981015F7E13119EBB95B4F255FE2E3.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "34a31d42-3995-460c-b734-cab1d59a786f-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE6BE5C42C923F5045C_98419192410181@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.55] }
+  },
+  {
+    "id": "f2d45f0c-9de6-4ed3-ab5a-9569d70d40d3",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACE4AFBDA158147890069BCAE9D6C995_7335820959749@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a130cac1-d821-4494-a0c0-8e568aeba2b4",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A556A19279B118D976F_19160520249355@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0f86cf88-dc27-4a4d-8ecf-05678fdf76e6",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC015E623E636E3871DDEE05055F1D20_191899340132457@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "fab93f5b-fba0-4cf0-86e8-f302b99485e5",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A4FDD8E5121DB9D2B7F_272958174032072@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "3dcd2e47-70be-4ec7-8b21-78c964cb7554",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AE61C56A6EBAB454A4B_27122718494880@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "179b8250-b81d-4dc7-b574-b10d4ec95628",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB7D7D29B14AFEF174B_230476602208405@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e28211ec-b88b-48ed-aca0-b907e0d2f862",
+    "key": "120363402479181080/3A80E91FA3FF95C6E789.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "29b7308c-984c-40fb-b4f9-fd6350d384d1",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A919D5408AF0B977E47_238044435214405@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "18afeeb7-57ec-49d3-a2e0-6a043bcbcc1b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1B03F67893B1291865_3844096454847@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "436fee81-62bc-4c1a-b1f0-d9ad46d08538",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE6D7C745C679E76BE4_8109082820854@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "34df0aae-918e-4249-86fc-8c6c6c653e4b-meme",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC8FC6EC251D983A27134BA460EFF294_169758683086896@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["BREAKING NEWS", "FRIDAY FOUND ALIVE"] }
+  },
+  {
+    "id": "f39098fc-8de2-4870-8408-843dd3cb5116-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC886ED9E96D635638FE2C76DF17B074_10668849782839@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.45] }
+  },
+  {
+    "id": "284b2bec-2250-402f-975a-1bbb71c23650",
+    "key": "120363402479181080/ACB6587C589A5EB2035F08B2BF97E90A.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e5f2279d-3167-434e-a4cb-3400ff6f9088",
+    "key": "120363402479181080/A5619E9EBC252C58ACA2BBB4CBA7E899.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "6258ddaf-6b67-4f5a-9793-9a0bd5d3b049",
+    "key": "120363402479181080/false_120363402479181080@g.us_A5650136DAFA91788001BFBB4B90A2C6_17390842736821@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "967e58ee-c243-450b-a615-730a732ba0f2",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A49A935495F136F7A8A_105673476034682@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c49e7a9e-8a16-41c2-8992-fad0aebf8cbd",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA3785C9CBC23604BFE_133483389268025@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "8a85cb13-f114-4d4f-97c3-4ffb5308d266",
+    "key": "120363405709840130/AC49C28D4F448C1AA1CBB9475C2EEA18.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "dc537922-ed4e-4702-aeb2-c61a7fb39619",
+    "key": "120363402479181080/3A5808CB53E00C21FCC6.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "530e1cea-58d0-4a86-bf61-81c5851c1719",
+    "key": "120363407163663954/4AADFCF901C50541C494.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "feee9572-9711-4b17-acd3-fa979b714e72",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB40484935C56636298_50685647306989@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7b505f16-27e7-47f0-a491-e032929c329a",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1F173A5D86707F5DA0_94386251690214@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5aaee5f3-e7a6-4999-920a-0c0a3df8acce-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ABA116E7383BF3CA489_22304100724758@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.4] }
+  },
+  {
+    "id": "dc961887-cfc9-4ae1-be20-8120d800c8e2",
+    "key": "120363402479181080/3A7C1F089C91AC0E10AF.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "937cbb51-8e96-4c6d-908a-a72a0da960a9",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA2F5183B3A19CA400F_168139480396016@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "ed9bc033-d8ef-4a48-b54f-da20b419b2a2",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A900D504C1F2D954E9D_201550098104532@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "11379b98-4f4b-447f-b4b2-6b4bfe8910c6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A7918D5975297B1D604_217686390890703@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "300b4558-5536-49a1-bc9a-e66c4dac69dc",
+    "key": "120363407163663954/3A34A978AAD915E4F14A.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "61d67c4d-2601-44e2-b52b-5a68058f1b66",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC6D73462A06B698AB1_203431176359994@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "f8d5a673-4247-4f90-9b5c-9e729a8f65d4",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC8BDF258C7355560BE1D1DD4289BC66_131821287247936@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "421c5924-59fb-4f2b-9de3-3f8d0c609332",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2BF2D4018BAA108999_163187433451758@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "9a841e11-7bd3-45f9-b4ff-279101f8e732",
+    "key": "120363402479181080/ACC944DCC14C6200F8F1F712902F5F37.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "caa97a3f-5fb8-425e-b0cd-872a6f2d648c",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC6F9D564391A82F06D0143146EC5731_122432992100460@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "28d39f07-4f69-44b8-8689-d774fbcd9dc3-crop",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACC19ABFB66024B7FF8829C3771665DA_204775484325911@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.6, 0.8] }
+  },
+  {
+    "id": "e48d25ba-89aa-4a95-86a0-e0adfd3ad907",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A918E6C13D0D954EC17_215422842470498@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "31e869e8-3251-4704-a75b-286fde602ed9-meme",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACE7D90D606E946A6ACF50C508ED7F7A_280663278231608@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["GOOD THINGS COME", "TO THOSE WHO WAIT"] }
+  },
+  {
+    "id": "66fe48da-39ac-4c8c-8546-54ed43ea7724",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACB4A16614DCCE057D269BAF41D41583_224248832462904@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0a4a0646-13d4-4189-8311-cff350de4c05",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A4C87625DE6C15DBBBB_119640642588692@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "027442fb-288c-4019-9d23-8fddd631b9bb",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1CBF047750121B9B4D_39424175915103@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "990b8061-9bf0-454e-af95-581b9a91e5a0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9435B2E6DB09593AA7_165425128202362@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7b12b5d5-f0d6-434a-b208-b960c0221459",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8D4596B272627C4257_243133837266985@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5fa59c4d-d994-4aee-876f-d4a4b4c172ea",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A34575B1F6B23EBBECC_141094222336234@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "2fb7e84f-2423-42c2-9e02-5573eeebe73b",
+    "key": "120363402479181080/3A2CED210E8B969B9291.jpg",
+    "group": "dark_or_blurry",
+    "truth": "unclear"
+  },
+  {
+    "id": "9379eb39-7a30-4ea7-bcc1-fe914dfe8dd1",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC0E86EAAD18CBD02606D8922D9DBCC8_72718141653001@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "0219ad8b-8e14-4c64-9d82-e76fccf64943",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC48CC7F4AE3FD7395679207B7999633_84125776117794@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "76de10c0-5231-46ed-b483-a14055098d90-crop",
+    "key": "120363402479181080/AC2CA47586DDCECA24C8E33A4B76D88A.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.38, 1.0] }
+  },
+  {
+    "id": "719937c8-b48b-424a-a339-e5aed30c8c08",
+    "key": "120363402479181080/AC3D8A6F0674433B53F49B2FFA3B34E6.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "46b770ca-7534-43f1-aeed-6c3d90fc5413",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC10B3895765B30D20D_85959559393294@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "3e061f0f-35eb-433b-8e53-734aa643e7e7",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A453C83A33125C46DA6_69462539686067@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5f28e6e1-4bab-429e-899c-75dcd9413f95",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC9C56D9EC672D5420DFE1668C9E1E7A_234591214387432@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "e675268d-c62c-440d-93ed-4a392d2094a3",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1F9A46E449708C5978_206360344006713@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "94f77b1b-aa1e-4a6f-be9f-cd50acfb7ad6",
+    "key": "120363407163663954/AC405864759332C8599DFB174A6558FB.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "cb41abf2-9c29-45bb-8367-822a5e910639",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A929013BFEF66718315_178318536130566@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "898eccb1-397c-4f4f-93bc-9eb9e0b6a16c",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACC40C56E91E2A43242C11A67EAB4CCA_278726852014217@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5d189c15-e637-47e7-8d07-e5cc89d672fd-crop",
+    "key": "120363402479181080/3A5C8DF7B753F60166B8.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.62, 0.0, 0.38, 1.0] }
+  },
+  {
+    "id": "91c4e9d3-0b3c-46f9-ae0f-3194107ec236",
+    "key": "120363402479181080/false_120363402479181080@g.us_A5BF972CCFC20C2B997B9170188A3C28_17390842736821@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "a4c5a47d-fb76-4487-b8b9-4711d1f0f484",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8F0A3B3E471F24DAB4_117501799182591@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "134bdb18-06aa-4678-8141-95c225c78148",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA6378ED7979EE8C158_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "03467fd4-4246-4054-9ce6-4325ae0891b4",
+    "key": "120363402479181080/false_120363402479181080@g.us_A5F388546010F1FE076A753BABC8881B_17390842736821@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "8157a749-928c-4052-b686-bfab96c0899d-meme",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A0F042F31A8031A2D18_262641612267711@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "meme": ["THAT FIRST SIP", "AFTER PAYDAY"] }
+  },
+  {
+    "id": "9ea9f3eb-aa9c-42cc-90f3-bbd74fcf1c7d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A28F198CAF1157179A2_20006612025589@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5f4d4dd1-b55d-48b5-a2e8-2d06684fa91c",
+    "key": "120363402479181080/3AE35188BE36C7F5FF83.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "4088fdfc-50a7-4631-bf2e-858b2fd23257",
+    "key": "120363407163663954/AC1FDB287636B7454BC5A94A00CC79DE.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5cdfe1c9-3e6f-4806-8e21-7e508e86a600",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC02B99DBE82C4260F1CEB2A12D0ACA4_142318204121111@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "6bbf4abd-1c52-498c-93dc-0c5122019311",
+    "key": "120363402479181080/3AAA861C0F2A62821A2A.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c8a1b8a5-354a-454d-8a35-fa71d05ea881",
+    "key": "120363402479181080/AC544ACF318C58DE0E582F11110252B6.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7ec4e031-6b21-438b-ba55-776f60f7a25a-crop",
+    "key": "120363402479181080/3A575D9E6D6AECC8D635.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.46] }
+  },
+  {
+    "id": "8b94c737-abd6-4755-abd6-6e3aa97df736",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB70919997135C92C6F_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "fdfef9b8-2a45-44b9-aa44-5659b44ab46f",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADD7658DC4E10DC536D_25284573175927@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "78e324d6-cf8c-49bb-8b6c-d54fd11bac78",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC72A6A62AA000ABF33E775D97FCBC6F_185869122175092@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "f1e862f0-eef5-4f7b-8c7b-0ae4a5157b06",
+    "key": "120363402479181080/3A6F02751F44C6F38F6D.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e8c592df-8e69-4bce-86f9-398b0ed4e6dd",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF76E601E625257E650_168852411416610@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "897d357f-f70b-497f-bbd4-49f1ff7f8707",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A5C7A08E83BD3896DEA_173362227720259@lid.jpg",
+    "group": "typical",
+    "truth": "unclear"
+  },
+  {
+    "id": "6e8eaafb-e0c4-4431-9749-f78a6e509a10",
+    "key": "120363402479181080/3A55D6D24447C7C226BC.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "fb3a3ef4-ea0e-4170-a2a5-800e20a1afce",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACED6C2DC7B3000FDFB3D2CE765486A0_99970212475096@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "21fcb690-a3d7-43f7-ac96-67ab8f665dd3",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA6101A8538EA080E77_164325918535773@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "50fe62bd-94d4-4181-88d3-47fdda99ddd6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD53486EE6243C223F8_110647098474556@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "7c90beaf-976e-4209-97de-ec6e226be03f-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_2A2E886193BD47F3F94C_86646804447262@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.65, 0.0, 0.35, 1.0] }
+  },
+  {
+    "id": "6819b550-08e0-4415-8bf2-b78a357c56bc",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A66213078655AC08F10_110647098474556@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5eb7581e-eca9-42ca-abd6-a6b18b99b71d",
+    "key": "120363402479181080/3A7FD7DE4240DF5F0F7F.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "efaa66ad-70f2-4967-b090-462fa3045dc0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF617767D3394FE70A4_244555521757264@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "49931d32-3f2b-4653-9c7b-f53b2070e9bb",
+    "key": "120363402479181080/3A8E2E86339CA4D4CD4E.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "fdd46f06-e7eb-4fba-90a3-a24b5bd76bb3-screen",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC7F1D6F8830983E836A63B281DBD406_95906737217636@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Beer Group" }
+  },
+  {
+    "id": "adcc5fbb-ae10-41b2-afc8-5fc00a15c88a",
+    "key": "120363405709840130/false_120363405709840130@g.us_3AC919A63B688CA6566A_143018451566776@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "ec8b963a-c9b0-4ecb-a792-8a2f17ad8eaa",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADF0795C9589D8C31E5_140712339329037@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "d57f8400-279f-4cc6-b20c-f4411b762974",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A91F462BF89340B03DF_67517523472576@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "a5d25aa9-a964-4831-bf29-1c9ba2a70cc0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1D6DC1B8CD327E1FA5_226937616220237@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "3f43c207-c8a0-4e10-bd2c-edeb9a1f20d5",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB646DE8E00FB5FA378_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "fe13e1dc-9794-4b6e-ba35-7bd918fca3f6",
+    "key": "120363402479181080/3AC96ADC46D5C881D2B3.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "fc00a317-ee48-46e1-95b4-659392721535-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2365F81414EBD72EF9_76167168135168@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.48] }
+  },
+  {
+    "id": "e2a7fc21-60db-4b2e-b812-782a6fd2cbdb",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A7A47FAFD5479EFB95A_106412109738062@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "f07ba499-3a95-4272-807b-db6e88267045",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA99098A54C6119241F_47953528012888@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "21c0db3e-1dd5-4602-95b1-c88404d01feb",
+    "key": "120363402479181080/3A006C0EB2FFA624D1D7.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "4f56425b-a04e-4b0e-834c-83d6a2726799",
+    "key": "120363402479181080/3A73B80560C250D2CE62.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9d490afb-3aa3-4008-8e8d-95ac0426df33",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC67F1C88D9604F345A832747009419B_191285126238409@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "84f63dc5-8ff7-460b-adc2-1e0f6f7c401e",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9FBD0B3F076095B131_40304543531131@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b0b8d375-0f6e-4405-b7f4-f90c5f2938d6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ACF4A93052FB3996C67_247815401910387@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "b764bfb2-ea5e-4418-b781-f599416ac547",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC5A05AD5EDCEE3419094FE06C0C8FDC_277176066773036@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "944dbdbf-238e-46fe-a4ea-319d4ebe7a99",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A48491241135E8AC373_72292923142304@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "8ce59837-1f43-44f2-b0e2-ab9299eba936-crop",
+    "key": "120363402479181080/3A2A5D0774CF8B98B697.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.48, 1.0] }
+  },
+  {
+    "id": "19040479-2d0d-4ded-8d1f-28f8e32d5f6d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A124BBF17402F9E9FC7_237571854577790@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "7a8a0d14-4874-4af8-96d0-dcae01edaef1",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AAB65957256BEFC8AB0_237361434722444@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "0ef380b0-6d95-4a6f-8927-99c81c27cc9e",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A0CB23CCF8B9E2E5A52_88854350573644@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "669746a8-df78-4dd1-a2d5-705d3b93f429",
+    "key": "120363402479181080/false_120363402479181080@g.us_A53BDBCEE5301721D78DEF026273DAFE_17390842736821@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "1aa84311-f3b1-40a4-a4d3-107205a026fa",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACAEC9ACE7470E8C17ECF7899711CA42_21371975385325@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0c7253e3-367c-4e3a-9cb2-b22826b8bb05-screen",
+    "key": "120363402479181080/3AEE372E6F9F499155D8.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Weekend Plans" }
+  },
+  {
+    "id": "885bc2e2-eac6-4b4e-ac75-36aa092103df",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB84165740E179881F9_276480080769209@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "021d0012-dd4c-4e5c-a70e-1a455123f571",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A13FB3A739EB3718EA4_139088321601723@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b3d82de3-e329-4885-9e73-c570436657e1",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A53B201C80E054BE20B_56891287838946@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "bf3f699d-2602-4e0b-9a7e-bab4a9c5533a",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA1B673F929DE87B90A_206360344006713@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "b5709520-cc37-483f-9c2f-287b3e26dd6a",
+    "key": "120363407163663954/false_120363407163663954@g.us_A535CD9BC78605C8411412732A1ADDE7_210676903620739@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4d8ae4a6-da9e-4b99-969a-80d2ca0cec4e-crop",
+    "key": "120363402479181080/3A8C2D5F2FE411701ED6.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.4] }
+  },
+  {
+    "id": "f95051a8-9dea-4def-b1cc-e9d436c6a75d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A355E764BD1E3B61495_129471923380394@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "dce2b7ab-f3c3-4349-8ef4-a4df405792cc",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD99DF5EB33313DD020_100034100105257@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a4ea9280-260d-4f69-bad6-5af259ed1af7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A0288042D117BA31D13_206360344006713@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "cc94a1b7-a83f-4884-8a3b-3f19427607a4",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A86BEA3D1B7187917FD_277910288085065@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "00b726f4-6fe6-4b24-98ea-594895d0a793",
+    "key": "120363402479181080/3AF79FC84D5C9122F886.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "00be97c6-37ac-4570-99e4-085ffe137eb3",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2E1A2DC769BDBBC15E_247025060835353@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "645b8ddf-72b1-4d93-acaa-f85fd52746a3",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE80C97AC85F9FE49C5_81076433207325@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5bb884d9-121e-47db-babe-8258e32540d8",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ABBB6816305874EE751_26963938922658@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b139042f-fede-4287-bf4d-804d8df08a36",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1A68C1F5A98DA93008_140712339329037@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "bac542fe-f8e8-498d-84b8-ed51285ca27b",
+    "key": "120363402479181080/AC3A5F7F41001BF35092B884DA14498E.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "bfed306e-66fa-4cfd-8f85-d8313a3333b3-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACEE31C6E3CF8525062F2E5E8976ECE7_160782268543104@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.4] }
+  },
+  {
+    "id": "6def94ff-82a4-4fc5-af29-e1d4e1f38124",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1FFFAAF28DDD7146F1_44650513563890@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "34afe119-03de-4a5f-bb9d-58cb975b1f21",
+    "key": "120363402479181080/3AD0D04BBBC5C8DE8DD3.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e5e80414-385a-4783-b0f4-7000223d6067",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A49DB90ED32A361AAF0_170832408121483@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "99bdb464-34c5-42a1-967e-574e4d2b9dff",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A865299AB3B63C21F41_143443368144909@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "d983901f-f094-4460-918d-aaaa6b33ceee",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACE968283F32A5FD4FC1AE0244BC7615_163195989840109@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "dfa8a4f2-61a6-4b53-811e-af36efa44414",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1A6BCDA6F9D62CA5DE_153789961089188@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "2614248a-e789-4c1e-a04a-c96348a05d4c-screen",
+    "key": "120363407163663954/false_120363407163663954@g.us_ACF82C6031E87AF0E0946D64CB900ECF_64184058429511@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Status update" }
+  },
+  {
+    "id": "15a30696-aed3-464a-93c2-553d26970cab",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF484FF9EA6ED1B6BB8_42846744785026@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c385459d-e2a1-4c9e-ab8a-19057b800609",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA0819655A8548DB325_157144783548663@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "cffd6c95-6ad3-4471-801c-50a741c99272",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A25310EA8AB47E4DC0F_201781925654611@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "ac3e7eed-009d-4b05-b8ad-375e7554dbd4",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A4DD034E526509544A8_226937616220237@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "d710f8f4-903c-43ce-8f35-c8b85319048a-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC85A4D2167E3F2CBFF_251779723821254@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0, 0, 0.55, 0.4] }
+  },
+  {
+    "id": "dce6a5c2-5819-4b13-85e1-694cc5145cf0",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC59A35E1702A05BA39E160A76F33139_129858487193849@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "12d6d4cd-b6bb-415b-baa8-8ca73680d48b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A397841AFE1B9D35772_170832408121483@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "5de5c87f-6549-4148-81fb-1b4eea548f70",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF4B08B4EF1111784BF_81879374028983@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a42eae52-8a2f-4c59-99a1-98451b905fac",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6C702C6E8B976CD10C_4479701282827@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "3367184d-7954-4027-b62d-0fc4d5804bc4",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC079E116C59166D61E78798454AF0E5_226229030531251@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "82c99bc6-584f-429f-bf8f-cc62d3b13c91",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A28805D50E557CD74A2_173267688144963@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "dfc17d32-8c42-412d-9511-460b72ebeb50",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACC395F79C2D4B892CB01AC36DCB6304_272855094833341@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5a9f3371-5fa6-4bbe-bda6-d8bd314ad7ed",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A035BEC487B2FC0133A_85667585474771@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "403f1aee-6838-423a-b209-28ae8a836bf1-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_4A09DA209C98EA173FA3_99647754346538@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.45] }
+  },
+  {
+    "id": "b9412588-2569-46cd-8cba-aa3c69b8ada7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A881D9F994D19EDB4D0_186706691117200@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "46905e3f-a372-481b-b271-a4ac37441254",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A94A54EE0484A66F71E_178318536130566@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "24ffd8e4-9aba-4c8a-a6d0-dfbd012b5b95",
+    "key": "120363402479181080/3A40EB911A2580B7024A.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "26c33963-2a5a-44fa-8cd1-7434148ac5bf",
+    "key": "120363402479181080/false_120363402479181080@g.us_A5713604E112DA307CE6E60917CB9A70_17390842736821@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "8e3e9e45-7db4-4839-9daf-96577cdace0c",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A774A2CAB326F66DFB8_126319400644633@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c05d533f-baba-444b-983d-34fe632a76de",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A7FFDCFB9A58B6C8B29_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "6232dce8-4c2e-477c-80b0-816f6b51f53c",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A669757510C9987BF4A_261705275809978@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "7f5bab0a-b7bc-43ea-ad9d-2241b0475744",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A83D05243130EE1C0DE_115573291782169@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "86ed0739-8c76-4413-86fd-16c908517c08",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFFB7D93B3ED44D1760_157144783548663@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0b88089f-73b7-4cff-84ed-15d1e8dc2d1c-screen",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A87064D2A014448A0B1_163256589103206@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Family Chat" }
+  },
+  {
+    "id": "b689c9fe-53bb-4034-b27c-f0b0e9377f82",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD23C4E64581AF30A13_199879305470004@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b6ddf68c-df6f-47eb-8942-0a718023b498-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A5D23797165EF0682A1_6614333554937@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.55] }
+  },
+  {
+    "id": "b9fc9594-41d0-4973-aec8-a083272527af",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADC4562041E4424CAB1_170832408121483@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "9316f661-e072-4734-8cbc-3c303d7335e6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AE019256A944FCB2DED_135992136745106@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "3d50d606-b368-4db8-914b-e73578491d7b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A1E00A62E3020D94E17_42846744785026@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "efa1ec93-1d37-4c8d-8a07-3a29cfbc0784",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A06153C25BF5F2E72E3_42846744785026@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b643b02a-1cdc-4812-8ee4-3a5368c263e2",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8473749587CC3854E0_39424175915103@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "02bc03f4-4df0-4174-86be-823675508f35",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ABDF2EDFB968CAD1099_268186415063090@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0756e494-1519-426d-99ed-2d8a2c7ae4ad",
+    "key": "120363402479181080/AC99FDD81EA5F14E3850AC2298CD95C2.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "f6a921c1-999c-4897-9ac4-83d735ebe676",
+    "key": "120363432542102505/ACD1DFCBA9858CBD358E59C48489FF4B.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e90d4665-ad13-4460-8583-32ab80b11db7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A35C13C5E4DCB9AD66C_39424175915103@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "cb3e475a-112c-4cdf-aae5-d4497599d4de",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACD01C18702B3D6530775E0C4B46C89C_38646166114446@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "a5f1fa8b-f5df-4027-bb49-549dc2212640-crop",
+    "key": "120363407163663954/4AEE8054B5387ECA4425.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.5, 0.0, 0.5, 1.0] }
+  },
+  {
+    "id": "dc901e5f-07d0-43c4-bcda-409aa76fda76",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A46746DA89A30C01DD2_143018451566776@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "834827d6-cf0e-48cd-87c4-8f79d2967833",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ACEAA2D442F8C2A1522_217686390890703@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "4f8f6a82-cd50-49f2-a572-6550feffaea7",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC219AD7624264073D962176AE2B0C12_226229030531251@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "94caff35-1fc1-45f4-bc8f-2dea1ac229a6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A73CCCC384C5CD2873E_40304543531131@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "fb6dc77d-d340-4ac8-a05e-b4f6d319e98d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA213301E8D7FAE68BD_47683431612458@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5de63950-d98e-483e-8328-f4f02bf6c6bd",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A361BBE97AEFD427C0D_199879305470004@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "87fc60a3-9518-420e-9c28-81c3edc7fafc",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD388F26EB135B75584_59034442948839@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "dbf457e2-7ea2-4170-ace1-fa45f5ce47ea",
+    "key": "120363402479181080/2A55DFF5F90C3B40DB64.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "c621d51d-875f-4a76-ba69-c812c2bb5bbc",
+    "key": "120363402479181080/ACA6A78B4D02C6BC117A1463D6BCFAA4.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "3fd13ddc-936d-44df-8838-e8e79ab71799",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC0E77AFE3E0E7FAAC04DBD889E7BFD0_42782605471848@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "29733a65-f024-4a6b-82db-7c2adc7226d1-screen",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A3264C5184407740F35_35652640981174@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Shared photo" }
+  },
+  {
+    "id": "18b4194c-c9cd-468e-b5a3-c9044040841e-crop",
+    "key": "120363402479181080/3ADA5CC95ECED8249F71.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.4, 0.0, 0.6, 1.0] }
+  },
+  {
+    "id": "a74e781b-11db-4fd3-bd4b-a8b62a8dda9e",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A76BE544B71FA9ADCDA_41038580318459@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "ba37a226-7554-48b9-a662-4e39933869d1",
+    "key": "120363407163663954/3A2F2605344C3B18CF5B.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "60cbfadd-1737-4ae1-8cf2-b7bcf778fedf",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF38321491BF46B0424_210182965592071@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "13705dab-3a7a-4191-9825-98749d34d93e",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC47EAD09ED07516D54A81FA220E7C45_42782605471848@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9718f971-30b5-4e44-b74e-341329de5530",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AEB13E14159384B2A14_52338639302898@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5e333497-411c-4c7e-87f4-d181c94124a0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AABC188D0D98F61D608_91817861210127@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "286bdd90-d945-451c-94ba-848f46746480",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC28E12C5C41BE695AF9F8D9BFAB8C41_41609676730598@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0b98a8bd-844b-42a0-a4ef-7983235d1f80",
+    "key": "120363405709840130/false_120363405709840130@g.us_3A9BABF26627E6CD00B5_170832525582352@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "acd5a590-b15c-4821-b444-fb86be30a8c2",
+    "key": "120363402479181080/3AE5F3760B92D58D4BB3.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "ecab4546-147d-4d1a-b4c1-3b5e937bd2e4-crop",
+    "key": "120363405709840130/false_120363405709840130@g.us_3AC6C14E4CFAFCA394C3_184202758762619@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.38] }
+  },
+  {
+    "id": "fe2665a4-8f96-425b-8d6e-eedb1a9a9198",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AFDCD3DAF17A18C7C31_188059555479764@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1e206358-9ad8-43fb-a570-eef5cbc4b456",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB709BA6108E74621E0_39424175915103@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "5c83d8e0-193d-490e-b361-3cc6fab029a3",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC2D9539E923A87C2AB20EAC71B454D2_213562987397259@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "936b6637-e057-47ec-89fd-7fbad6252d04",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A88DF0B19658A90E527_203431176359994@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "cf63b396-8a3e-452f-bd2b-cb534e285b07",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AC68463971FAE9E8D6D_145981861527695@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "bdaaa787-e3db-4be4-8ca5-ea37a1bf1ec7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFBC6A1934E745EB1EC_217686390890703@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "01209f5f-f812-431a-9074-996d1e5aeb0b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AAEF54294B87E5D085A_248236359024781@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0f5b0478-1a8f-493f-807a-e71384fcd1e7",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACDF31278433BC71195629DECF0C25B0_113073771811054@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "418fc7af-cdf3-46f5-9d19-8b8ddd1728bf",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACE9D84013B7E805CC932BE4A26653BD_137809058918411@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "3d16708c-358e-4920-b028-fa3fdc720de4",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC188D780E0722B1C7B05CD345471202_20964423274750@lid.jpg",
+    "group": "typical",
+    "truth": "unclear"
+  },
+  {
+    "id": "72ca15b2-d2be-4d64-8dfd-2135ebc4e2a2",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACD3F192ED91B649B297133C87A1BCE5_38646166114446@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "7c5d5d1b-7d14-434d-83d5-74a5729279da-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6AE77360B31BA38BED_143851390001231@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.62] }
+  },
+  {
+    "id": "1dbf596c-33f5-475f-9191-64fc48e88c81-screen",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A2E9A55477E4FA2E2BE_220782911344747@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Braai Committee" }
+  },
+  {
+    "id": "d813680d-80cd-408c-803f-a22768c71383",
+    "key": "120363402479181080/3A798EC6CBEB5CEE117C.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1386ab61-9d76-4d9e-8d01-99b58fd55955",
+    "key": "120363407163663954/false_120363407163663954@g.us_3A84C6ECD0AD0B8BC8F9_85667585474771@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a3c348eb-293b-4573-b251-a13691a373fa",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC5BEB04FAEC24B8F1872EFBCA1FF2E0_274843563999347@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "2f519df0-724e-4463-bed7-90c1d5d67420",
+    "key": "120363402479181080/3A0DA0ADBA2619BFCB92.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "8c3aa441-611e-48fb-adb8-3a2ebf971900",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A8D1F50F9A6542648AD_70905631887483@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "4271733f-c53a-4fee-95da-9f3ab7dc2dd5",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB4AF93B2C03CD1BFCF_237361434722444@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "55c74bf1-434b-4263-9569-082209780105",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A13CCDA15C61683C4B6_157144783548663@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "4c2ee58d-8b4d-4c47-a7b3-16955161f150",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACA4FA421606CC3ADBF3F626F2845C0B_181960668389494@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "16dab5e5-5a68-42b8-8a5a-ac2b023599f4",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA43F482F0787C120D7_163187433451758@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "f851aa0b-13d3-48f1-b696-0f1feab4424c-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC7CA06DE17B2BB4D74C680D809B9E13_173495321366735@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.5, 1.0] }
+  },
+  {
+    "id": "bddfb01c-4584-41fa-8025-d7edc0764121",
+    "key": "120363407163663954/3A4F0B8901188ACCA87D.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6616de65-70bc-44b6-ac25-f3d472ad3ae5",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC35453FCB2B5CD7C811B97C402803FF_249959177830505@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "85cd13da-a81a-4eff-a846-c6eb5dde2c7d",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD3574B87E9F0EF869E_157144783548663@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "07164684-fa87-4612-99bb-14bc565ec0ec",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A7C9347BCBFA96CA86E_206360344006713@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "bfaefd42-076e-40ce-b347-34eb727f74e7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD8FCE87CF2C113BD2D_29893173760211@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "unclear"
+  },
+  {
+    "id": "2ab6ad92-25ce-4dd0-a980-7f9b6f605616",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC0363E5EBF6468C94BC5D88D0A3F0F9_160962623570063@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b9211bd8-b452-4767-8dca-b1a9a2ff005a",
+    "key": "120363402479181080/3A0066DF014EEFA9A94B.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "6f6b139c-7cb1-4bac-881b-cb4eff64749c",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A724EA346A0AF76630A_81570153115884@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "615c8af5-47a9-4e21-bcab-27df82247b6f",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AB74A1A097130C5693D_183704425119806@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5a3974b3-adb8-4b43-b67f-3eaa9347c390-crop",
+    "key": "120363402479181080/AC5925B891108A453B2E79BF445DC8BB.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.45] }
+  },
+  {
+    "id": "e6ecf330-142c-44b0-a27b-e7d79337058b",
+    "key": "120363402479181080/false_120363402479181080@g.us_3ADA46B50A50A80491C4_176853901914138@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "aa628777-7770-4847-baa8-fefcf1cc847b",
+    "key": "120363405709840130/false_120363405709840130@g.us_ACCB617BC7D3C7252B6EDF0A71F86EB0_269706799915138@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "b8840e1f-facf-4b0a-9d5e-7554209c137e",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A6E15D0BFC8CF7850DA_103019152711868@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "f881c1b5-f610-4c29-941d-8be52f72dca1-screen",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AB3095EB64FFA284666_205771950276629@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Saved posts" }
+  },
+  {
+    "id": "40d373a5-73b5-4aea-9d21-8d92b3ecfc20",
+    "key": "120363407163663954/4A4556914BB00F3C7B1E.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "e7642286-cccf-4606-8e00-70b9e319b3d6",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A85C167826563D07451_33518142918861@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "0738e270-703d-496f-a70d-1ec853c5dccc",
+    "key": "120363402479181080/3A420F2BCFA121BF59C1.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "4b1e58f4-0274-46f7-b064-af70dee27c1b",
+    "key": "120363402479181080/3A35E93957D6F1FBF370.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "3e25e61c-c38e-4df9-a453-f8bb925fd4eb",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AA306A2D4424881AEB7_146531449577558@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "da54fc13-5a9e-406f-b0e4-cbc36f93178f",
+    "key": "120363405709840130/false_120363405709840130@g.us_3AC1CF1196F506504614_2444071276633@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9b62f33d-55d6-4a0e-9006-c5b4c6725463-crop",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC6A2F511789A220A8A5E3ADA1C7CFAF_158754960089120@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 0.35, 1.0] }
+  },
+  {
+    "id": "548b4908-dc10-452d-90d2-1d93860b5ea0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A35675095B62E15D702_252097484337390@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "44c91ee3-acac-4d74-9d89-f3b4bcb1a5a8",
+    "key": "120363402479181080/3A698C5A3BFC87605DDE.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "605030c0-9acb-45ea-b2af-78e068025466",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A0EDABA5AE008A62455_237571854577790@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "f1b1ef5f-c945-4232-894e-6d338bb84c16",
+    "key": "120363402479181080/false_120363402479181080@g.us_ACCCF58DAEF5D2E1E83BC134F3C8B413_172314389934166@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "13b5cb21-d00c-4b0f-997d-030b5179bb54",
+    "key": "120363402479181080/3A26440FFFD7E1516685.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c7a28624-cb20-4785-9e97-62e40a0b44f5",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AC181F0F97A668CA890_103019152711868@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "9962303d-4258-4f68-bb97-19c93e8afc28",
+    "key": "120363402479181080/false_120363402479181080@g.us_4AB7D0FD3F55A6826797_99647754346538@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "131794ce-5903-41ab-90a7-2e187752d9db",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AF1511D37BE380386AF_87501502988348@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "874e4907-dff3-4774-9481-d38f0e6835b3",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC8E18425440BF03DAE946F010453944_277176066773036@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "c4c5c045-9b85-472e-b771-1771ce5e5bc0",
+    "key": "120363402479181080/3AE2B02C2B82C8D5C4C7.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "35da21fb-90fc-4b90-acc2-3603020a1538",
+    "key": "120363407163663954/false_120363407163663954@g.us_3AC34DB76BF2A72F4661_62268570087578@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "23ee674c-60c6-4f7b-8000-e60b6f29e351-crop",
+    "key": "120363402479181080/false_120363402479181080@g.us_AC0D71EA5A948AFA394CCF84C82E110E_201412575260912@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.3, 0.0, 0.7, 1.0] }
+  },
+  {
+    "id": "faaaa38e-ee02-4ac9-9575-80db0faaa06f",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A66954DC44DD8D28A9C_168109449158869@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "a852b8fe-1de0-4733-871e-a0a0a4c5343a",
+    "key": "120363402479181080/3A661721E9C0E94BF189.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "9f577914-ef68-467b-85dd-b3244276745e",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A9A5CCC5126B100363F_50886822912189@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6e6c4c6c-9ce7-4fed-9e4f-d1dda66a7279",
+    "key": "120363402479181080/ACB74A81D93467C97C89E52D5AF22C75.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "b6be3930-aeca-4217-be10-dffb5ccc3f35-screen",
+    "key": "120363407163663954/false_120363407163663954@g.us_AC4592B33A37A7801C7BB698279FFFB5_166309874679955@lid.jpg",
+    "group": "meme_or_screenshot",
+    "truth": "not_beer",
+    "make": { "screenshot": "Work Friends" }
+  },
+  {
+    "id": "429f73ea-08a6-4d01-9167-b070361f1ffc",
+    "key": "120363405709840130/false_120363405709840130@g.us_AC4E2D5DCF4297D0421116C2797558CA_272855094833341@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "9d3ae7a8-eee2-40ca-9f70-a994a1de16c0",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A7720846D75E3CFF9B5_57587139608665@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "5e131eb9-6143-4bd5-aae9-3138e501704f",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A557AEAD9BE12608179_125984292507845@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "b9c37843-2431-4ea2-a44c-c9c40f327439",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A53638F771ACA14AFED_39424175915103@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "45a451f9-1744-4c6e-ade6-c932ac5c8bab",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AFAAFFE69A72CB5951B_124292192833599@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "1c5bb17c-6a15-4400-b162-caf47217d698-crop",
+    "key": "120363405709840130/false_120363405709840130@g.us_3ABE3D40C1D9E24F6830_162710692098071@lid.jpg",
+    "group": "no_beer",
+    "truth": "not_beer",
+    "make": { "crop": [0.0, 0.0, 1.0, 0.5] }
+  },
+  {
+    "id": "284f0553-824f-46dd-ae3a-9ed1dbf5af74",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A82314E89ED9786ECBF_24735219974283@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "6e359c2b-08b4-40fc-87c5-589d81193af1",
+    "key": "120363407163663954/false_120363407163663954@g.us_ACE4627118C6975839A6C60CF4A1D357_170694935613471@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  },
+  {
+    "id": "204bd85a-0c16-4dfc-a74c-98f1b56c54af",
+    "key": "120363402479181080/false_120363402479181080@g.us_3A637F37A4B125FB4050_67469775478942@lid.jpg",
+    "group": "unusual_scene",
+    "truth": "beer"
+  },
+  {
+    "id": "eb344955-c1b6-41a9-b4b0-7224a4eb0bd7",
+    "key": "120363402479181080/false_120363402479181080@g.us_3AD5FC78FD4BEE59A2BA_173946360049858@lid.jpg",
+    "group": "dark_or_blurry",
+    "truth": "beer"
+  },
+  {
+    "id": "f21ee103-f801-42cb-ad53-249efb35685e",
+    "key": "120363405709840130/false_120363405709840130@g.us_3AB11DEA9B40F37B604E_259020938047598@lid.jpg",
+    "group": "typical",
+    "truth": "beer"
+  }
+]

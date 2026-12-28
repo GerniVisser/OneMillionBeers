@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beer photo benchmark</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d0a06;
+        --card: #1f150b;
+        --line: #4a3419;
+        --ink: #fef3c7;
+        --soft: #d3bd98;
+        --amber: #f59e0b;
+        --red: #ff7a66;
+        --ok: #6ee7b7;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1400px;
+        margin: auto;
+        padding: 24px 16px 80px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 32px 0 10px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 75ch;
+      }
+      .soft {
+        color: var(--soft);
+      }
+      .small {
+        font-size: 14px;
+      }
+      .red {
+        color: var(--red);
+      }
+      .ok {
+        color: var(--ok);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: #5a3a08;
+        border-color: var(--amber);
+      }
+      button.main {
+        background: var(--amber);
+        color: #1a1209;
+        border: 0;
+        font-weight: 700;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .row label {
+        display: inline-flex;
+        gap: 7px;
+        align-items: center;
+        min-height: 44px;
+      }
+      .row input[type='checkbox'] {
+        min-height: 0;
+        width: 20px;
+        height: 20px;
+      }
+      .edit {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      textarea {
+        width: 100%;
+        height: 420px;
+        background: #0a0703;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        font:
+          13.5px/1.5 ui-monospace,
+          Consolas,
+          monospace;
+        resize: vertical;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 14px 9px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--soft);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      td {
+        font-variant-numeric: tabular-nums;
+      }
+      .photo {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      .photo img {
+        width: 100%;
+        max-height: 360px;
+        object-fit: contain;
+        background: #000;
+        border-radius: 8px;
+      }
+      .answers {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .answer {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .answer.wrong {
+        border-color: var(--red);
+      }
+      .answer h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      dl {
+        margin: 8px 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 1px 10px;
+        font-size: 13.5px;
+      }
+      dt {
+        color: var(--soft);
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .diff {
+        color: var(--amber);
+      }
+      .pick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .pick button {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 14px;
+      }
+      #msg {
+        min-height: 24px;
+      }
+      @media (max-width: 900px) {
+        .edit {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        textarea {
+          height: 260px;
+        }
+      }
+      @media (max-width: 640px) {
+        .photo {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Beer photo benchmark</h1>
+      <p class="soft" id="intro"></p>
+      <section>
+        <h2>Prompt, schema and rules</h2>
+        <div class="edit">
+          <label>Prompt<textarea id="prompt" spellcheck="false"></textarea></label>
+          <label>JSON schema<textarea id="schema" spellcheck="false"></textarea></label>
+          <label>Models and rules<textarea id="config" spellcheck="false"></textarea></label>
+        </div>
+        <div class="row" id="controls" style="margin-top: 12px">
+          <button id="save">Save</button><span id="models" class="row" style="margin: 0"></span>
+          <label
+            >Photos
+            <select id="limit"></select
+          ></label>
+          <button id="go" class="main">Run</button><button id="stop" hidden>Stop</button
+          ><button id="retry" hidden>Retry failed</button>
+        </div>
+        <p id="msg" role="status"></p>
+      </section>
+      <section id="results" hidden>
+        <h2>Results</h2>
+        <div class="row">
+          <label
+            >Run
+            <select id="run"></select
+          ></label>
+        </div>
+        <div class="scroll"><table id="board"></table></div>
+        <p class="soft small" style="margin-top: 10px">
+          "Correct" is judged against the label on each photo. Claude made those labels by eye, so
+          change any you disagree with and the scores update. Photos marked "Can't tell" are not
+          scored.
+        </p>
+        <h2>Photos</h2>
+        <div class="row">
+          <label
+            >Show
+            <select id="filter"></select></label
+          ><label
+            >Group
+            <select id="group"></select></label
+          ><span id="count" class="soft"></span>
+        </div>
+        <div id="list"></div>
+        <button id="more">Show more</button>
+      </section>
+    </main>
+    <!-- @embedded-run -->
+    <script>
+      // @score
+      const EMBED = window.EMBEDDED_RUN ?? null
+      const $ = (id) => document.getElementById(id)
+      const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+      let S,
+        run = null,
+        results = [],
+        shown = 20,
+        timer
+      const api = async (path, method = 'GET', body) => {
+        const r = await fetch('/api' + path, { method, body: body && JSON.stringify(body) })
+        const j = await r.json()
+        if (!r.ok) throw new Error(j.error)
+        return j
+      }
+      const say = (text, bad) => {
+        $('msg').textContent = text
+        $('msg').className = bad ? 'red' : 'soft'
+      }
+      const settings = () => ({
+        prompt: $('prompt').value,
+        schema: $('schema').value,
+        config: $('config').value,
+      })
+      const truthOf = (p) => S.review.truth[p.id] ?? p.truth
+      const TRUTH = { beer: 'Beer photo', not_beer: 'Not a beer photo', unclear: "Can't tell" }
+      const nice = (s) => (s[0].toUpperCase() + s.slice(1)).replace(/_/g, ' ')
+      const flat = (v, path = '') =>
+        v !== null && typeof v === 'object' && !Array.isArray(v)
+          ? Object.entries(v).flatMap(([k, x]) => flat(x, path ? `${path}.${k}` : k))
+          : [
+              [
+                path,
+                Array.isArray(v)
+                  ? v.map((x) => (typeof x === 'object' ? JSON.stringify(x) : x)).join(', ') ||
+                    'none'
+                  : v === null
+                    ? 'none'
+                    : String(v),
+              ],
+            ]
+
+      async function saveReview() {
+        if (!EMBED) return api('/review', 'PUT', S.review).catch((e) => say(e.message, true))
+        try {
+          localStorage.setItem('review-' + run.id, JSON.stringify(S.review))
+        } catch {}
+      }
+      function drawModels() {
+        try {
+          const on = new Set(
+            [...$('models').querySelectorAll('input:not(:checked)')].map((i) => i.value),
+          )
+          $('models').innerHTML = JSON.parse($('config').value)
+            .models.map(
+              (m) =>
+                `<label><input type="checkbox" value="${esc(m.name)}" ${on.has(m.name) ? '' : 'checked'}>${esc(m.name)}</label>`,
+            )
+            .join('')
+        } catch {
+          say('The models and rules box is not valid JSON', true)
+        }
+      }
+      const rules = () => {
+        // Show a run with today's rules when they parse, so a rule change needs no new run.
+        try {
+          return JSON.parse($('config').value).rules
+        } catch {
+          return JSON.parse(run.settings.config).rules
+        }
+      }
+      function drawBoard() {
+        const truth = Object.fromEntries(S.photos.map((p) => [p.id, truthOf(p)])),
+          R = rules()
+        const month = JSON.parse(run.settings.config).photos_per_month
+        const pc = (n, d) =>
+          d ? `${((n / d) * 100).toFixed(1)}% <span class="soft">(${n} of ${d})</span>` : 'none'
+        const best = (m) => run.photos.filter((id) => S.review.best[id] === m).length
+        const cols = run.models.map((m) => [
+          m,
+          score(
+            results.filter((r) => r.model === m),
+            R,
+            truth,
+          ),
+        ])
+        const rows = [
+          ['Non-beer photos held', (s) => pc(s.notBeerHeld, s.notBeer)],
+          ['Real beers wrongly held', (s) => pc(s.beerHeld, s.beer)],
+          ['Beers held for another concern', (s) => s.flagged],
+          ['Valid JSON', (s) => pc(s.valid, s.answered)],
+          ['API errors', (s) => s.errors],
+          ['Typical time per photo', (s) => `${(s.medianMs / 1000).toFixed(1)} s`],
+          ['Cost of this run', (s) => `$${s.usd.toFixed(3)}`],
+          [
+            'Cost per month',
+            (s) => (s.answered ? `$${((s.usd / s.answered) * month).toFixed(2)}` : 'none'),
+          ],
+          ['Your "best answer" picks', (s, m) => best(m)],
+        ]
+        $('board').innerHTML =
+          `<tr><th></th>${cols.map(([m]) => `<th>${esc(m)}</th>`).join('')}</tr>` +
+          rows
+            .map(
+              ([n, f]) =>
+                `<tr><td>${n}</td>${cols.map(([m, s]) => `<td>${f(s, m)}</td>`).join('')}</tr>`,
+            )
+            .join('')
+      }
+      function drawList() {
+        const R = rules(),
+          by = new Map(results.map((r) => [r.photo + '/' + r.model, r])),
+          wanted = new Set(run.photos)
+        const wrong = (p, r) => {
+          const t = truthOf(p),
+            d = r && decide(r, R)
+          return Boolean(
+            d && d.decision !== 'error' && t !== 'unclear' && d.beer !== (t === 'beer'),
+          )
+        }
+        const pass = {
+          all: () => true,
+          wrong: (p, a) => a.some((r) => wrong(p, r)),
+          disagree: (p, a) =>
+            new Set(a.filter((r) => r && r.status !== 'error').map((r) => decide(r, R).beer)).size >
+            1,
+          not_beer: (p) => truthOf(p) === 'not_beer',
+          flagged: (p, a) =>
+            a.some((r) => r && decide(r, R).beer && decide(r, R).decision === 'hold'),
+          unclear: (p) => truthOf(p) === 'unclear',
+          failed: (p, a) => a.some((r) => r && r.status !== 'ok'),
+        }[$('filter').value]
+        const list = S.photos
+          .filter((p) => wanted.has(p.id) && (!$('group').value || p.group === $('group').value))
+          .map((p) => [p, run.models.map((m) => by.get(p.id + '/' + m))])
+          .filter(([p, a]) => a.some(Boolean) && pass(p, a))
+        $('count').textContent = `${list.length} photos`
+        $('more').hidden = list.length <= shown
+        $('list').innerHTML =
+          list
+            .slice(0, shown)
+            .map(([p, a]) => {
+              const fields = a.map((r) => (r?.output ? new Map(flat(r.output)) : new Map()))
+              const differs = (k) =>
+                new Set(fields.filter((f) => f.size).map((f) => f.get(k))).size > 1
+              return `<article class="photo"><div><img loading="lazy" alt="" src="${EMBED ? EMBED.thumbs[p.id] : '/photos/' + encodeURIComponent(p.id)}">
+      <p class="small soft" style="margin:6px 0 0">${esc(nice(p.group))}${p.make ? ', made from a real photo' : ''}</p>
+      <div class="pick" role="group" aria-label="Correct label">${Object.entries(TRUTH)
+        .map(
+          ([t, n]) =>
+            `<button data-truth="${t}" data-id="${esc(p.id)}" aria-pressed="${truthOf(p) === t}">${n}</button>`,
+        )
+        .join('')}</div></div>
+      <div class="answers">${a
+        .map((r, i) => {
+          const m = run.models[i]
+          if (!r)
+            return `<div class="answer"><h3>${esc(m)}</h3><p class="soft">No answer yet</p></div>`
+          const d = decide(r, R),
+            word = { show: 'Show', hold: 'Hold', error: 'Failed' }[d.decision]
+          return `<div class="answer ${wrong(p, r) ? 'wrong' : ''}"><h3>${esc(m)}<span class="${d.decision === 'show' ? 'ok' : 'red'}">${word}${wrong(p, r) ? ' (wrong about beer)' : ''}</span></h3>
+          ${d.reasons.length ? `<p class="small">${d.reasons.map(esc).join('; ')}</p>` : ''}${r.error ? `<p class="small red">${esc(r.error)}</p>` : ''}
+          <dl>${[...fields[i]].map(([k, v]) => `<dt>${esc(k.split('.').pop())}</dt><dd class="${k !== 'summary' && differs(k) ? 'diff' : ''}">${esc(v)}</dd>`).join('')}</dl>
+          <p class="small soft" style="margin:0">${(r.ms / 1000).toFixed(1)} s, ${r.tokens_in} tokens in, ${r.tokens_out} out</p>
+          <div class="pick"><button data-best="${esc(m)}" data-id="${esc(p.id)}" aria-pressed="${S.review.best[p.id] === m}">Best answer</button></div></div>`
+        })
+        .join('')}</div></article>`
+            })
+            .join('') || '<p class="soft">No photos match.</p>'
+      }
+      const draw = () => {
+        $('results').hidden = !run
+        if (run) {
+          drawBoard()
+          drawList()
+        }
+      }
+      async function openRun(id) {
+        clearTimeout(timer)
+        const data = EMBED ? { run: S.runs[0], results: EMBED.results } : await api('/runs/' + id)
+        run = data.run
+        results = data.results
+        const going = run.status === 'running',
+          total = run.photos.length * run.models.length
+        const failed = results.filter((r) => r.status === 'error').length
+        $('stop').hidden = !going
+        $('go').disabled = going
+        $('retry').hidden = EMBED || going || (!failed && results.length === total)
+        const words = {
+          running: 'Running',
+          finished: 'Finished',
+          stopped: 'Stopped',
+          spend_limit: 'Stopped at your spending limit',
+          interrupted: 'Interrupted',
+        }
+        if (!EMBED)
+          say(
+            data.error ||
+              `${words[run.status]}: ${results.length} of ${total} answers${failed ? `, ${failed} failed` : ''}`,
+            data.error,
+          )
+        draw()
+        if (going) timer = setTimeout(() => openRun(id).catch((e) => say(e.message, true)), 3000)
+      }
+      function drawRuns() {
+        $('run').innerHTML = S.runs
+          .map(
+            (r) =>
+              `<option value="${esc(r.id)}">${esc(new Date(r.startedAt).toLocaleString())}, ${r.photos.length} photos</option>`,
+          )
+          .join('')
+      }
+      async function boot() {
+        S = EMBED ?? (await api('/state'))
+        if (EMBED)
+          try {
+            S.review = JSON.parse(localStorage.getItem('review-' + S.runs[0].id)) ?? S.review
+          } catch {}
+        const from = EMBED ? S.runs[0].settings : S.settings
+        for (const k of ['prompt', 'schema', 'config']) {
+          $(k).value = from[k]
+          if (EMBED) $(k).readOnly = k !== 'config'
+        }
+        $('controls').hidden = Boolean(EMBED)
+        if (EMBED) $('controls').style.display = 'none'
+        $('intro').textContent = EMBED
+          ? 'A saved run. Your picks stay in this browser. Editing the rules updates the scores here.'
+          : 'Edit the prompt or schema, run the models on the same photos, then compare the answers side by side.'
+        $('limit').innerHTML = [20, 50, 100, 250, S.photos.length]
+          .map((n) => `<option value="${n}">${n === S.photos.length ? 'All ' + n : n}</option>`)
+          .join('')
+        $('filter').innerHTML = Object.entries({
+          all: 'All photos',
+          wrong: 'Any model wrong',
+          disagree: 'Models disagree',
+          not_beer: 'Not beer photos',
+          flagged: 'Held for another concern',
+          unclear: "Can't tell",
+          failed: 'Failed or invalid',
+        })
+          .map(([v, n]) => `<option value="${v}">${n}</option>`)
+          .join('')
+        $('group').innerHTML =
+          '<option value="">All</option>' +
+          [...new Set(S.photos.map((p) => p.group))]
+            .map((g) => `<option value="${esc(g)}">${esc(nice(g))}</option>`)
+            .join('')
+        drawModels()
+        drawRuns()
+        if (S.missing.length)
+          say(
+            `Before you can run every model, add to .env.local: ${S.missing.join(', ')} (or OPENROUTER_API_KEY for all of them), then restart.`,
+            true,
+          )
+        if (S.runs[0]) await openRun(S.runs[0].id)
+      }
+      const guard = (f) => (e) => Promise.resolve(f(e)).catch((x) => say(x.message, true))
+      $('save').onclick = guard(async () => {
+        await api('/settings', 'PUT', settings())
+        say('Saved')
+      })
+      $('go').onclick = guard(async () => {
+        $('go').disabled = true
+        try {
+          await api('/settings', 'PUT', settings())
+          const models = [...$('models').querySelectorAll('input:checked')].map((i) => i.value)
+          const r = await api('/runs', 'POST', {
+            settings: settings(),
+            models,
+            photos: S.photos.slice(0, Number($('limit').value)).map((p) => p.id),
+          })
+          S.runs.unshift(r)
+          drawRuns()
+          shown = 20
+          await openRun(r.id)
+        } catch (e) {
+          $('go').disabled = false
+          throw e
+        }
+      })
+      $('stop').onclick = guard(() => api(`/runs/${run.id}/stop`, 'POST'))
+      $('retry').onclick = guard(async () => {
+        await api(`/runs/${run.id}/retry`, 'POST')
+        setTimeout(
+          guard(() => openRun(run.id)),
+          500,
+        )
+      })
+      $('run').onchange = guard((e) => {
+        shown = 20
+        return openRun(e.target.value)
+      })
+      $('config').onchange = () => {
+        drawModels()
+        draw()
+      }
+      $('filter').onchange = $('group').onchange = () => {
+        shown = 20
+        drawList()
+      }
+      $('more').onclick = () => {
+        shown += 20
+        drawList()
+      }
+      $('list').onclick = (e) => {
+        const b = e.target.closest('button')
+        if (!b) return
+        const { id, truth, best } = b.dataset
+        if (truth) S.review.truth[id] = truth
+        else if (S.review.best[id] === best) delete S.review.best[id]
+        else S.review.best[id] = best
+        saveReview()
+        drawBoard()
+        if (truth) return drawList()
+        for (const x of b.closest('.answers').querySelectorAll('[data-best]'))
+          x.setAttribute('aria-pressed', String(S.review.best[id] === x.dataset.best))
+      }
+      boot().catch((e) => say(e.message, true))
+    </script>
+  </body>
+</html>

@@ -26,6 +26,7 @@
     "db:seed": "dotenv -e .env.local -- tsx db/seeds/seed.ts",
     "db:reset": "pnpm db:migrate && pnpm db:seed",
     "db:tunnel": "bash scripts/db-tunnel.sh",
+    "bench": "pnpm --filter @omb/photo-bench start",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",

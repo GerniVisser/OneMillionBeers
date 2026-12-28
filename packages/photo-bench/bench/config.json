@@ -1,0 +1,46 @@
+{
+  "max_usd_per_run": 2,
+  "image_px": 1024,
+  "max_output_tokens": 3000,
+  "parallel_per_model": 6,
+  "photos_per_month": 21681,
+  "models": [
+    {
+      "name": "Haiku 5.5",
+      "direct": { "via": "anthropic", "model": "claude-haiku-5-5" },
+      "openrouter": "anthropic/claude-haiku-5.5",
+      "thinking": "low",
+      "usd_per_million": { "in": 0.1, "out": 0.5 }
+    },
+    {
+      "name": "GPT-6 Luna",
+      "direct": { "via": "openai", "model": "gpt-6-luna" },
+      "openrouter": "openai/gpt-6-luna",
+      "thinking": "low",
+      "usd_per_million": { "in": 0.1, "out": 0.5 }
+    },
+    {
+      "name": "Qwen3.7-Flash",
+      "direct": { "via": "dashscope", "model": "qwen3.7-flash" },
+      "openrouter": "qwen/qwen3.7-flash",
+      "thinking": "off",
+      "usd_per_million": { "in": 0.03, "out": 0.13 }
+    }
+  ],
+  "rules": {
+    "show_when": {
+      "photo_kind": ["real_photo"],
+      "beer.present": ["yes"]
+    },
+    "review_field": "concerns",
+    "review_if_any": [
+      "nudity",
+      "sexual",
+      "graphic_violence",
+      "hate_symbol",
+      "child_visible",
+      "personal_info"
+    ]
+  },
+  "openrouter_routing": { "data_collection": "deny", "require_parameters": true }
+}

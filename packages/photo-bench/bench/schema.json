@@ -1,0 +1,164 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "photo_kind": {
+      "type": "string",
+      "enum": ["real_photo", "meme", "screenshot", "advert", "photo_of_screen", "other"]
+    },
+    "beer": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "type": "string",
+          "enum": ["yes", "no", "unsure"]
+        },
+        "count": {
+          "type": "integer"
+        },
+        "container": {
+          "type": "string",
+          "enum": ["bottle", "can", "glass", "plastic_cup", "mixed", "none", "unknown"]
+        },
+        "fill": {
+          "type": "string",
+          "enum": ["full", "part", "empty", "unopened", "unknown"]
+        },
+        "brand_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brand_source": {
+          "type": "string",
+          "enum": ["label", "glass", "none"]
+        },
+        "brand_confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "none"]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "lager",
+            "pale_ale_ipa",
+            "stout_porter",
+            "wheat",
+            "cider",
+            "flavoured",
+            "alcohol_free",
+            "other",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "present",
+        "count",
+        "container",
+        "fill",
+        "brand_text",
+        "brand_source",
+        "brand_confidence",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "setting": {
+          "type": "string",
+          "enum": [
+            "home",
+            "bar_restaurant",
+            "beach",
+            "pool",
+            "braai_garden",
+            "stadium_event",
+            "nature",
+            "vehicle",
+            "work",
+            "travel",
+            "other",
+            "unknown"
+          ]
+        },
+        "indoors": {
+          "type": "string",
+          "enum": ["indoor", "outdoor", "unknown"]
+        },
+        "time_of_day": {
+          "type": "string",
+          "enum": ["day", "sunset_sunrise", "night", "unknown"]
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "background": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "people_count": {
+          "type": "integer"
+        }
+      },
+      "required": ["setting", "indoors", "time_of_day", "activities", "background", "people_count"],
+      "additionalProperties": false
+    },
+    "concerns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nudity",
+          "sexual",
+          "graphic_violence",
+          "hate_symbol",
+          "drugs",
+          "weapon",
+          "driving",
+          "child_visible",
+          "personal_info"
+        ]
+      }
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "clarity": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4, 5]
+        },
+        "composition": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4, 5]
+        },
+        "scenery": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4, 5]
+        },
+        "fun": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4, 5]
+        }
+      },
+      "required": ["clarity", "composition", "scenery", "fun"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["summary", "photo_kind", "beer", "scene", "concerns", "scores"],
+  "additionalProperties": false
+}

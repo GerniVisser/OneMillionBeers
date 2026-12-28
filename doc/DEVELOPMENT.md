@@ -29,6 +29,7 @@ Never duplicate values into docs — read the file that owns them:
 | `packages/collector-whatsapp` | `@omb/collector-whatsapp` | WAHA webhook server (Fastify), photo handler, entry point, Dockerfile | No business logic, no database access                                          |
 | `packages/frontend`           | `@omb/frontend`           | SvelteKit SSR dashboard                                               | No business logic — thin display layer only                                    |
 | `packages/gateway`            | —                         | nginx Dockerfile and configs                                          | Not a JS package — excluded from `pnpm -r` commands                            |
+| `packages/photo-bench`        | `@omb/photo-bench`        | Local tool that compares vision models on the same beer photos        | Not deployed, not part of the photo pipeline                                   |
 | `packages/shared`             | `@omb/shared`             | Zod schemas and inferred TypeScript types                             | No runtime deps — consumed via workspace protocol, not published to a registry |
 
 ---
