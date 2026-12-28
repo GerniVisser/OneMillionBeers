@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { ActivityDay } from '@omb/shared'
+  import { MONTH_NAMES } from '$lib/utils'
 
   let { days }: { days: ActivityDay[] } = $props()
 
@@ -45,26 +46,12 @@
   const monthLabels = $derived.by(() => {
     const seen = new Set<string>()
     const labels: Array<{ label: string; week: number }> = []
-    const monthNames = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ]
     for (const cell of cells) {
       const monthKey = cell.date.slice(0, 7)
       if (!seen.has(monthKey)) {
         seen.add(monthKey)
         const m = parseInt(cell.date.slice(5, 7), 10) - 1
-        labels.push({ label: monthNames[m], week: cell.week })
+        labels.push({ label: MONTH_NAMES[m], week: cell.week })
       }
     }
     return labels
@@ -72,13 +59,13 @@
 
   const DOW_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 
+  // Empty, then one colour per quarter of the busiest day
+  const COLORS = ['#2a1e0e', '#5c3d1a', '#d97706', '#f59e0b', '#fbbf24']
+
   function cellColor(count: number): string {
-    if (count === 0) return '#2a1e0e'
-    const intensity = Math.min(count / maxCount, 1)
-    if (intensity < 0.25) return '#5c3d1a'
-    if (intensity < 0.5) return '#d97706'
-    if (intensity < 0.75) return '#f59e0b'
-    return '#fbbf24'
+    if (count === 0) return COLORS[0]
+    const quarter = Math.min(Math.floor((count / maxCount) * 4), 3)
+    return COLORS[quarter + 1]
   }
 
   let tooltip = $state<{ text: string; x: number; y: number } | null>(null)
@@ -159,7 +146,36 @@
   {/if}
 </div>
 
+<div class="heatmap-legend">
+  <span class="legend-label">Less</span>
+  {#each COLORS as c (c)}
+    <span class="legend-swatch" style="background:{c};"></span>
+  {/each}
+  <span class="legend-label">More</span>
+</div>
+
 <style>
+  .heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    margin-top: 0.6rem;
+  }
+
+  .legend-label {
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    margin: 0 2px;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
   .heatmap-wrap {
     width: 100%;
     position: relative;

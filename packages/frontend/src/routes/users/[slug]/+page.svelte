@@ -1,13 +1,14 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
   import type { PageData } from './$types'
-  import type {
-    FeedItem,
-    UserActivityResponse,
-    UserHourlyResponse,
-    UserMonthlyResponse,
-  } from '@omb/shared'
-  import { getInitials, formatHour, getThisWeekBreakdown, lastSevenDays } from '$lib/utils'
+  import type { FeedItem, ActivityResponse, HourlyResponse, MonthlyResponse } from '@omb/shared'
+  import {
+    getInitials,
+    formatHour,
+    getPeakWeekday,
+    getThisWeekBreakdown,
+    lastSevenDaysTile,
+  } from '$lib/utils'
   import { getLastSseEvent, getResyncCount } from '$lib/sse.svelte'
   import { getUserStats, getUserFeed } from '$lib/api'
   import { addRecentUser } from '$lib/recents'
@@ -59,9 +60,9 @@
 
   let stats = $state(untrack(() => data.stats))
   // Deferred chart data — populated after initial render (see onMount)
-  let activity = $state<UserActivityResponse>({ days: [] })
-  let hourly = $state<UserHourlyResponse>({ hours: [] })
-  let monthly = $state<UserMonthlyResponse>({ months: [] })
+  let activity = $state<ActivityResponse>({ days: [] })
+  let hourly = $state<HourlyResponse>({ hours: [] })
+  let monthly = $state<MonthlyResponse>({ months: [] })
   let displayedCount = $state(0)
 
   let refetchTimer: ReturnType<typeof setTimeout> | null = null
@@ -195,18 +196,9 @@
 
   const unlockedCount = $derived(badges.filter((b) => b.unlocked).length)
 
-  function formatFavoriteHour(h: number | null): string {
-    if (h === null) return '—'
-    return formatHour(h)
-  }
-
   // ── Weekday breakdown (derived from activity) ─────────────────
   const weekdayEntries = $derived(getThisWeekBreakdown(activity.days))
-  const peakWeekday = $derived(
-    weekdayEntries.length > 0
-      ? weekdayEntries.reduce((a, b) => (b.count > a.count ? b : a))
-      : undefined,
-  )
+  const peakWeekday = $derived(getPeakWeekday(weekdayEntries))
   // The next rank, or once ranks run out, the next round number.
   const MILESTONES = [2_500, 5_000, 10_000, 25_000, 50_000]
   const paceGoal = $derived.by(() => {
@@ -216,22 +208,16 @@
     return milestone ? { target: milestone, title: undefined } : null
   })
 
-  const week = $derived(lastSevenDays(activity.days))
   const tiles = $derived([
-    {
-      label: 'Last 7 days',
-      value: week.total.toLocaleString(),
-      note:
-        week.change === null
-          ? null
-          : `${week.change >= 0 ? '▲' : '▼'} ${Math.abs(week.change)}% vs week before`,
-      trend: week.change !== null && week.change >= 0 ? ('up' as const) : ('down' as const),
-    },
+    lastSevenDaysTile(activity.days),
     { label: 'This month', value: stats.thisMonth.toLocaleString() },
     { label: 'This year', value: stats.thisYear.toLocaleString() },
     { label: 'Current streak', value: `${stats.currentStreak}d` },
     { label: 'Longest streak', value: `${stats.longestStreak}d` },
-    { label: 'Favourite hour', value: formatFavoriteHour(stats.favoriteHour) },
+    {
+      label: 'Favourite hour',
+      value: stats.favoriteHour === null ? '—' : formatHour(stats.favoriteHour),
+    },
   ])
 
   // ── Tabs ──────────────────────────────────────────────────────
@@ -362,7 +348,7 @@
   </div>
   <div class="badges-scroll">
     {#each badges as badge (badge.name)}
-      <div class="badge-tile card" class:badge-locked={!badge.unlocked} title={badge.desc}>
+      <div class={['badge-tile card', { 'badge-locked': !badge.unlocked }]} title={badge.desc}>
         <div class="badge-icon-wrap">
           <span class="badge-icon">{badge.icon}</span>
           {#if !badge.unlocked}
@@ -377,8 +363,7 @@
   <!-- ── Tab bar ───────────────────────────────────────────────── -->
   <div class="tab-bar" role="tablist" aria-label="Profile sections">
     <button
-      class="tab-btn"
-      class:tab-active={activeTab === 'feed'}
+      class={['tab-btn', { 'tab-active': activeTab === 'feed' }]}
       role="tab"
       aria-selected={activeTab === 'feed'}
       onclick={() => (activeTab = 'feed')}
@@ -401,8 +386,7 @@
       Photos
     </button>
     <button
-      class="tab-btn"
-      class:tab-active={activeTab === 'stats'}
+      class={['tab-btn', { 'tab-active': activeTab === 'stats' }]}
       role="tab"
       aria-selected={activeTab === 'stats'}
       onclick={() => (activeTab = 'stats')}
@@ -462,13 +446,6 @@
         <span class="stat-label chart-label">Activity — Past 6 Months</span>
         {#if activity.days.length > 0}
           <ContributionGraph days={activity.days} />
-          <div class="heatmap-legend">
-            <span class="legend-label">Less</span>
-            {#each ['#2a1e0e', '#5c3d1a', '#d97706', '#f59e0b', '#fbbf24'] as c}
-              <span class="legend-swatch" style="background:{c};"></span>
-            {/each}
-            <span class="legend-label">More</span>
-          </div>
         {:else}
           <p class="empty-msg">No beers in the last 6 months.</p>
         {/if}
@@ -886,27 +863,6 @@
   .stats-panel .chart-card,
   .stats-panel .charts-row {
     margin-bottom: 0;
-  }
-
-  .heatmap-legend {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 3px;
-    margin-top: 0.6rem;
-  }
-
-  .legend-label {
-    margin: 0 2px;
-    font-size: 0.65rem;
-    color: var(--color-text-muted);
-  }
-
-  .legend-swatch {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
   }
 
   .empty-msg {

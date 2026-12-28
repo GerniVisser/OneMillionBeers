@@ -1,31 +1,24 @@
 import type {
   GlobalCountResponse,
   GlobalStatsResponse,
-  GlobalActivityResponse,
-  GlobalHourlyResponse,
-  GlobalMonthlyResponse,
   GlobalCountriesResponse,
-  BeerOfTheWeekResponse,
   GlobalHighlightsResponse,
+  BeerOfTheWeekResponse,
   FeedItem,
-  LeaderboardResponse,
   GroupLeaderboardResponse,
   GroupProfileResponse,
   GroupListItem,
   GroupInviteResponse,
+  GroupStatsResponse,
   UserProfileResponse,
   UserStatsResponse,
-  UserActivityResponse,
-  UserHourlyResponse,
-  UserMonthlyResponse,
   UserSearchResponse,
-  GroupStatsResponse,
-  GroupActivityResponse,
-  GroupHourlyResponse,
-  GroupMonthlyResponse,
+  ActivityResponse,
+  HourlyResponse,
+  MonthlyResponse,
 } from '@omb/shared'
 
-const API_BASE = '/api/v1'
+type Fetch = typeof globalThis.fetch
 
 type PaginatedResponse<T> = {
   items: T[]
@@ -39,7 +32,7 @@ type Pagination = {
   offset?: number
 }
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
@@ -50,211 +43,97 @@ export class ApiError extends Error {
 }
 
 async function get<T>(
-  fetch: typeof globalThis.fetch,
+  fetch: Fetch,
   path: string,
-  params?: Record<string, string | number>,
+  params: Record<string, string | number | undefined> = {},
 ): Promise<T> {
-  let url = `${API_BASE}${path}`
-  if (params && Object.keys(params).length > 0) {
-    const qs = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]))
-    url += `?${qs}`
+  const search = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined) search.set(key, String(value))
   }
-  const res = await fetch(url)
+  const query = search.toString()
+  const res = await fetch(`/api/v1${path}${query && `?${query}`}`)
   if (!res.ok) {
-    let message = res.statusText
-    try {
-      const body = await res.json()
-      message = body.message ?? body.error ?? message
-    } catch {
-      // ignore parse errors
-    }
-    throw new ApiError(res.status, message)
+    const body = await res.json().catch(() => null)
+    throw new ApiError(res.status, body?.message ?? body?.error ?? res.statusText)
   }
   return res.json() as Promise<T>
 }
 
-export function getGlobalCount(fetch: typeof globalThis.fetch): Promise<GlobalCountResponse> {
-  return get<GlobalCountResponse>(fetch, '/global/count')
-}
+// ── Global ───────────────────────────────────────────────────────────────────
 
-export function getGlobalFeed(
-  fetch: typeof globalThis.fetch,
-  pagination?: Pagination,
-): Promise<PaginatedResponse<FeedItem>> {
-  return get<PaginatedResponse<FeedItem>>(fetch, '/global/feed', {
-    limit: pagination?.limit ?? 20,
-    offset: pagination?.offset ?? 0,
-  })
-}
+export const getGlobalCount = (fetch: Fetch) => get<GlobalCountResponse>(fetch, '/global/count')
+
+export const getGlobalFeed = (fetch: Fetch, page?: Pagination) =>
+  get<PaginatedResponse<FeedItem>>(fetch, '/global/feed', page)
+
+export const getGlobalStats = (fetch: Fetch) => get<GlobalStatsResponse>(fetch, '/global/stats')
+
+export const getGlobalActivity = (fetch: Fetch) => get<ActivityResponse>(fetch, '/global/activity')
+
+export const getGlobalHourly = (fetch: Fetch) => get<HourlyResponse>(fetch, '/global/hourly')
+
+export const getGlobalMonthly = (fetch: Fetch) => get<MonthlyResponse>(fetch, '/global/monthly')
+
+export const getGlobalCountries = (fetch: Fetch) =>
+  get<GlobalCountriesResponse>(fetch, '/global/countries')
 
 // A failure hides the card rather than failing the home page with it.
-export function getBeerOfTheWeek(fetch: typeof globalThis.fetch): Promise<BeerOfTheWeekResponse> {
-  return get<BeerOfTheWeekResponse>(fetch, '/global/beer-of-the-week').catch(() => ({
-    beer: null,
-  }))
-}
+export const getBeerOfTheWeek = (fetch: Fetch) =>
+  get<BeerOfTheWeekResponse>(fetch, '/global/beer-of-the-week').catch(() => ({ beer: null }))
 
 // A failure leaves the top-groups card empty rather than failing the page.
-export function getGlobalHighlights(
-  fetch: typeof globalThis.fetch,
-): Promise<GlobalHighlightsResponse> {
-  return get<GlobalHighlightsResponse>(fetch, '/global/highlights').catch(() => ({
-    topGroups: [],
-  }))
-}
+export const getGlobalHighlights = (fetch: Fetch) =>
+  get<GlobalHighlightsResponse>(fetch, '/global/highlights').catch(() => ({ topGroups: [] }))
 
-export function getGlobalLeaderboard(fetch: typeof globalThis.fetch): Promise<LeaderboardResponse> {
-  return get<LeaderboardResponse>(fetch, '/global/leaderboard')
-}
+// ── Groups ───────────────────────────────────────────────────────────────────
 
-export function getGlobalStats(fetch: typeof globalThis.fetch): Promise<GlobalStatsResponse> {
-  return get<GlobalStatsResponse>(fetch, '/global/stats')
-}
+export const getGroups = (fetch: Fetch, page?: Pagination) =>
+  get<PaginatedResponse<GroupListItem>>(fetch, '/groups', page)
 
-export function getGlobalActivity(fetch: typeof globalThis.fetch): Promise<GlobalActivityResponse> {
-  return get<GlobalActivityResponse>(fetch, '/global/activity')
-}
+export const getGroupProfile = (fetch: Fetch, slug: string) =>
+  get<GroupProfileResponse>(fetch, `/groups/${slug}`)
 
-export function getGlobalHourly(fetch: typeof globalThis.fetch): Promise<GlobalHourlyResponse> {
-  return get<GlobalHourlyResponse>(fetch, '/global/hourly')
-}
+export const getGroupFeed = (fetch: Fetch, slug: string, page?: Pagination) =>
+  get<PaginatedResponse<FeedItem>>(fetch, `/groups/${slug}/feed`, page)
 
-export function getGlobalMonthly(fetch: typeof globalThis.fetch): Promise<GlobalMonthlyResponse> {
-  return get<GlobalMonthlyResponse>(fetch, '/global/monthly')
-}
+export const getGroupLeaderboard = (fetch: Fetch, slug: string, page?: Pagination) =>
+  get<GroupLeaderboardResponse>(fetch, `/groups/${slug}/leaderboard`, page)
 
-export function getGlobalCountries(
-  fetch: typeof globalThis.fetch,
-): Promise<GlobalCountriesResponse> {
-  return get<GlobalCountriesResponse>(fetch, '/global/countries')
-}
+export const getGroupStats = (fetch: Fetch, slug: string) =>
+  get<GroupStatsResponse>(fetch, `/groups/${slug}/stats`)
 
-export function getGroups(
-  fetch: typeof globalThis.fetch,
-  params?: { search?: string; limit?: number; offset?: number },
-): Promise<PaginatedResponse<GroupListItem>> {
-  const p: Record<string, string | number> = {
-    limit: params?.limit ?? 20,
-    offset: params?.offset ?? 0,
-  }
-  if (params?.search) p.search = params.search
-  return get<PaginatedResponse<GroupListItem>>(fetch, '/groups', p)
-}
+export const getGroupActivity = (fetch: Fetch, slug: string) =>
+  get<ActivityResponse>(fetch, `/groups/${slug}/activity`)
 
-export function getGroupProfile(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<GroupProfileResponse> {
-  return get<GroupProfileResponse>(fetch, `/groups/${slug}`)
-}
+export const getGroupHourly = (fetch: Fetch, slug: string) =>
+  get<HourlyResponse>(fetch, `/groups/${slug}/hourly`)
 
-export function getGroupFeed(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-  pagination?: Pagination,
-): Promise<PaginatedResponse<FeedItem>> {
-  return get<PaginatedResponse<FeedItem>>(fetch, `/groups/${slug}/feed`, {
-    limit: pagination?.limit ?? 20,
-    offset: pagination?.offset ?? 0,
-  })
-}
+export const getGroupMonthly = (fetch: Fetch, slug: string) =>
+  get<MonthlyResponse>(fetch, `/groups/${slug}/monthly`)
 
-export function getGroupLeaderboard(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-  pagination?: Pagination,
-): Promise<GroupLeaderboardResponse> {
-  return get<GroupLeaderboardResponse>(fetch, `/groups/${slug}/leaderboard`, {
-    limit: pagination?.limit ?? 20,
-    offset: pagination?.offset ?? 0,
-  })
-}
+export const getGroupInviteCode = (fetch: Fetch, slug: string) =>
+  get<GroupInviteResponse>(fetch, `/groups/${slug}/invite-code`)
 
-export function getGroupStats(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<GroupStatsResponse> {
-  return get<GroupStatsResponse>(fetch, `/groups/${slug}/stats`)
-}
+// ── Users ────────────────────────────────────────────────────────────────────
 
-export function getGroupActivity(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<GroupActivityResponse> {
-  return get<GroupActivityResponse>(fetch, `/groups/${slug}/activity`)
-}
+export const searchUsers = (fetch: Fetch, q: string) =>
+  get<UserSearchResponse>(fetch, '/users/search', { q })
 
-export function getGroupHourly(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<GroupHourlyResponse> {
-  return get<GroupHourlyResponse>(fetch, `/groups/${slug}/hourly`)
-}
+export const getUserProfile = (fetch: Fetch, slug: string) =>
+  get<UserProfileResponse>(fetch, `/users/${slug}`)
 
-export function getGroupMonthly(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<GroupMonthlyResponse> {
-  return get<GroupMonthlyResponse>(fetch, `/groups/${slug}/monthly`)
-}
+export const getUserStats = (fetch: Fetch, slug: string) =>
+  get<UserStatsResponse>(fetch, `/users/${slug}/stats`)
 
-export function getGroupInviteCode(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<GroupInviteResponse> {
-  return get<GroupInviteResponse>(fetch, `/groups/${slug}/invite-code`)
-}
+export const getUserFeed = (fetch: Fetch, slug: string, page?: Pagination) =>
+  get<PaginatedResponse<FeedItem>>(fetch, `/users/${slug}/feed`, page)
 
-export function searchUsers(
-  fetch: typeof globalThis.fetch,
-  q: string,
-  limit = 3,
-): Promise<UserSearchResponse> {
-  return get<UserSearchResponse>(fetch, '/users/search', { q, limit })
-}
+export const getUserActivity = (fetch: Fetch, slug: string) =>
+  get<ActivityResponse>(fetch, `/users/${slug}/activity`)
 
-export function getUserProfile(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<UserProfileResponse> {
-  return get<UserProfileResponse>(fetch, `/users/${slug}`)
-}
+export const getUserHourly = (fetch: Fetch, slug: string) =>
+  get<HourlyResponse>(fetch, `/users/${slug}/hourly`)
 
-export function getUserStats(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<UserStatsResponse> {
-  return get<UserStatsResponse>(fetch, `/users/${slug}/stats`)
-}
-
-export function getUserFeed(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-  pagination?: Pagination,
-): Promise<PaginatedResponse<FeedItem>> {
-  return get<PaginatedResponse<FeedItem>>(fetch, `/users/${slug}/feed`, {
-    limit: pagination?.limit ?? 20,
-    offset: pagination?.offset ?? 0,
-  })
-}
-
-export function getUserActivity(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<UserActivityResponse> {
-  return get<UserActivityResponse>(fetch, `/users/${slug}/activity`)
-}
-
-export function getUserHourly(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<UserHourlyResponse> {
-  return get<UserHourlyResponse>(fetch, `/users/${slug}/hourly`)
-}
-
-export function getUserMonthly(
-  fetch: typeof globalThis.fetch,
-  slug: string,
-): Promise<UserMonthlyResponse> {
-  return get<UserMonthlyResponse>(fetch, `/users/${slug}/monthly`)
-}
+export const getUserMonthly = (fetch: Fetch, slug: string) =>
+  get<MonthlyResponse>(fetch, `/users/${slug}/monthly`)

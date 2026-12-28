@@ -6,15 +6,14 @@ import {
   upsertUser,
   insertBeerLog,
   revokeBeerLog,
-  getGlobalCount,
-  getLatestBeer,
+  countBeers,
   findBeerLogIdByMessage,
   upsertBeerLogReaction,
   getReactionSummary,
 } from '../db/queries.js'
 import type { IdentityHasher } from '../lib/identity.js'
 import { extractCountryCode } from '../lib/phone.js'
-import { broadcast } from '../lib/sse.js'
+import { broadcast, countEvent } from '../lib/sse.js'
 import { requireInternalToken } from '../lib/internal-auth.js'
 
 export const beerLogRoutes: FastifyPluginAsync<{
@@ -36,14 +35,14 @@ export const beerLogRoutes: FastifyPluginAsync<{
     const sourceGroupId = identity.hash(parse.data.sourceGroupId)
     const identityHash = identity.hash(senderId)
     const countryCode = extractCountryCode(senderId)
-    const [user, group] = await Promise.all([
+    const [userId, groupId] = await Promise.all([
       upsertUser(pool, { identityHash, pushName: pushName ?? null, countryCode }),
       findOrCreateGroup(pool, sourceGroupId, groupName),
     ])
 
     const outcome = await insertBeerLog(pool, {
-      userId: user.id,
-      groupId: group.id,
+      userId,
+      groupId,
       sourceGroupId,
       photoUrl,
       loggedAt: timestamp,
@@ -52,12 +51,7 @@ export const beerLogRoutes: FastifyPluginAsync<{
     })
 
     if (outcome === 'created') {
-      const [count, latest] = await Promise.all([getGlobalCount(pool), getLatestBeer(pool)])
-      broadcast({
-        type: 'count',
-        count,
-        ...(latest ? { latestBeer: latest } : {}),
-      })
+      broadcast(await countEvent(pool))
     }
 
     return reply.status(201).send({ ok: true, outcome })
@@ -79,7 +73,7 @@ export const beerLogRoutes: FastifyPluginAsync<{
       const beerLogId = await findBeerLogIdByMessage(pool, sourceGroupId, sourceMessageId)
       if (!beerLogId) return reply.status(200).send({ ok: true, outcome: 'not-a-beer' })
 
-      const user = await upsertUser(pool, {
+      const userId = await upsertUser(pool, {
         identityHash: identity.hash(reactorId),
         pushName: null,
         countryCode: extractCountryCode(reactorId),
@@ -87,7 +81,7 @@ export const beerLogRoutes: FastifyPluginAsync<{
 
       const outcome = await upsertBeerLogReaction(pool, {
         beerLogId,
-        userId: user.id,
+        userId,
         emoji,
         reactedAt: timestamp,
       })
@@ -114,7 +108,7 @@ export const beerLogRoutes: FastifyPluginAsync<{
 
       const deleted = await revokeBeerLog(pool, identity.hash(sourceGroupId), sourceMessageId)
       if (deleted) {
-        const count = await getGlobalCount(pool)
+        const count = await countBeers(pool, 'all')
         broadcast({ type: 'remove', id: deleted.id, count })
       }
 

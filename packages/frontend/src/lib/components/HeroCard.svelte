@@ -4,12 +4,10 @@
 
   let {
     count = 0,
-    sessionCount = 0,
     flashCount = 0,
     stats,
   }: {
     count: number
-    sessionCount?: number
     flashCount?: number
     stats: GlobalStatsResponse
   } = $props()

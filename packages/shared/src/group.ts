@@ -1,17 +1,7 @@
 import { z } from 'zod'
 import { UuidSchema, IsoDatetimeSchema, SlugSchema } from './primitives.js'
 
-export const GroupSchema = z.object({
-  id: UuidSchema,
-  sourceGroupId: z.string().min(1),
-  name: z.string().min(1).max(512),
-  slug: SlugSchema,
-  avatarUrl: z.string().url().nullable().optional(),
-  createdAt: IsoDatetimeSchema,
-})
-export type Group = z.infer<typeof GroupSchema>
-
-// Embedded in feed items and leaderboard — excludes sourceGroupId (internal)
+// The public view of a group, embedded in feed items
 export const GroupSummarySchema = z.object({
   id: UuidSchema,
   name: z.string(),
@@ -20,19 +10,16 @@ export const GroupSummarySchema = z.object({
 })
 export type GroupSummary = z.infer<typeof GroupSummarySchema>
 
-// GET /v1/groups/:groupId — sourceGroupId never exposed publicly
-export const GroupProfileResponseSchema = GroupSchema.omit({ sourceGroupId: true }).extend({
+// GET /v1/groups/:groupId
+export const GroupProfileResponseSchema = GroupSummarySchema.extend({
+  createdAt: IsoDatetimeSchema,
   totalBeers: z.number().int().nonnegative(),
   joinable: z.boolean(),
 })
 export type GroupProfileResponse = z.infer<typeof GroupProfileResponseSchema>
 
 // GET /v1/groups — list item (summary + derived member count)
-export const GroupListItemSchema = z.object({
-  id: UuidSchema,
-  name: z.string(),
-  slug: SlugSchema,
-  avatarUrl: z.string().url().nullable().optional(),
+export const GroupListItemSchema = GroupSummarySchema.extend({
   memberCount: z.number().int().nonnegative(),
   totalBeers: z.number().int().nonnegative(),
   favorite: z.boolean(),

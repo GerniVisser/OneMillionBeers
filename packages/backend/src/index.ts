@@ -1,10 +1,10 @@
 import { config } from './config.js'
-import { getPool } from './db/client.js'
+import { createPool } from './db/client.js'
 import { secureStoredIdentities } from './db/secure-identities.js'
 import { createIdentityHasher } from './lib/identity.js'
 import { buildApp } from './app.js'
 
-const pool = getPool(config.DATABASE_URL)
+const pool = createPool(config.DATABASE_URL)
 const app = await buildApp(
   pool,
   config.LOG_LEVEL,

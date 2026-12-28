@@ -59,8 +59,7 @@
       <img
         src={item.photoUrl}
         alt="Beer by {item.user.displayName ?? item.user.pseudoName ?? 'Anonymous'}"
-        class="lightbox-img"
-        class:loaded={imgLoaded}
+        class={['lightbox-img', { loaded: imgLoaded }]}
         onload={() => {
           imgLoaded = true
         }}

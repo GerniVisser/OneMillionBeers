@@ -15,7 +15,7 @@ import { deferred } from '$lib/deferred'
 export const load: PageLoad = async ({ fetch }) => {
   const [countData, feedData, stats, beerOfTheWeek] = await Promise.all([
     getGlobalCount(fetch),
-    getGlobalFeed(fetch, { limit: 20, offset: 0 }),
+    getGlobalFeed(fetch, { limit: 20 }),
     getGlobalStats(fetch),
     getBeerOfTheWeek(fetch),
   ])

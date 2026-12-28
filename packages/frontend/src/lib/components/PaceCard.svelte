@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { ActivityDay } from '@omb/shared'
+  import { sumDays } from '$lib/utils'
 
   let {
     count,
@@ -16,11 +17,7 @@
 
   const WINDOW_DAYS = 30
 
-  // Activity dates are UTC calendar days, so the window is counted in UTC too.
-  const perDay = $derived.by(() => {
-    const since = new Date(Date.now() - (WINDOW_DAYS - 1) * 86_400_000).toISOString().slice(0, 10)
-    return days.filter((d) => d.date >= since).reduce((sum, d) => sum + d.count, 0) / WINDOW_DAYS
-  })
+  const perDay = $derived(sumDays(days, WINDOW_DAYS - 1, 0) / WINDOW_DAYS)
   const remaining = $derived(Math.max(target - count, 0))
   const eta = $derived(perDay > 0 ? new Date(Date.now() + (remaining / perDay) * 86_400_000) : null)
   const etaLabel = $derived(

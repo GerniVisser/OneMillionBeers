@@ -1,17 +1,8 @@
 <script lang="ts">
-  let {
-    count = 0,
-    target = 1_000_000,
-    showLabels = true,
-    remaining,
-  }: {
-    count: number
-    target?: number
-    showLabels?: boolean
-    remaining?: string
-  } = $props()
+  let { count }: { count: number } = $props()
 
-  const pct = $derived(Math.min((count / target) * 100, 100))
+  const TARGET = 1_000_000
+  const pct = $derived(Math.min((count / TARGET) * 100, 100))
   const pctDisplay = $derived(pct.toFixed(1))
 </script>
 
@@ -20,7 +11,7 @@
   role="progressbar"
   aria-valuenow={count}
   aria-valuemin={0}
-  aria-valuemax={target}
+  aria-valuemax={TARGET}
   aria-label="Progress to one million beers"
 >
   <div
@@ -42,9 +33,8 @@
       "
     ></div>
   </div>
-  {#if showLabels}
-    <div
-      style="
+  <div
+    style="
         display: flex;
         justify-content: space-between;
         margin-top: 0.375rem;
@@ -52,9 +42,7 @@
         font-size: 0.72rem;
         color: var(--color-text-muted);
       "
-    >
-      <span>{pctDisplay}% complete</span>
-      {#if remaining}<span>{remaining} to go</span>{/if}
-    </div>
-  {/if}
+  >
+    <span>{pctDisplay}% complete</span>
+  </div>
 </div>

@@ -7,9 +7,15 @@ vi.mock('@aws-sdk/client-s3', () => {
     calls.push('s3')
     return {}
   })
-  const S3Client = vi.fn(() => ({ send }))
-  const PutObjectCommand = vi.fn((input: unknown) => input)
-  const DeleteObjectCommand = vi.fn((input: unknown) => input)
+  const S3Client = vi.fn(function () {
+    return { send }
+  })
+  const PutObjectCommand = vi.fn(function (input: unknown) {
+    return input
+  })
+  const DeleteObjectCommand = vi.fn(function (input: unknown) {
+    return input
+  })
   return { S3Client, PutObjectCommand, DeleteObjectCommand, _send: send }
 })
 
@@ -18,8 +24,12 @@ vi.mock('@aws-sdk/client-cloudfront', () => {
     calls.push('cloudfront')
     return {}
   })
-  const CloudFrontClient = vi.fn(() => ({ send }))
-  const CreateInvalidationCommand = vi.fn((input: unknown) => input)
+  const CloudFrontClient = vi.fn(function () {
+    return { send }
+  })
+  const CreateInvalidationCommand = vi.fn(function (input: unknown) {
+    return input
+  })
   return { CloudFrontClient, CreateInvalidationCommand, _send: send }
 })
 

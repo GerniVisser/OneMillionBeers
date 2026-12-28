@@ -15,8 +15,8 @@ export const load: PageLoad = async ({ fetch, params }) => {
   try {
     const [profile, feed, leaderboard, stats] = await Promise.all([
       getGroupProfile(fetch, params.slug),
-      getGroupFeed(fetch, params.slug, { limit: 20, offset: 0 }),
-      getGroupLeaderboard(fetch, params.slug, { limit: 20, offset: 0 }),
+      getGroupFeed(fetch, params.slug, { limit: 20 }),
+      getGroupLeaderboard(fetch, params.slug, { limit: 20 }),
       getGroupStats(fetch, params.slug),
     ])
     return {

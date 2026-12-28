@@ -1,13 +1,7 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
   import { onMount, untrack } from 'svelte'
   import type { PageData } from './$types'
-  import type {
-    FeedItem,
-    GroupActivityResponse,
-    GroupHourlyResponse,
-    GroupMonthlyResponse,
-  } from '@omb/shared'
+  import type { FeedItem, ActivityResponse, HourlyResponse, MonthlyResponse } from '@omb/shared'
   import FeedGrid from '$lib/components/FeedGrid.svelte'
   import LeaderboardTable from '$lib/components/LeaderboardTable.svelte'
   import ProgressBar from '$lib/components/ProgressBar.svelte'
@@ -21,12 +15,12 @@
   import PaceCard from '$lib/components/PaceCard.svelte'
   import StatTiles from '$lib/components/StatTiles.svelte'
   import {
-    formatDate,
     getInitials,
     getThisWeekBreakdown,
+    getPeakWeekday,
     sumDays,
     sumThisMonth,
-    lastSevenDays,
+    lastSevenDaysTile,
     getPeakHour,
     transformSseToFeedItem,
   } from '$lib/utils'
@@ -38,7 +32,6 @@
     getGroupActivity,
     getGroupHourly,
     getGroupMonthly,
-    getGroupInviteCode,
   } from '$lib/api'
   import { addRecentGroup } from '$lib/recents'
 
@@ -85,13 +78,13 @@
     }
   }
   // Deferred chart data — populated after initial render
-  let activity = $state<GroupActivityResponse>({ days: [] })
-  let hourly = $state<GroupHourlyResponse>({ hours: [] })
-  let monthly = $state<GroupMonthlyResponse>({ months: [] })
+  let activity = $state<ActivityResponse>({ days: [] })
+  let hourly = $state<HourlyResponse>({ hours: [] })
+  let monthly = $state<MonthlyResponse>({ months: [] })
 
   $effect(() => {
     // Track the slug so this runs on group-to-group navigation
-    const _ = data.profile.slug
+    void data.profile.slug
     untrack(async () => {
       feedItems = data.feed.items
       feedOffset = data.feed.items.length
@@ -130,15 +123,12 @@
     if (loadingMore || !hasMore) return
     loadingMore = true
     try {
-      const res = await fetch(
-        `/api/v1/groups/${data.profile.slug}/feed?limit=20&offset=${feedOffset}`,
-      )
-      if (res.ok) {
-        const json = (await res.json()) as { items: FeedItem[]; total: number }
-        feedItems = [...feedItems, ...json.items]
-        feedOffset += json.items.length
-        feedTotal = json.total
-      }
+      const page = await getGroupFeed(fetch, data.profile.slug, { limit: 20, offset: feedOffset })
+      feedItems = [...feedItems, ...page.items]
+      feedOffset += page.items.length
+      feedTotal = page.total
+    } catch {
+      // Scrolling back to the end tries again.
     } finally {
       loadingMore = false
     }
@@ -146,67 +136,49 @@
 
   let refetchTimer: ReturnType<typeof setTimeout> | null = null
 
+  async function refreshStats() {
+    const slug = data.profile.slug
+    ;[stats, leaderboard, activity, hourly, monthly] = await Promise.all([
+      getGroupStats(fetch, slug),
+      getGroupLeaderboard(fetch, slug, leaderboardWindow()),
+      getGroupActivity(fetch, slug),
+      getGroupHourly(fetch, slug),
+      getGroupMonthly(fetch, slug),
+    ])
+  }
+
   $effect(() => {
     const event = getLastSseEvent()
-    if (!event || event.type !== 'count' || !event.latestBeer) return
+    if (event?.type !== 'count' || !event.latestBeer) return
+    const { latestBeer } = event
 
     // untrack: only lastEvent should be a reactive dependency.
     // Reads of feedItems inside here must not re-trigger this effect.
     untrack(() => {
-      const isThisGroup = event.latestBeer!.groupSlug === data.profile.slug
+      if (latestBeer.groupSlug !== data.profile.slug) return
 
-      if (isThisGroup) {
-        const item = transformSseToFeedItem(event.latestBeer!)
-        const isDupe = feedItems.some((f) => f.id === item.id)
-        if (!isDupe) {
-          feedItems = [item, ...feedItems]
-          feedOffset += 1
-          feedTotal += 1
-        }
+      const item = transformSseToFeedItem(latestBeer)
+      if (!feedItems.some((f) => f.id === item.id)) {
+        feedItems = [item, ...feedItems]
+        feedOffset += 1
+        feedTotal += 1
       }
 
-      if (!isThisGroup) return
-
       if (refetchTimer) clearTimeout(refetchTimer)
-      refetchTimer = setTimeout(async () => {
-        const slug = data.profile.slug
-        const [newStats, newLeaderboard, newActivity, newHourly, newMonthly] = await Promise.all([
-          getGroupStats(fetch, slug),
-          getGroupLeaderboard(fetch, slug, leaderboardWindow()),
-          getGroupActivity(fetch, slug),
-          getGroupHourly(fetch, slug),
-          getGroupMonthly(fetch, slug),
-        ])
-        stats = newStats
-        leaderboard = newLeaderboard
-        activity = newActivity
-        hourly = newHourly
-        monthly = newMonthly
-      }, 1500)
+      refetchTimer = setTimeout(refreshStats, 1500)
     })
   })
 
   $effect(() => {
     getResyncCount()
     untrack(async () => {
-      const slug = data.profile.slug
-      const [feedData, newStats, newLeaderboard, newActivity, newHourly, newMonthly] =
-        await Promise.all([
-          getGroupFeed(fetch, slug, { limit: 20, offset: 0 }),
-          getGroupStats(fetch, slug),
-          getGroupLeaderboard(fetch, slug, leaderboardWindow()),
-          getGroupActivity(fetch, slug),
-          getGroupHourly(fetch, slug),
-          getGroupMonthly(fetch, slug),
-        ])
+      const [feedData] = await Promise.all([
+        getGroupFeed(fetch, data.profile.slug, { limit: 20 }),
+        refreshStats(),
+      ])
       feedItems = feedData.items
       feedOffset = feedData.items.length
       feedTotal = feedData.total
-      stats = newStats
-      leaderboard = newLeaderboard
-      activity = newActivity
-      hourly = newHourly
-      monthly = newMonthly
     })
   })
 
@@ -217,18 +189,9 @@
   ]
   const nextMilestone = $derived(MILESTONES.find((m) => m > stats.totalBeers) ?? null)
 
-  const week = $derived(lastSevenDays(activity.days))
   const tiles = $derived([
     { label: 'Today', value: sumDays(activity.days, 0, 0).toLocaleString() },
-    {
-      label: 'Last 7 days',
-      value: week.total.toLocaleString(),
-      note:
-        week.change === null
-          ? null
-          : `${week.change >= 0 ? '▲' : '▼'} ${Math.abs(week.change)}% vs week before`,
-      trend: week.change !== null && week.change >= 0 ? ('up' as const) : ('down' as const),
-    },
+    lastSevenDaysTile(activity.days),
     { label: 'This month', value: sumThisMonth(activity.days).toLocaleString() },
     { label: 'Peak hour', value: peakHour ?? '–' },
     { label: 'Days active', value: stats.daysActive.toLocaleString() },
@@ -239,9 +202,7 @@
     },
   ])
   const weekdayData = $derived(getThisWeekBreakdown(activity.days))
-  const peakWeekday = $derived(
-    weekdayData.reduce((a, b) => (b.count > a.count ? b : a), weekdayData[0]),
-  )
+  const peakWeekday = $derived(getPeakWeekday(weekdayData))
 
   let activeTab = $state<'feed' | 'stats' | 'leaderboard'>('feed')
 
@@ -350,8 +311,7 @@
 <!-- ── Sticky tab bar ─────────────────────────────────────────────────── -->
 <div class="tab-bar" role="tablist" aria-label="Group page sections">
   <button
-    class="tab-btn"
-    class:tab-btn--active={activeTab === 'feed'}
+    class={['tab-btn', { 'tab-btn--active': activeTab === 'feed' }]}
     role="tab"
     aria-selected={activeTab === 'feed'}
     aria-controls="panel-feed"
@@ -376,8 +336,7 @@
     Feed
   </button>
   <button
-    class="tab-btn"
-    class:tab-btn--active={activeTab === 'stats'}
+    class={['tab-btn', { 'tab-btn--active': activeTab === 'stats' }]}
     role="tab"
     aria-selected={activeTab === 'stats'}
     aria-controls="panel-stats"
@@ -401,8 +360,7 @@
     Stats
   </button>
   <button
-    class="tab-btn"
-    class:tab-btn--active={activeTab === 'leaderboard'}
+    class={['tab-btn', { 'tab-btn--active': activeTab === 'leaderboard' }]}
     role="tab"
     aria-selected={activeTab === 'leaderboard'}
     aria-controls="panel-leaderboard"
@@ -467,13 +425,6 @@
           <h3 class="chart-title">Activity — Past 6 Months</h3>
           {#if activity.days.length > 0}
             <ContributionGraph days={activity.days} />
-            <div class="heatmap-legend">
-              <span class="legend-label">Less</span>
-              {#each ['#2a1e0e', '#5c3d1a', '#d97706', '#f59e0b', '#fbbf24'] as c}
-                <span class="legend-swatch" style="background:{c};"></span>
-              {/each}
-              <span class="legend-label">More</span>
-            </div>
           {:else}
             <p class="empty-msg">No activity data yet.</p>
           {/if}
@@ -482,9 +433,9 @@
         <!-- Last 30 days -->
         <div class="chart-card">
           <h3 class="chart-title">Daily Activity — Last 30 Days</h3>
-          {#if browser && activity.days.length > 0}
+          {#if activity.days.length > 0}
             <ActivityBarChart days={activity.days} />
-          {:else if activity.days.length === 0}
+          {:else}
             <p class="empty-msg">No activity data yet.</p>
           {/if}
         </div>
@@ -493,7 +444,7 @@
         <div class="charts-pair">
           <div class="chart-card">
             <h3 class="chart-title">When Does This Group Drink?</h3>
-            {#if browser && hourly.hours.some((h) => h.count > 0)}
+            {#if hourly.hours.some((h) => h.count > 0)}
               <HourlyChart hours={hourly.hours} />
             {:else}
               <p class="empty-msg">No data yet.</p>
@@ -513,9 +464,9 @@
         <!-- Monthly trend -->
         <div class="chart-card">
           <h3 class="chart-title">Monthly Trend</h3>
-          {#if browser && monthly.months.length > 0}
+          {#if monthly.months.length > 0}
             <MonthlyChart months={monthly.months} />
-          {:else if monthly.months.length === 0}
+          {:else}
             <p class="empty-msg">Not enough data yet.</p>
           {/if}
         </div>
@@ -855,28 +806,6 @@
     text-transform: uppercase;
     color: var(--color-text-muted);
     margin-bottom: 0.85rem;
-  }
-
-  /* ── Heatmap legend ─────────────────────────────── */
-  .heatmap-legend {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    margin-top: 0.6rem;
-    justify-content: flex-end;
-  }
-
-  .legend-label {
-    color: var(--color-text-muted);
-    font-size: 0.65rem;
-    margin: 0 2px;
-  }
-
-  .legend-swatch {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
   }
 
   /* ── Charts pair (stacked → 2-col at 768px) ─────── */

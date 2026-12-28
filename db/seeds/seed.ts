@@ -1,11 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import { config } from 'dotenv'
 import { faker } from '@faker-js/faker'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 import pg from 'pg'
 import { createIdentityHasher } from '../../packages/backend/src/lib/identity.js'
-
-config({ path: '.env.local' })
 
 const DATABASE_URL = process.env.DATABASE_URL
 if (!DATABASE_URL) {

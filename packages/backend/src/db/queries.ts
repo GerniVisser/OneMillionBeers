@@ -3,76 +3,94 @@ import { withTransaction, type Queryable } from './client.js'
 import { normalisePhoneForSearch } from '../lib/phone.js'
 import type { IdentityHasher } from '../lib/identity.js'
 import type {
-  Group,
   GroupListItem,
-  User,
+  GroupProfileResponse,
+  UserProfileResponse,
+  UserSummary,
   BeerLogOutcome,
   BeerLogReactionOutcome,
   FeedItem,
   ReactionSummary,
   LeaderboardEntry,
   UserStatsResponse,
-  GroupStatsResponse,
   GlobalStatsResponse,
   ActivityDay,
   HourBucket,
   MonthBucket,
   CountryStat,
-  GlobalHighlightsResponse,
+  TopGroup,
+  SseEvent,
 } from '@omb/shared'
 
-// ─── Groups ─────────────────────────────────────────────────────────────────
+// ─── Scope ───────────────────────────────────────────────────────────────────
+
+/** Whose beers a query covers. Beers in a disabled group never count. */
+export type BeerScope = 'all' | { groupId: string } | { userId: string }
+
+const BEERS = 'beer_logs bl JOIN groups g ON g.id = bl.group_id'
+
+/** The WHERE clause for a scope. Its parameters come first, so a query's own start at `next`. */
+function filterBeers(scope: BeerScope): { where: string; params: string[]; next: number } {
+  const enabled = 'WHERE g.disabled = FALSE'
+  if (scope === 'all') return { where: enabled, params: [], next: 1 }
+  return 'groupId' in scope
+    ? { where: `${enabled} AND bl.group_id = $1`, params: [scope.groupId], next: 2 }
+    : { where: `${enabled} AND bl.user_id = $1`, params: [scope.userId], next: 2 }
+}
+
+// ─── Groups ──────────────────────────────────────────────────────────────────
+
+const UNIQUE_VIOLATION = '23505'
+const FOREIGN_KEY_VIOLATION = '23503'
+
+const hasCode = (err: unknown, code: string) => (err as { code?: string }).code === code
+
+/** Two groups can share a name, so a slug that is taken is retried with a suffix. */
+async function withUniqueSlug<T>(
+  name: string,
+  sourceGroupId: string,
+  insert: (slug: string) => Promise<T>,
+): Promise<T> {
+  const slug = toSlug(name)
+  try {
+    return await insert(slug)
+  } catch (err) {
+    if (!hasCode(err, UNIQUE_VIOLATION)) throw err
+    const suffix = sourceGroupId
+      .replace(/[^a-z0-9]/gi, '')
+      .slice(-6)
+      .toLowerCase()
+    return insert(`${slug}-${suffix}`.slice(0, 128))
+  }
+}
 
 /**
- * Find an existing group or create a new one with the given fallback name.
+ * The group's id, creating it under the fallback name if it is new.
  * Never updates the name of an existing group — that is the group sync's job.
- * Used by the beer-log path where the name is a raw JID fallback, not a real name.
  */
 export async function findOrCreateGroup(
   pool: pg.Pool,
   sourceGroupId: string,
   fallbackName: string,
-): Promise<Group> {
-  const existing = await pool.query<Group>(
-    `SELECT id, source_group_id AS "sourceGroupId", name, slug,
-            avatar_url AS "avatarUrl", created_at AS "createdAt"
-     FROM groups WHERE source_group_id = $1`,
+): Promise<string> {
+  const existing = await pool.query<{ id: string }>(
+    `SELECT id FROM groups WHERE source_group_id = $1`,
     [sourceGroupId],
   )
-  if (existing.rows[0]) return existing.rows[0]
+  if (existing.rows[0]) return existing.rows[0].id
 
-  const slug = toSlug(fallbackName)
-  try {
-    const { rows } = await pool.query<Group>(
+  return withUniqueSlug(fallbackName, sourceGroupId, async (slug) => {
+    // The no-op update makes RETURNING yield the row when another request created it first.
+    const { rows } = await pool.query<{ id: string }>(
       `INSERT INTO groups (source_group_id, name, slug)
        VALUES ($1, $2, $3)
        ON CONFLICT (source_group_id) DO UPDATE SET
          source_group_id = groups.source_group_id
-       RETURNING id, source_group_id AS "sourceGroupId", name, slug,
-                 avatar_url AS "avatarUrl", created_at AS "createdAt"`,
+       RETURNING id`,
       [sourceGroupId, fallbackName, slug],
     )
-    return rows[0]
-  } catch (err: unknown) {
-    if ((err as { code?: string }).code === '23505') {
-      const suffix = sourceGroupId
-        .replace(/[^a-z0-9]/gi, '')
-        .slice(-6)
-        .toLowerCase()
-      const uniqueSlug = (slug + '-' + suffix).slice(0, 128)
-      const { rows } = await pool.query<Group>(
-        `INSERT INTO groups (source_group_id, name, slug)
-         VALUES ($1, $2, $3)
-         ON CONFLICT (source_group_id) DO UPDATE SET
-           source_group_id = groups.source_group_id
-         RETURNING id, source_group_id AS "sourceGroupId", name, slug,
-                   avatar_url AS "avatarUrl", created_at AS "createdAt"`,
-        [sourceGroupId, fallbackName, uniqueSlug],
-      )
-      return rows[0]
-    }
-    throw err
-  }
+    return rows[0].id
+  })
 }
 
 export async function upsertGroup(
@@ -81,64 +99,26 @@ export async function upsertGroup(
   name: string,
   avatarUrl?: string | null,
   inviteCode?: string | null,
-): Promise<Group> {
-  const slug = toSlug(name)
-  try {
-    const { rows } = await pool.query<Group>(
+): Promise<void> {
+  await withUniqueSlug(name, sourceGroupId, (slug) =>
+    pool.query(
       `INSERT INTO groups (source_group_id, name, slug, avatar_url, invite_code)
        VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (source_group_id) DO UPDATE SET
          name = EXCLUDED.name,
          avatar_url = COALESCE(EXCLUDED.avatar_url, groups.avatar_url),
-         invite_code = COALESCE(EXCLUDED.invite_code, groups.invite_code)
-       RETURNING id, source_group_id AS "sourceGroupId", name, slug,
-                 avatar_url AS "avatarUrl", created_at AS "createdAt"`,
+         invite_code = COALESCE(EXCLUDED.invite_code, groups.invite_code)`,
       [sourceGroupId, name, slug, avatarUrl ?? null, inviteCode ?? null],
-    )
-    return rows[0]
-  } catch (err: unknown) {
-    // Two different groups can share the same name → slug uniqueness conflict on INSERT.
-    // Retry with a suffix derived from the sourceGroupId to guarantee uniqueness.
-    if ((err as { code?: string }).code === '23505') {
-      const suffix = sourceGroupId
-        .replace(/[^a-z0-9]/gi, '')
-        .slice(-6)
-        .toLowerCase()
-      const uniqueSlug = (slug + '-' + suffix).slice(0, 128)
-      const { rows } = await pool.query<Group>(
-        `INSERT INTO groups (source_group_id, name, slug, avatar_url, invite_code)
-         VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (source_group_id) DO UPDATE SET
-           name = EXCLUDED.name,
-           avatar_url = COALESCE(EXCLUDED.avatar_url, groups.avatar_url),
-           invite_code = COALESCE(EXCLUDED.invite_code, groups.invite_code)
-         RETURNING id, source_group_id AS "sourceGroupId", name, slug,
-                   avatar_url AS "avatarUrl", created_at AS "createdAt"`,
-        [sourceGroupId, name, uniqueSlug, avatarUrl ?? null, inviteCode ?? null],
-      )
-      return rows[0]
-    }
-    throw err
-  }
-}
-
-export async function findGroupById(pool: pg.Pool, id: string): Promise<Group | null> {
-  const { rows } = await pool.query<Group>(
-    `SELECT id, source_group_id AS "sourceGroupId", name, slug,
-            avatar_url AS "avatarUrl", created_at AS "createdAt"
-     FROM groups WHERE id = $1`,
-    [id],
+    ),
   )
-  return rows[0] ?? null
 }
 
 export async function findGroupBySlug(
   pool: pg.Pool,
   slug: string,
-): Promise<(Group & { joinable: boolean }) | null> {
-  const { rows } = await pool.query<Group & { joinable: boolean }>(
-    `SELECT id, source_group_id AS "sourceGroupId", name, slug,
-            avatar_url AS "avatarUrl", created_at AS "createdAt", joinable
+): Promise<Omit<GroupProfileResponse, 'totalBeers'> | null> {
+  const { rows } = await pool.query<Omit<GroupProfileResponse, 'totalBeers'>>(
+    `SELECT id, name, slug, avatar_url AS "avatarUrl", created_at AS "createdAt", joinable
      FROM groups WHERE slug = $1 AND hidden = FALSE AND disabled = FALSE`,
     [slug],
   )
@@ -152,16 +132,7 @@ export async function getGroupInviteCode(pool: pg.Pool, slug: string): Promise<s
      WHERE slug = $1 AND joinable = TRUE AND hidden = FALSE AND disabled = FALSE`,
     [slug],
   )
-  if (!rows[0]) return null
-  return rows[0].inviteCode
-}
-
-export async function getGroupTotalBeers(pool: pg.Pool, groupId: string): Promise<number> {
-  const { rows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(*)::text AS count FROM beer_logs WHERE group_id = $1`,
-    [groupId],
-  )
-  return parseInt(rows[0].count, 10)
+  return rows[0]?.inviteCode ?? null
 }
 
 export async function listGroups(
@@ -171,15 +142,13 @@ export async function listGroups(
   search?: string,
 ): Promise<{ items: GroupListItem[]; total: number }> {
   const filter = search ?? null
-  const { rows: countRows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(DISTINCT g.id)::text AS count
+  const { rows: countRows } = await pool.query<{ count: number }>(
+    `SELECT COUNT(*)::int AS count
      FROM groups g
      WHERE ($1::text IS NULL OR g.name ILIKE '%' || $1 || '%')
        AND g.hidden = FALSE AND g.disabled = FALSE`,
     [filter],
   )
-  const total = parseInt(countRows[0].count, 10)
-
   const { rows } = await pool.query<GroupListItem>(
     `SELECT
        g.id,
@@ -194,88 +163,32 @@ export async function listGroups(
      LEFT JOIN beer_logs bl ON bl.group_id = g.id
      WHERE ($1::text IS NULL OR g.name ILIKE '%' || $1 || '%')
        AND g.hidden = FALSE AND g.disabled = FALSE
-     GROUP BY g.id, g.avatar_url, g.favorite, g.joinable
+     GROUP BY g.id
      ORDER BY g.favorite DESC, g.name ASC
      LIMIT $2 OFFSET $3`,
     [filter, limit, offset],
   )
-  return { items: rows, total }
+  return { items: rows, total: countRows[0].count }
 }
 
-export async function getGroupStats(pool: pg.Pool, groupId: string): Promise<GroupStatsResponse> {
-  const { rows: aggRows } = await pool.query<{
-    totalBeers: number
-    activeMemberCount: number
-    daysActive: number
-    firstLog: string | null
-  }>(
-    `SELECT
-       COUNT(*)::int AS "totalBeers",
-       COUNT(DISTINCT user_id)::int AS "activeMemberCount",
-       COUNT(DISTINCT logged_at::date)::int AS "daysActive",
-       MIN(logged_at)::text AS "firstLog"
-     FROM beer_logs WHERE group_id = $1`,
-    [groupId],
-  )
-  const agg = aggRows[0]
-
-  const { rows: peakRows } = await pool.query<{ date: string; count: number }>(
-    `SELECT logged_at::date::text AS date, COUNT(*)::int AS count
-     FROM beer_logs WHERE group_id = $1
-     GROUP BY 1 ORDER BY 2 DESC LIMIT 1`,
-    [groupId],
-  )
-
-  const totalBeers = agg.totalBeers
-  const daysActive = agg.daysActive
-  const avgPerDay = daysActive > 0 ? Math.round((totalBeers / daysActive) * 10) / 10 : 0
-  const peakDay = peakRows[0] ?? null
-
-  return {
-    totalBeers,
-    activeMemberCount: agg.activeMemberCount,
-    daysActive,
-    avgPerDay,
-    peakDay,
-  }
-}
-
-export async function getGroupActivity(pool: pg.Pool, groupId: string): Promise<ActivityDay[]> {
-  const { rows } = await pool.query<{ date: string; count: number }>(
-    `SELECT logged_at::date::text AS date, COUNT(*)::int AS count
-     FROM beer_logs
-     WHERE group_id = $1 AND logged_at >= NOW() - INTERVAL '182 days'
-     GROUP BY 1 ORDER BY 1 ASC`,
-    [groupId],
-  )
-  return rows
-}
-
-export async function getGroupHourly(pool: pg.Pool, groupId: string): Promise<HourBucket[]> {
-  const { rows } = await pool.query<{ hour: number; count: number }>(
-    `SELECT EXTRACT(HOUR FROM logged_at)::int AS hour, COUNT(*)::int AS count
-     FROM beer_logs WHERE group_id = $1
-     GROUP BY 1 ORDER BY 1 ASC`,
-    [groupId],
-  )
-  // Fill in any missing hours with 0
-  const map = new Map(rows.map((r) => [r.hour, r.count]))
-  return Array.from({ length: 24 }, (_, h) => ({ hour: h, count: map.get(h) ?? 0 }))
-}
-
-export async function getGroupMonthly(pool: pg.Pool, groupId: string): Promise<MonthBucket[]> {
-  const { rows } = await pool.query<{ month: string; count: number }>(
-    `SELECT TO_CHAR(DATE_TRUNC('month', logged_at), 'YYYY-MM') AS month,
-            COUNT(*)::int AS count
-     FROM beer_logs WHERE group_id = $1
-     GROUP BY 1 ORDER BY 1 ASC`,
-    [groupId],
+export async function getTopGroups(pool: pg.Pool): Promise<TopGroup[]> {
+  const { rows } = await pool.query<TopGroup>(
+    `SELECT g.id, g.name, g.slug, g.avatar_url AS "avatarUrl",
+            COUNT(bl.id)::int AS "totalBeers",
+            COUNT(DISTINCT bl.user_id)::int AS "memberCount"
+     FROM groups g
+     JOIN beer_logs bl ON bl.group_id = g.id
+     WHERE g.hidden = FALSE AND g.disabled = FALSE
+     GROUP BY g.id
+     ORDER BY "totalBeers" DESC, g.name
+     LIMIT 5`,
   )
   return rows
 }
 
 // ─── Users ───────────────────────────────────────────────────────────────────
 
+/** Returns the user's id. */
 export async function upsertUser(
   pool: pg.Pool,
   params: {
@@ -283,9 +196,9 @@ export async function upsertUser(
     pushName: string | null
     countryCode: string | null
   },
-): Promise<User> {
+): Promise<string> {
   const { identityHash, pushName, countryCode } = params
-  const { rows } = await pool.query<User>(
+  const { rows } = await pool.query<{ id: string }>(
     `INSERT INTO users (identity_hash, identity_keyed, country_code, push_name)
      VALUES ($1, TRUE, $2, $3)
      ON CONFLICT (identity_hash) DO UPDATE SET
@@ -293,33 +206,21 @@ export async function upsertUser(
        push_name    = COALESCE(users.push_name,    EXCLUDED.push_name),
        pseudo_name  = COALESCE(users.pseudo_name,  EXCLUDED.pseudo_name),
        slug         = COALESCE(users.slug,         EXCLUDED.slug)
-     RETURNING id, identity_hash AS "identityHash", display_name AS "displayName",
-               pseudo_name AS "pseudoName", slug, country_code AS "countryCode",
-               created_at AS "createdAt",
-               push_name AS "pushName", active, public`,
+     RETURNING id`,
     [identityHash, countryCode, pushName],
   )
-  return rows[0]
+  return rows[0].id
 }
 
-export async function findUserById(pool: pg.Pool, id: string): Promise<User | null> {
-  const { rows } = await pool.query<User>(
-    `SELECT id, identity_hash AS "identityHash", display_name AS "displayName",
-            pseudo_name AS "pseudoName", slug, country_code AS "countryCode",
-            created_at AS "createdAt",
-            push_name AS "pushName", active, public
-     FROM users WHERE id = $1`,
-    [id],
-  )
-  return rows[0] ?? null
-}
+const USER_SUMMARY_COLUMNS = `id, display_name AS "displayName", pseudo_name AS "pseudoName",
+            slug, country_code AS "countryCode"`
 
-export async function findUserBySlug(pool: pg.Pool, slug: string): Promise<User | null> {
-  const { rows } = await pool.query<User>(
-    `SELECT id, identity_hash AS "identityHash", display_name AS "displayName",
-            pseudo_name AS "pseudoName", slug, country_code AS "countryCode",
-            created_at AS "createdAt",
-            push_name AS "pushName", active, public
+export async function findUserBySlug(
+  pool: pg.Pool,
+  slug: string,
+): Promise<UserProfileResponse | null> {
+  const { rows } = await pool.query<UserProfileResponse>(
+    `SELECT ${USER_SUMMARY_COLUMNS}, created_at AS "createdAt"
      FROM users WHERE slug = $1`,
     [slug],
   )
@@ -331,26 +232,21 @@ export async function searchUsers(
   identity: IdentityHasher,
   q: string,
   limit: number,
-): Promise<import('@omb/shared').UserSummary[]> {
+): Promise<UserSummary[]> {
   // Try to parse as a phone number first. If libphonenumber accepts it as a
   // valid E.164 number, hash it as ingestion does and match on identity_hash.
   const normalisedPhone = normalisePhoneForSearch(q)
 
   if (normalisedPhone !== null) {
-    const { rows } = await pool.query<import('@omb/shared').UserSummary>(
-      `SELECT id, display_name AS "displayName", pseudo_name AS "pseudoName",
-              slug, country_code AS "countryCode"
-       FROM users
-       WHERE identity_hash = $1
-       LIMIT $2`,
-      [identity.hash(`wa:${normalisedPhone}`), limit],
+    const { rows } = await pool.query<UserSummary>(
+      `SELECT ${USER_SUMMARY_COLUMNS} FROM users WHERE identity_hash = $1`,
+      [identity.hash(`wa:${normalisedPhone}`)],
     )
     return rows
   }
 
-  const { rows } = await pool.query<import('@omb/shared').UserSummary>(
-    `SELECT id, display_name AS "displayName", pseudo_name AS "pseudoName",
-            slug, country_code AS "countryCode"
+  const { rows } = await pool.query<UserSummary>(
+    `SELECT ${USER_SUMMARY_COLUMNS}
      FROM users
      WHERE pseudo_name IS NOT NULL
        AND word_similarity($1, pseudo_name) > 0.4
@@ -398,21 +294,14 @@ export async function insertBeerLog(
     )
     if (revoked) return 'revoked'
 
-    try {
-      const { rowCount } = await client.query(
-        `INSERT INTO beer_logs (user_id, group_id, photo_url, logged_at, source_message_id, photo_hash)
-         VALUES ($1, $2, $3, $4, $5, $6)
-         ON CONFLICT (group_id, source_message_id) WHERE source_message_id IS NOT NULL
-           DO NOTHING`,
-        [p.userId, p.groupId, p.photoUrl, p.loggedAt, p.sourceMessageId, p.photoHash ?? null],
-      )
-      return rowCount ? 'created' : 'duplicate'
-    } catch (err) {
-      // Until V18 drops it, UNIQUE(photo_hash) rejects a byte-identical photo
-      // from another message.
-      if ((err as { code?: string }).code === '23505') return 'duplicate'
-      throw err
-    }
+    const { rowCount } = await client.query(
+      `INSERT INTO beer_logs (user_id, group_id, photo_url, logged_at, source_message_id, photo_hash)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (group_id, source_message_id) WHERE source_message_id IS NOT NULL
+         DO NOTHING`,
+      [p.userId, p.groupId, p.photoUrl, p.loggedAt, p.sourceMessageId, p.photoHash ?? null],
+    )
+    return rowCount ? 'created' : 'duplicate'
   })
 }
 
@@ -481,7 +370,7 @@ export async function upsertBeerLogReaction(
     return 'stored'
   } catch (err) {
     // The beer was revoked after it was looked up.
-    if ((err as { code?: string }).code === '23503') return 'not-a-beer'
+    if (hasCode(err, FOREIGN_KEY_VIOLATION)) return 'not-a-beer'
     throw err
   }
 }
@@ -511,65 +400,32 @@ export async function getReactionSummary(
 
 // ─── Feed ────────────────────────────────────────────────────────────────────
 
-export async function getGlobalFeed(
-  pool: pg.Pool,
-  limit: number,
-  offset: number,
-): Promise<{ items: FeedItem[]; total: number }> {
-  const { rows: countRows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(*)::text AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE`,
-  )
-  const total = parseInt(countRows[0].count, 10)
+const USER_JSON = `json_build_object('id', u.id, 'displayName', u.display_name,
+         'pseudoName', u.pseudo_name, 'slug', u.slug, 'countryCode', u.country_code)`
 
-  const { rows } = await pool.query<FeedItem>(
-    `SELECT
+const FEED_ITEM_COLUMNS = `
        bl.id,
        bl.photo_url AS "photoUrl",
        bl.logged_at AS "loggedAt",
-       json_build_object('id', u.id, 'displayName', u.display_name, 'pseudoName', u.pseudo_name, 'slug', u.slug, 'countryCode', u.country_code) AS user,
+       ${USER_JSON} AS user,
        json_build_object('id', g.id, 'name', g.name, 'slug', g.slug) AS group,
-       ${REACTION_SUMMARY_SQL} AS reactions
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE
-     ORDER BY bl.logged_at DESC
-     LIMIT $1 OFFSET $2`,
-    [limit, offset],
-  )
-  return { items: rows, total }
-}
+       ${REACTION_SUMMARY_SQL} AS reactions`
 
-export async function getGroupFeed(
+export async function getFeed(
   pool: pg.Pool,
-  groupId: string,
+  scope: BeerScope,
   limit: number,
   offset: number,
 ): Promise<{ items: FeedItem[]; total: number }> {
-  const { rows: countRows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(*)::text AS count FROM beer_logs WHERE group_id = $1`,
-    [groupId],
-  )
-  const total = parseInt(countRows[0].count, 10)
-
+  const total = await countBeers(pool, scope)
+  const { where, params, next } = filterBeers(scope)
   const { rows } = await pool.query<FeedItem>(
-    `SELECT
-       bl.id,
-       bl.photo_url AS "photoUrl",
-       bl.logged_at AS "loggedAt",
-       json_build_object('id', u.id, 'displayName', u.display_name, 'pseudoName', u.pseudo_name, 'slug', u.slug, 'countryCode', u.country_code) AS user,
-       json_build_object('id', g.id, 'name', g.name, 'slug', g.slug) AS group,
-       ${REACTION_SUMMARY_SQL} AS reactions
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.group_id = $1
+    `SELECT ${FEED_ITEM_COLUMNS}
+     FROM ${BEERS} JOIN users u ON u.id = bl.user_id
+     ${where}
      ORDER BY bl.logged_at DESC
-     LIMIT $2 OFFSET $3`,
-    [groupId, limit, offset],
+     LIMIT $${next} OFFSET $${next + 1}`,
+    [...params, limit, offset],
   )
   return { items: rows, total }
 }
@@ -577,334 +433,176 @@ export async function getGroupFeed(
 // Ranked by how many people currently react to it; a tie goes to the newer beer.
 export async function getBeerOfTheWeek(pool: pg.Pool): Promise<FeedItem | null> {
   const { rows } = await pool.query<FeedItem>(
-    `SELECT
-       bl.id,
-       bl.photo_url AS "photoUrl",
-       bl.logged_at AS "loggedAt",
-       json_build_object('id', u.id, 'displayName', u.display_name, 'pseudoName', u.pseudo_name, 'slug', u.slug, 'countryCode', u.country_code) AS user,
-       json_build_object('id', g.id, 'name', g.name, 'slug', g.slug) AS group,
-       ${REACTION_SUMMARY_SQL} AS reactions
-     FROM beer_logs bl
+    `SELECT ${FEED_ITEM_COLUMNS}
+     FROM ${BEERS} JOIN users u ON u.id = bl.user_id
      JOIN (
        SELECT beer_log_id, COUNT(*) AS n
        FROM beer_log_reactions
        WHERE emoji IS NOT NULL
        GROUP BY beer_log_id
      ) rc ON rc.beer_log_id = bl.id
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.logged_at >= now() - interval '7 days'
-       AND g.disabled = FALSE
+     WHERE g.disabled = FALSE AND bl.logged_at >= now() - interval '7 days'
      ORDER BY rc.n DESC, bl.logged_at DESC
      LIMIT 1`,
   )
   return rows[0] ?? null
 }
 
+type LatestBeer = NonNullable<Extract<SseEvent, { type: 'count' }>['latestBeer']>
+
+/** The newest beer, in the shape the live stream sends. */
+export async function getLatestBeer(pool: pg.Pool): Promise<LatestBeer | null> {
+  const { rows } = await pool.query<LatestBeer>(
+    `SELECT bl.id, bl.photo_url AS "photoUrl", bl.logged_at AS "loggedAt",
+            u.display_name AS "userName", u.slug AS "userSlug",
+            g.name AS "groupName", g.slug AS "groupSlug",
+            u.country_code AS "countryCode"
+     FROM ${BEERS} JOIN users u ON u.id = bl.user_id
+     WHERE g.disabled = FALSE
+     ORDER BY bl.logged_at DESC LIMIT 1`,
+  )
+  return rows[0] ?? null
+}
+
 // ─── Leaderboard ──────────────────────────────────────────────────────────────
 
-export async function getGlobalLeaderboard(pool: pg.Pool, limit = 10): Promise<LeaderboardEntry[]> {
-  const { rows } = await pool.query<{
-    rank: string
-    beerCount: string
-    id: string
-    displayName: string | null
-    pseudoName: string | null
-    slug: string
-    countryCode: string | null
-  }>(
-    `SELECT
-       RANK() OVER (ORDER BY COUNT(*) DESC)::text AS rank,
-       COUNT(*)::text AS "beerCount",
-       u.id,
-       u.display_name AS "displayName",
-       u.pseudo_name AS "pseudoName",
-       u.slug,
-       u.country_code AS "countryCode"
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE
-     GROUP BY u.id, u.display_name, u.pseudo_name, u.slug, u.country_code
-     ORDER BY COUNT(*) DESC
-     LIMIT $1`,
-    [limit],
-  )
-  return rows.map((r) => ({
-    rank: parseInt(r.rank, 10),
-    beerCount: parseInt(r.beerCount, 10),
-    user: {
-      id: r.id,
-      displayName: r.displayName,
-      pseudoName: r.pseudoName,
-      slug: r.slug,
-      countryCode: r.countryCode,
-    },
-  }))
-}
-
-export async function getGroupLeaderboard(
+export async function getLeaderboard(
   pool: pg.Pool,
-  groupId: string,
+  scope: BeerScope,
   limit: number,
   offset: number,
-): Promise<{ items: LeaderboardEntry[]; total: number }> {
-  const { rows: countRows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(DISTINCT user_id)::text AS count FROM beer_logs WHERE group_id = $1`,
-    [groupId],
-  )
-  const total = parseInt(countRows[0].count, 10)
-
-  // RANK() runs before LIMIT/OFFSET, so ranks are group-wide on every page.
+): Promise<LeaderboardEntry[]> {
+  const { where, params, next } = filterBeers(scope)
+  // RANK() runs before LIMIT/OFFSET, so ranks hold across pages.
   // Ties are ordered by user id so pages don't overlap or skip.
-  const { rows } = await pool.query<{
-    rank: string
-    beerCount: string
-    id: string
-    displayName: string | null
-    pseudoName: string | null
-    slug: string
-    countryCode: string | null
-  }>(
+  const { rows } = await pool.query<LeaderboardEntry>(
     `SELECT
-       RANK() OVER (ORDER BY COUNT(*) DESC)::text AS rank,
-       COUNT(*)::text AS "beerCount",
-       u.id,
-       u.display_name AS "displayName",
-       u.pseudo_name AS "pseudoName",
-       u.slug,
-       u.country_code AS "countryCode"
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     WHERE bl.group_id = $1
-     GROUP BY u.id, u.display_name, u.pseudo_name, u.slug, u.country_code
+       RANK() OVER (ORDER BY COUNT(*) DESC)::int AS rank,
+       COUNT(*)::int AS "beerCount",
+       ${USER_JSON} AS user
+     FROM ${BEERS} JOIN users u ON u.id = bl.user_id
+     ${where}
+     GROUP BY u.id
      ORDER BY COUNT(*) DESC, u.id
-     LIMIT $2 OFFSET $3`,
-    [groupId, limit, offset],
-  )
-  const items = rows.map((r) => ({
-    rank: parseInt(r.rank, 10),
-    beerCount: parseInt(r.beerCount, 10),
-    user: {
-      id: r.id,
-      displayName: r.displayName,
-      pseudoName: r.pseudoName,
-      slug: r.slug,
-      countryCode: r.countryCode,
-    },
-  }))
-  return { items, total }
-}
-
-export async function getUserFeed(
-  pool: pg.Pool,
-  userId: string,
-  limit: number,
-  offset: number,
-): Promise<{ items: FeedItem[]; total: number }> {
-  const { rows: countRows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(*)::text AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.user_id = $1 AND g.disabled = FALSE`,
-    [userId],
-  )
-  const total = parseInt(countRows[0].count, 10)
-
-  const { rows } = await pool.query<FeedItem>(
-    `SELECT
-       bl.id,
-       bl.photo_url AS "photoUrl",
-       bl.logged_at AS "loggedAt",
-       json_build_object('id', u.id, 'displayName', u.display_name, 'pseudoName', u.pseudo_name, 'slug', u.slug, 'countryCode', u.country_code) AS user,
-       json_build_object('id', g.id, 'name', g.name, 'slug', g.slug) AS group,
-       ${REACTION_SUMMARY_SQL} AS reactions
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.user_id = $1 AND g.disabled = FALSE
-     ORDER BY bl.logged_at DESC
-     LIMIT $2 OFFSET $3`,
-    [userId, limit, offset],
-  )
-  return { items: rows, total }
-}
-
-export async function getUserActivity(pool: pg.Pool, userId: string): Promise<ActivityDay[]> {
-  const { rows } = await pool.query<{ date: string; count: number }>(
-    `SELECT bl.logged_at::date::text AS date, COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.user_id = $1 AND bl.logged_at >= NOW() - INTERVAL '182 days' AND g.disabled = FALSE
-     GROUP BY 1 ORDER BY 1 ASC`,
-    [userId],
+     LIMIT $${next} OFFSET $${next + 1}`,
+    [...params, limit, offset],
   )
   return rows
 }
 
-export async function getUserHourly(pool: pg.Pool, userId: string): Promise<HourBucket[]> {
-  const { rows } = await pool.query<{ hour: number; count: number }>(
-    `SELECT EXTRACT(HOUR FROM bl.logged_at)::int AS hour, COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.user_id = $1 AND g.disabled = FALSE
-     GROUP BY 1 ORDER BY 1 ASC`,
-    [userId],
+// ─── Stats ────────────────────────────────────────────────────────────────────
+
+export async function countBeers(pool: pg.Pool, scope: BeerScope): Promise<number> {
+  const { where, params } = filterBeers(scope)
+  const { rows } = await pool.query<{ count: number }>(
+    `SELECT COUNT(*)::int AS count FROM ${BEERS} ${where}`,
+    params,
   )
-  const map = new Map(rows.map((r) => [r.hour, r.count]))
-  return Array.from({ length: 24 }, (_, h) => ({ hour: h, count: map.get(h) ?? 0 }))
+  return rows[0].count
 }
 
-export async function getUserMonthly(pool: pg.Pool, userId: string): Promise<MonthBucket[]> {
-  const { rows } = await pool.query<{ month: string; count: number }>(
-    `SELECT TO_CHAR(DATE_TRUNC('month', bl.logged_at), 'YYYY-MM') AS month,
-            COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.user_id = $1 AND g.disabled = FALSE
-     GROUP BY 1 ORDER BY 1 ASC`,
-    [userId],
+export async function countDrinkers(pool: pg.Pool, scope: BeerScope): Promise<number> {
+  const { where, params } = filterBeers(scope)
+  const { rows } = await pool.query<{ count: number }>(
+    `SELECT COUNT(DISTINCT bl.user_id)::int AS count FROM ${BEERS} ${where}`,
+    params,
   )
-  return rows
+  return rows[0].count
 }
 
-// ─── Global count ─────────────────────────────────────────────────────────────
-
-export async function getGlobalCount(pool: pg.Pool): Promise<number> {
-  const { rows } = await pool.query<{ count: string }>(
-    `SELECT COUNT(*)::text AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE`,
-  )
-  return parseInt(rows[0].count, 10)
-}
-
-// ─── Global Stats ─────────────────────────────────────────────────────────────
-
-export async function getGlobalStats(pool: pg.Pool): Promise<GlobalStatsResponse> {
-  const { rows: aggRows } = await pool.query<{
-    totalBeers: number
-    activeMemberCount: number
-    activeGroupCount: number
-    daysActive: number
-    firstLog: string | null
-  }>(
+export async function getStats(pool: pg.Pool, scope: BeerScope): Promise<GlobalStatsResponse> {
+  const { where, params } = filterBeers(scope)
+  const { rows: totals } = await pool.query<
+    Pick<
+      GlobalStatsResponse,
+      'totalBeers' | 'activeMemberCount' | 'activeGroupCount' | 'daysActive'
+    >
+  >(
     `SELECT
        COUNT(*)::int                           AS "totalBeers",
        COUNT(DISTINCT bl.user_id)::int         AS "activeMemberCount",
        COUNT(DISTINCT bl.group_id)::int        AS "activeGroupCount",
-       COUNT(DISTINCT bl.logged_at::date)::int AS "daysActive",
-       MIN(bl.logged_at)::text                 AS "firstLog"
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE`,
+       COUNT(DISTINCT bl.logged_at::date)::int AS "daysActive"
+     FROM ${BEERS} ${where}`,
+    params,
   )
-  const agg = aggRows[0]
-
-  const { rows: peakRows } = await pool.query<{ date: string; count: number }>(
+  const { rows: peaks } = await pool.query<ActivityDay>(
     `SELECT bl.logged_at::date::text AS date, COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE
+     FROM ${BEERS} ${where}
      GROUP BY 1 ORDER BY 2 DESC LIMIT 1`,
+    params,
   )
 
-  const totalBeers = agg.totalBeers
-  const daysActive = agg.daysActive
-  const avgPerDay = daysActive > 0 ? Math.round((totalBeers / daysActive) * 10) / 10 : 0
-  const peakDay = peakRows[0] ?? null
-
+  const { totalBeers, daysActive } = totals[0]
   return {
-    totalBeers,
-    activeMemberCount: agg.activeMemberCount,
-    activeGroupCount: agg.activeGroupCount,
-    daysActive,
-    avgPerDay,
-    peakDay,
+    ...totals[0],
+    avgPerDay: daysActive > 0 ? Math.round((totalBeers / daysActive) * 10) / 10 : 0,
+    peakDay: peaks[0] ?? null,
   }
 }
 
-export async function getGlobalActivity(pool: pg.Pool): Promise<ActivityDay[]> {
-  const { rows } = await pool.query<{ date: string; count: number }>(
+export async function getActivity(
+  pool: pg.Pool,
+  scope: BeerScope,
+  lastDays: number,
+): Promise<ActivityDay[]> {
+  const { where, params, next } = filterBeers(scope)
+  const { rows } = await pool.query<ActivityDay>(
     `SELECT bl.logged_at::date::text AS date, COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.logged_at >= NOW() - INTERVAL '365 days' AND g.disabled = FALSE
+     FROM ${BEERS} ${where} AND bl.logged_at >= NOW() - $${next} * INTERVAL '1 day'
      GROUP BY 1 ORDER BY 1 ASC`,
+    [...params, lastDays],
   )
   return rows
 }
 
-export async function getGlobalHourly(pool: pg.Pool): Promise<HourBucket[]> {
-  const { rows } = await pool.query<{ hour: number; count: number }>(
+/** Always 24 buckets; hours without beers are 0. */
+export async function getHourly(pool: pg.Pool, scope: BeerScope): Promise<HourBucket[]> {
+  const { where, params } = filterBeers(scope)
+  const { rows } = await pool.query<HourBucket>(
     `SELECT EXTRACT(HOUR FROM bl.logged_at)::int AS hour, COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE
-     GROUP BY 1 ORDER BY 1 ASC`,
+     FROM ${BEERS} ${where}
+     GROUP BY 1`,
+    params,
   )
-  const map = new Map(rows.map((r) => [r.hour, r.count]))
-  return Array.from({ length: 24 }, (_, h) => ({ hour: h, count: map.get(h) ?? 0 }))
+  const counts = new Map(rows.map((r) => [r.hour, r.count]))
+  return Array.from({ length: 24 }, (_, hour) => ({ hour, count: counts.get(hour) ?? 0 }))
 }
 
-export async function getGlobalMonthly(pool: pg.Pool): Promise<MonthBucket[]> {
-  const { rows } = await pool.query<{ month: string; count: number }>(
+export async function getMonthly(pool: pg.Pool, scope: BeerScope): Promise<MonthBucket[]> {
+  const { where, params } = filterBeers(scope)
+  const { rows } = await pool.query<MonthBucket>(
     `SELECT TO_CHAR(DATE_TRUNC('month', bl.logged_at), 'YYYY-MM') AS month,
             COUNT(*)::int AS count
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE
+     FROM ${BEERS} ${where}
      GROUP BY 1 ORDER BY 1 ASC`,
+    params,
   )
   return rows
 }
 
-// ─── Countries ───────────────────────────────────────────────────────────────
-
-export async function getGlobalCountries(pool: pg.Pool): Promise<CountryStat[]> {
-  const { rows } = await pool.query<{ countryCode: string; beerCount: number; userCount: number }>(
+export async function getCountries(pool: pg.Pool): Promise<CountryStat[]> {
+  const { rows } = await pool.query<CountryStat>(
     `SELECT u.country_code AS "countryCode",
             COUNT(*)::int AS "beerCount",
             COUNT(DISTINCT bl.user_id)::int AS "userCount"
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE u.country_code IS NOT NULL AND g.disabled = FALSE
+     FROM ${BEERS} JOIN users u ON u.id = bl.user_id
+     WHERE g.disabled = FALSE AND u.country_code IS NOT NULL
      GROUP BY u.country_code
      ORDER BY COUNT(*) DESC`,
   )
   return rows
 }
 
-// ─── User Stats ────────────────────────────────────────────────────────────────
-
-export async function getGlobalHighlights(pool: pg.Pool): Promise<GlobalHighlightsResponse> {
-  const { rows } = await pool.query<GlobalHighlightsResponse['topGroups'][number]>(
-    `SELECT g.id, g.name, g.slug, g.avatar_url AS "avatarUrl",
-            COUNT(bl.id)::int AS "totalBeers",
-            COUNT(DISTINCT bl.user_id)::int AS "memberCount"
-     FROM groups g
-     JOIN beer_logs bl ON bl.group_id = g.id
-     WHERE g.hidden = FALSE AND g.disabled = FALSE
-     GROUP BY g.id
-     ORDER BY "totalBeers" DESC, g.name
-     LIMIT 5`,
-  )
-  return { topGroups: rows }
-}
-
 export async function getUserStats(
   pool: pg.Pool,
   userId: string,
 ): Promise<Omit<UserStatsResponse, 'userId'>> {
+  const { where, params } = filterBeers({ userId })
   const { rows } = await pool.query<{ logged_at: string }>(
     `SELECT bl.logged_at
-     FROM beer_logs bl
-     JOIN groups g ON bl.group_id = g.id
-     WHERE bl.user_id = $1 AND g.disabled = FALSE
-     ORDER BY bl.logged_at ASC`,
-    [userId],
+     FROM ${BEERS} ${where}`,
+    params,
   )
 
   const dates = rows.map((r) => new Date(r.logged_at))
@@ -922,32 +620,6 @@ export async function getUserStats(
   return { totalBeers, thisMonth, thisYear, currentStreak, longestStreak, favoriteHour }
 }
 
-// ─── Latest beer for SSE ───────────────────────────────────────────────────────
-
-export async function getLatestBeer(pool: pg.Pool): Promise<{
-  id: string
-  photoUrl: string
-  loggedAt: string
-  userName: string | null
-  userSlug: string
-  groupName: string
-  groupSlug: string
-  countryCode: string | null
-} | null> {
-  const { rows } = await pool.query(
-    `SELECT bl.id, bl.photo_url AS "photoUrl", bl.logged_at AS "loggedAt",
-            u.display_name AS "userName", u.slug AS "userSlug",
-            g.name AS "groupName", g.slug AS "groupSlug",
-            u.country_code AS "countryCode"
-     FROM beer_logs bl
-     JOIN users u ON bl.user_id = u.id
-     JOIN groups g ON bl.group_id = g.id
-     WHERE g.disabled = FALSE
-     ORDER BY bl.logged_at DESC LIMIT 1`,
-  )
-  return rows[0] ?? null
-}
-
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 export function toSlug(name: string): string {
@@ -962,6 +634,8 @@ export function toSlug(name: string): string {
   )
 }
 
+const DAY_MS = 86_400_000
+
 export function computeStreaks(dates: Date[]): { currentStreak: number; longestStreak: number } {
   if (dates.length === 0) return { currentStreak: 0, longestStreak: 0 }
 
@@ -969,42 +643,16 @@ export function computeStreaks(dates: Date[]): { currentStreak: number; longestS
   const days = [...new Set(dates.map((d) => d.toISOString().slice(0, 10)))].sort()
 
   let longestStreak = 1
-  let current = 1
-
+  let run = 1
   for (let i = 1; i < days.length; i++) {
-    const prev = new Date(days[i - 1])
-    const curr = new Date(days[i])
-    const diff = (curr.getTime() - prev.getTime()) / (1000 * 60 * 60 * 24)
-    if (diff === 1) {
-      current++
-      longestStreak = Math.max(longestStreak, current)
-    } else {
-      current = 1
-    }
+    run = Date.parse(days[i]) - Date.parse(days[i - 1]) === DAY_MS ? run + 1 : 1
+    longestStreak = Math.max(longestStreak, run)
   }
 
-  // Current streak: work backwards from today
-  const today = new Date().toISOString().slice(0, 10)
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10)
-  const lastDay = days[days.length - 1]
-
-  if (lastDay !== today && lastDay !== yesterday) {
-    return { currentStreak: 0, longestStreak }
-  }
-
-  let currentStreak = 1
-  for (let i = days.length - 2; i >= 0; i--) {
-    const prev = new Date(days[i])
-    const next = new Date(days[i + 1])
-    const diff = (next.getTime() - prev.getTime()) / (1000 * 60 * 60 * 24)
-    if (diff === 1) {
-      currentStreak++
-    } else {
-      break
-    }
-  }
-
-  return { currentStreak, longestStreak }
+  // `run` is now the streak ending on the last day logged. It is still going if that
+  // was today, or yesterday with today's beer yet to come.
+  const yesterday = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10)
+  return { currentStreak: days[days.length - 1] >= yesterday ? run : 0, longestStreak }
 }
 
 export function computeFavoriteHour(dates: Date[]): number | null {

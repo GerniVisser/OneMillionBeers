@@ -2,15 +2,23 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 vi.mock('@aws-sdk/client-s3', () => {
   const send = vi.fn().mockResolvedValue({})
-  const S3Client = vi.fn(() => ({ send }))
-  const PutObjectCommand = vi.fn((input: unknown) => input)
-  const DeleteObjectCommand = vi.fn((input: unknown) => input)
+  const S3Client = vi.fn(function () {
+    return { send }
+  })
+  const PutObjectCommand = vi.fn(function (input: unknown) {
+    return input
+  })
+  const DeleteObjectCommand = vi.fn(function (input: unknown) {
+    return input
+  })
   return { S3Client, PutObjectCommand, DeleteObjectCommand, _send: send }
 })
 
 vi.mock('@aws-sdk/client-cloudfront', () => {
   const CloudFrontClient = vi.fn()
-  const CreateInvalidationCommand = vi.fn((input: unknown) => input)
+  const CreateInvalidationCommand = vi.fn(function (input: unknown) {
+    return input
+  })
   return { CloudFrontClient, CreateInvalidationCommand }
 })
 
@@ -108,9 +116,9 @@ describe('uploadPhoto', () => {
 
   it('propagates S3 errors to the caller', async () => {
     const { S3Client } = await import('@aws-sdk/client-s3')
-    vi.mocked(S3Client).mockImplementationOnce(
-      () => ({ send: vi.fn().mockRejectedValue(new Error('S3 unavailable')) }) as never,
-    )
+    vi.mocked(S3Client).mockImplementationOnce(function () {
+      return { send: vi.fn().mockRejectedValue(new Error('S3 unavailable')) } as never
+    })
 
     vi.resetModules()
     vi.mock('../config.js', () => ({

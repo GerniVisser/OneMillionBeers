@@ -18,9 +18,9 @@ import {
   FeedItemSchema,
   GroupLeaderboardResponseSchema,
   GroupStatsResponseSchema,
-  GroupActivityResponseSchema,
-  GroupHourlyResponseSchema,
-  GroupMonthlyResponseSchema,
+  ActivityResponseSchema,
+  HourlyResponseSchema,
+  MonthlyResponseSchema,
 } from '@omb/shared'
 
 let pool: pg.Pool
@@ -322,7 +322,7 @@ describe('GET /v1/groups/:groupId/activity', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}/activity` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = GroupActivityResponseSchema.safeParse(res.json())
+    const parsed = ActivityResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.days).toHaveLength(0)
   })
@@ -350,7 +350,7 @@ describe('GET /v1/groups/:groupId/activity', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}/activity` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = GroupActivityResponseSchema.safeParse(res.json())
+    const parsed = ActivityResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     const days = parsed.data!.days
     expect(days.find((d) => d.date === dateStr1)?.count).toBe(2)
@@ -371,7 +371,7 @@ describe('GET /v1/groups/:groupId/hourly', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}/hourly` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = GroupHourlyResponseSchema.safeParse(res.json())
+    const parsed = HourlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.hours).toHaveLength(24)
   })
@@ -384,7 +384,7 @@ describe('GET /v1/groups/:groupId/hourly', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}/hourly` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = GroupHourlyResponseSchema.safeParse(res.json())
+    const parsed = HourlyResponseSchema.safeParse(res.json())
     expect(parsed.data?.hours[14].count).toBe(2)
     expect(parsed.data?.hours[0].count).toBe(0)
   })
@@ -404,7 +404,7 @@ describe('GET /v1/groups/:groupId/monthly', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}/monthly` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = GroupMonthlyResponseSchema.safeParse(res.json())
+    const parsed = MonthlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     expect(parsed.data?.months).toHaveLength(0)
   })
@@ -418,7 +418,7 @@ describe('GET /v1/groups/:groupId/monthly', () => {
     const res = await app.inject({ method: 'GET', url: `/v1/groups/${slug}/monthly` })
     expect(res.statusCode).toBe(200)
 
-    const parsed = GroupMonthlyResponseSchema.safeParse(res.json())
+    const parsed = MonthlyResponseSchema.safeParse(res.json())
     expect(parsed.success).toBe(true)
     const months = parsed.data!.months
     expect(months.find((m) => m.month === '2024-06')?.count).toBe(2)

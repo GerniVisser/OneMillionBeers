@@ -37,7 +37,7 @@
             class="top-row"
             style={PODIUM_COLORS[i] ? `--podium-color: ${PODIUM_COLORS[i]}` : undefined}
           >
-            <span class="top-rank" class:top-rank--podium={PODIUM_COLORS[i]}>{i + 1}</span>
+            <span class={['top-rank', { 'top-rank--podium': PODIUM_COLORS[i] }]}>{i + 1}</span>
             <span class="top-avatar">
               {#if item.imageUrl}
                 <img src={item.imageUrl} alt="" loading="lazy" />

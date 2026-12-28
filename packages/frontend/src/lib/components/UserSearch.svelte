@@ -130,7 +130,7 @@
     loading = true
     open = true
     try {
-      const res = await searchUsers(fetch, term, 3)
+      const res = await searchUsers(fetch, term)
       results = res.results
       noResults = res.results.length === 0
     } catch {
@@ -185,8 +185,7 @@
     <button
       type="button"
       role="tab"
-      class="tab"
-      class:tab--active={mode === 'phone'}
+      class={['tab', { 'tab--active': mode === 'phone' }]}
       aria-selected={mode === 'phone'}
       onclick={() => switchMode('phone')}
     >
@@ -195,8 +194,7 @@
     <button
       type="button"
       role="tab"
-      class="tab"
-      class:tab--active={mode === 'name'}
+      class={['tab', { 'tab--active': mode === 'name' }]}
       aria-selected={mode === 'name'}
       onclick={() => switchMode('name')}
     >
@@ -240,8 +238,7 @@
             <span class="country-dial country-dial--empty">+</span>
           {/if}
           <svg
-            class="chevron"
-            class:open={countryOpen}
+            class={['chevron', { open: countryOpen }]}
             width="12"
             height="12"
             viewBox="0 0 24 24"
@@ -272,8 +269,7 @@
             {#each COUNTRIES as c (c.code)}
               <button
                 type="button"
-                class="country-option"
-                class:selected={selectedCountry?.code === c.code}
+                class={['country-option', { selected: selectedCountry?.code === c.code }]}
                 role="option"
                 aria-selected={selectedCountry?.code === c.code}
                 onclick={() => selectCountry(c)}
@@ -297,8 +293,7 @@
         value={localNumber}
         oninput={onPhoneInput}
         disabled={!phoneReady}
-        class="search-input"
-        class:input--disabled={!phoneReady}
+        class={['search-input', { 'input--disabled': !phoneReady }]}
         aria-label="Local phone number"
         autocomplete="off"
       />

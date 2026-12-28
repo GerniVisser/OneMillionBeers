@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores'
+  import { page } from '$app/state'
   import FoamBubbles from '$lib/components/FoamBubbles.svelte'
 
   const STATUS_MESSAGES: Record<number, string> = {
@@ -9,9 +9,9 @@
     503: "The tap's dry for now. We'll be back soon.",
   }
 
-  const status = $derived($page.status)
+  const status = $derived(page.status)
   const message = $derived(
-    STATUS_MESSAGES[status] ?? $page.error?.message ?? 'Something went wrong.',
+    STATUS_MESSAGES[status] ?? page.error?.message ?? 'Something went wrong.',
   )
 </script>
 
