@@ -2,6 +2,8 @@
 
 Runs the same beer photos through several vision models and shows their answers side by side, so you can settle the model, the prompt and the JSON schema before building the real pipeline. It is a local tool and is not deployed.
 
+The plan for production, with a newer prompt tested on these photos, is in [`doc/PHOTO_CHECK_HANDOVER.md`](../../doc/PHOTO_CHECK_HANDOVER.md).
+
 ## Use it
 
 From the repository root:
