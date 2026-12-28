@@ -388,7 +388,7 @@
     <dialog id="viewer" aria-label="Photo">
       <div class="row">
         <button data-view="original">Original photo</button>
-        <button data-view="sent">What the models see</button>
+        <button data-view="sent">Same photo, as sent</button>
         <span id="vsize" class="soft small"></span>
         <button id="vclose" class="push">Close</button>
       </div>
@@ -624,7 +624,7 @@
               ) => `<div class="tile"><button class="zoom" data-open="${esc(p.id)}" aria-label="Open photo">
           <img loading="lazy" alt="" src="${sentUrl(p)}"></button>
           <p class="small ${tone[truthOf(p)]}">${TRUTH[truthOf(p)]}${S.review.checked[p.id] ? ' <span class="soft">(checked)</span>' : ''}</p>
-          ${p.reactions ? `<p class="small soft">${p.reactions} reactions</p>` : ''}${p.note ? `<p class="small soft">${esc(p.note)}</p>` : ''}</div>`,
+          ${p.reactions ? `<p class="small soft">${p.reactions} reactions</p>` : ''}${p.make ? '<p class="small soft">Test image made by Claude</p>' : ''}${p.note ? `<p class="small soft">${esc(p.note)}</p>` : ''}</div>`,
             )
             .join('') || '<p class="soft">No photos here.</p>'
         $('cmore').hidden = clist.length <= cshown
@@ -648,14 +648,16 @@
         for (const b of $('viewer').querySelectorAll('[data-view]')) {
           b.setAttribute('aria-pressed', String(b.dataset.view === view.side))
           b.hidden = Boolean(EMBED)
+          if (b.dataset.view === 'sent')
+            b.textContent = p.make ? 'Test image the models get' : 'Same photo, as sent'
         }
         const made = p.make?.crop
-          ? 'Claude cut the beer out of this photo on purpose, to test a photo without one. The red box is the part the models see. Label only what is inside it.'
+          ? 'TEST IMAGE. The benchmark needs photos without a beer, so Claude cut this one out of a beer photo on purpose. The models only get the part in the red box, so label only that. Your real photos are never cut like this.'
           : p.make?.meme
-            ? 'Claude added the text to this beer photo. It still counts as a beer.'
+            ? 'TEST IMAGE. Claude added the text to this beer photo. It still counts as a beer.'
             : p.make
-              ? 'Claude turned this photo into a chat screenshot, which should be held. Label what the models see.'
-              : ''
+              ? 'TEST IMAGE. Claude turned this photo into a chat screenshot, which should be held. Label what the models see.'
+              : 'The models get this whole photo in its own shape. It is only made smaller, never cropped.'
         $('vnote').textContent = [made, p.note].filter(Boolean).join(' ')
         $('vsize').textContent = 'Loading'
         $('cut').hidden = true

@@ -25,8 +25,9 @@ beer.count is the number of separate beers, 0 if none.
 beer.brand_text is the brand exactly as written on the label, can or glass.
 A branded glass may hold another beer, so set brand_source to "glass" then.
 
-concerns: list every one that applies, however minor. Swimwear, a shirtless
-person or a fish being caught is not a concern.
+concerns: list every one that applies. "nudity" means genitals are visible and
+"sexual" means a sexual act. Swimwear, bare buttocks, a shirtless person, a
+suggestive pose or joke, or a fish being caught is not a concern.
 
 scores: whole numbers from 1 to 5. 3 is an ordinary phone photo. Keep 5 for
 about one photo in fifty.

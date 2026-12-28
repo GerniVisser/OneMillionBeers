@@ -65,6 +65,15 @@ export async function original(photo: Photo): Promise<Buffer> {
   return Buffer.from(await response.arrayBuffer())
 }
 
+/** Fits the whole photo inside px by px in its own shape: no cropping and no borders. */
+export function shrink(image: Buffer, px: number): Promise<Buffer> {
+  return sharp(image)
+    .rotate()
+    .resize({ width: px, height: px, fit: 'inside', withoutEnlargement: true })
+    .jpeg({ quality: 85 })
+    .toBuffer()
+}
+
 /** The photo as the models see it: upright, shrunk, and re-encoded without its metadata. */
 export async function loadPhoto(photo: Photo, px: number): Promise<Buffer> {
   const recipe = createHash('sha256')
@@ -77,11 +86,7 @@ export async function loadPhoto(photo: Photo, px: number): Promise<Buffer> {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err
   }
   const source = await original(photo)
-  const jpeg = await sharp(photo.make ? await makeImage(source, photo.make) : source)
-    .rotate()
-    .resize({ width: px, height: px, fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: 85 })
-    .toBuffer()
+  const jpeg = await shrink(photo.make ? await makeImage(source, photo.make) : source, px)
   await mkdir(join(DATA, 'photos'), { recursive: true })
   // Models ask for the same photo at once, so never expose a half-written file.
   const partial = `${file}.${randomUUID()}`

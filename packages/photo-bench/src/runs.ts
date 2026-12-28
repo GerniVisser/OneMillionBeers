@@ -63,7 +63,7 @@ export async function listRuns(): Promise<Run[]> {
 
 function requireKeys(models: ModelConfig[]): void {
   const missing = models.map(missingKey).filter((k) => k !== null)
-  if (missing.length) throw new Error(`Missing in .env.local: ${missing.join(', ')}`)
+  if (missing.length) throw new Error(`Missing in .env.local: ${[...new Set(missing)].join(', ')}`)
 }
 
 export async function createRun(

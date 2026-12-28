@@ -23,7 +23,7 @@ export const KEY_FOR = {
 /** The key this model still needs, or null when it is ready to run. */
 export function missingKey(model: ModelConfig): string | null {
   if (process.env.OPENROUTER_API_KEY) return null
-  const name = KEY_FOR[model.direct.via]
+  const name = model.direct ? KEY_FOR[model.direct.via] : 'OPENROUTER_API_KEY'
   return process.env[name] ? null : name
 }
 
@@ -37,12 +37,14 @@ export function createAsk(
     (tokensIn * model.usd_per_million.in + tokensOut * model.usd_per_million.out) / 1e6
   const openrouter = process.env.OPENROUTER_API_KEY
 
-  if (!openrouter && model.direct.via === 'anthropic') {
+  const direct = openrouter ? undefined : model.direct
+
+  if (direct?.via === 'anthropic') {
     const client = new Anthropic(RETRY)
     return async (jpeg, signal) => {
       const message = await client.messages.create(
         {
-          model: model.direct.model,
+          model: direct.model,
           max_tokens: config.max_output_tokens,
           system: prompt,
           thinking: { type: model.thinking === 'off' ? 'disabled' : 'adaptive' },
@@ -79,7 +81,7 @@ export function createAsk(
     }
   }
 
-  const via = openrouter ? 'openrouter' : model.direct.via
+  const via = direct?.via ?? 'openrouter'
   const client = new OpenAI({
     ...RETRY,
     ...(via === 'openrouter' && {
@@ -112,7 +114,7 @@ export function createAsk(
   return async (jpeg, signal) => {
     const completion = await client.chat.completions.create(
       {
-        model: openrouter ? model.openrouter : model.direct.model,
+        model: direct?.model ?? model.openrouter,
         messages: [
           { role: 'system', content: prompt },
           {

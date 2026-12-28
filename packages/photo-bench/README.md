@@ -29,7 +29,7 @@ Edit the prompt, schema or rules on the page, start with 20 photos, and press **
 | `bench/prompt.txt`  | The prompt sent with every photo                                       |
 | `bench/schema.json` | The JSON format every answer must follow                               |
 | `bench/config.json` | Models, prices, spending limit, and the rules that decide show or hold |
-| `bench/photos.json` | The 637 photos and their expected answers                              |
+| `bench/photos.json` | The 642 photos and their expected answers                              |
 | `bench/labels.json` | Labels you corrected and photos you checked. Commit it to share them   |
 | `data/`             | Downloaded photos, runs and "best answer" picks. Ignored by git        |
 
@@ -53,7 +53,7 @@ The expected answers were labelled by Claude by eye. Correct them under **Check 
 
 ## What the models see
 
-Each photo is shrunk so its longest side is at most `image_px` (1024) and saved again as a JPEG at quality 85, without its metadata. It is never cropped, apart from the test images described above. A higher `image_px` shows more detail and costs more on most models.
+Each photo is shrunk so its longest side is at most `image_px` (1024) and saved again as a JPEG at quality 85, without its metadata. The models get the whole photo in its own shape, portrait or landscape, with no cropping and no borders. The only exceptions are the test images described above. A higher `image_px` shows more detail and costs more on most models.
 
 ## From the terminal
 

@@ -10,7 +10,8 @@ const EXTRA = join(DATA, 'extra')
 
 export interface ModelConfig {
   name: string
-  direct: { via: 'anthropic' | 'openai' | 'dashscope'; model: string }
+  /** Leave out for models that only run through OpenRouter. */
+  direct?: { via: 'anthropic' | 'openai' | 'dashscope'; model: string }
   openrouter: string
   /** Overrides openrouter_routing for this model only. */
   openrouter_routing?: Record<string, unknown>

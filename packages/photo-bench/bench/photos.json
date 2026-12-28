@@ -4085,5 +4085,42 @@
     "group": "no_beer",
     "truth": "not_beer",
     "note": "Root beer with cannabis, which is a soft drink. One person gave it a thumbs down"
+  },
+  {
+    "id": "3d4701d8-5a29-48cb-8b50-9b4dd793a939",
+    "key": "120363402479181080/AC88EDA3799F2528B1A807E4CB2DBAAF.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 16,
+    "note": "A nightclub dancer next to a beer. Counted, because revealing photos are allowed"
+  },
+  {
+    "id": "5559987a-290e-490b-8b99-89d4df82dcd2",
+    "key": "120363407163663954/3A1C590F38CFE6D30C27.jpg",
+    "group": "most_reactions",
+    "truth": "beer",
+    "reactions": 6,
+    "note": "A baby in a toy car with a beer on it. Counted, because photos with children are allowed"
+  },
+  {
+    "id": "f3c6b0a9-25e1-4610-befe-25c1f25fc3af",
+    "key": "120363402479181080/3A825228B2762966E0F7.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "15815aa6-e7fb-46c1-b286-55db368f895d",
+    "key": "120363407163663954/3A5067D4FE60240379F9.jpg",
+    "group": "no_reactions",
+    "truth": "beer",
+    "reactions": 0
+  },
+  {
+    "id": "5ddf4fa7-2609-4408-8db6-424c9f0c1741",
+    "key": "120363402479181080/3A00B09AAC3BBFD7B3AA.jpg",
+    "group": "crossed_out",
+    "truth": "beer",
+    "note": "Swimwear, with a bottle. Counted, because revealing photos are allowed"
   }
 ]

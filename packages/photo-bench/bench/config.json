@@ -27,6 +27,33 @@
       "openrouter_routing": { "require_parameters": false },
       "thinking": "off",
       "usd_per_million": { "in": 0.03, "out": 0.13 }
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "openrouter": "deepseek/deepseek-v4.1-flash-1214",
+      "openrouter_routing": { "quantizations": ["fp8", "fp16", "bf16"] },
+      "thinking": "off",
+      "usd_per_million": { "in": 0.048, "out": 0.286 }
+    },
+    {
+      "name": "Qwen4 35B",
+      "openrouter": "qwen/qwen4-35b-a3b",
+      "openrouter_routing": { "quantizations": ["fp8", "fp16", "bf16"] },
+      "thinking": "off",
+      "usd_per_million": { "in": 0.02, "out": 0.15 }
+    },
+    {
+      "name": "Gemma 4 26B",
+      "openrouter": "google/gemma-4-26b-a4b-it",
+      "openrouter_routing": { "quantizations": ["fp8", "fp16", "bf16"] },
+      "thinking": "off",
+      "usd_per_million": { "in": 0.07, "out": 0.34 }
+    },
+    {
+      "name": "Muse Ember 1.1",
+      "openrouter": "meta/muse-ember-1.1",
+      "thinking": "low",
+      "usd_per_million": { "in": 0.07, "out": 0.35 }
     }
   ],
   "rules": {
@@ -35,14 +62,7 @@
       "beer.present": ["yes", "unsure"]
     },
     "review_field": "concerns",
-    "review_if_any": [
-      "nudity",
-      "sexual",
-      "graphic_violence",
-      "hate_symbol",
-      "child_visible",
-      "personal_info"
-    ]
+    "review_if_any": ["nudity", "sexual", "graphic_violence", "hate_symbol", "personal_info"]
   },
   "openrouter_routing": { "data_collection": "deny", "require_parameters": true }
 }
