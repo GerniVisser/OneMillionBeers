@@ -36,6 +36,8 @@ export interface Photo {
   key: string
   group: string
   truth: Truth
+  /** Why the label is uncertain or easy to get wrong. */
+  note?: string
   /** How to turn a real beer photo into a test image that should be held. */
   make?: { crop?: [number, number, number, number]; meme?: [string, string]; screenshot?: string }
 }

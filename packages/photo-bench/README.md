@@ -30,7 +30,8 @@ Edit the prompt, schema or rules on the page, start with 20 photos, and press **
 | `bench/schema.json` | The JSON format every answer must follow                               |
 | `bench/config.json` | Models, prices, spending limit, and the rules that decide show or hold |
 | `bench/photos.json` | The 500 photos and their expected answers                              |
-| `data/`             | Downloaded photos, runs and your review marks. Ignored by git          |
+| `bench/labels.json` | Labels you corrected and photos you checked. Commit it to share them   |
+| `data/`             | Downloaded photos, runs and "best answer" picks. Ignored by git        |
 
 Changing `rules` needs no new run: the page re-scores the saved answers. If you rename a field that `rules` uses, rename it there too.
 
@@ -38,7 +39,11 @@ Changing `rules` needs no new run: the page re-scores the saved answers. If you 
 
 Almost every photo on the site is a real beer, so most of the "not a beer photo" examples are made from real ones: a crop with no beer in it, a meme caption, or a mock chat screenshot. `make` in `photos.json` holds the recipe. To test real memes or other images, drop them into `data/extra/not_beer/` or `data/extra/beer/`. They go to the front of the list.
 
-The expected answers were labelled by Claude by eye. Correct any you disagree with on the page.
+The expected answers were labelled by Claude by eye. Correct them under **Check photos** before trusting a score. Click a photo for the original file, label it with the keys 1, 2 and 3, and move with the arrow keys. **Score only photos I have checked** leaves the rest out of the results.
+
+## What the models see
+
+Each photo is shrunk so its longest side is at most `image_px` (1024) and saved again as a JPEG at quality 85, without its metadata. It is never cropped, apart from the test images described above. A higher `image_px` shows more detail and costs more on most models.
 
 ## From the terminal
 

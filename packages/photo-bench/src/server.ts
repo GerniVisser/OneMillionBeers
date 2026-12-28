@@ -1,7 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import sharp from 'sharp'
 import { readPhotos, writeJson, writeSettings, type Config, type Settings } from './files.js'
-import { REVIEW, pageState, renderPage } from './page.js'
-import { loadPhoto } from './photos.js'
+import { BEST, LABELS, pageState, renderPage, type Review } from './page.js'
+import { loadPhoto, original } from './photos.js'
 import {
   createRun,
   executeRun,
@@ -65,7 +66,9 @@ export function startServer(port: number): void {
       await writeSettings(settings)
       json({ ok: true })
     } else if (route === 'PUT /api/review') {
-      await writeJson(REVIEW, await readBody(request))
+      const { truth, checked, best } = await readBody<Review>(request)
+      await writeJson(LABELS, { truth, checked })
+      await writeJson(BEST, { best })
       json({ ok: true })
     } else if (route === 'POST /api/runs') {
       if (active) return json({ error: 'A run is already going' }, 409)
@@ -91,6 +94,16 @@ export function startServer(port: number): void {
       const going = active?.id === id
       const status = run.status === 'running' && !going ? 'interrupted' : run.status
       json({ run: { ...run, status }, results: await readResults(id), error: lastError })
+    } else if (kind === 'originals' && id) {
+      const photo = (await readPhotos()).find((p) => p.id === id)
+      if (!photo) return json({ error: 'No such photo' }, 404)
+      const file = await original(photo)
+      const { format } = await sharp(file).metadata()
+      response.writeHead(200, {
+        'content-type': `image/${format}`,
+        'cache-control': 'max-age=86400',
+      })
+      response.end(file)
     } else if (kind === 'photos' && id) {
       const photo = (await readPhotos()).find((p) => p.id === id)
       if (!photo) return json({ error: 'No such photo' }, 404)

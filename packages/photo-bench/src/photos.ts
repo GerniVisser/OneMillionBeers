@@ -57,7 +57,8 @@ export async function makeImage(source: Buffer, make: NonNullable<Photo['make']>
     .toBuffer()
 }
 
-async function original(photo: Photo): Promise<Buffer> {
+/** The stored file exactly as it is: not cropped, resized or re-encoded. */
+export async function original(photo: Photo): Promise<Buffer> {
   if (isAbsolute(photo.key)) return readFile(photo.key)
   const response = await fetch(new URL(photo.key, BASE), { signal: AbortSignal.timeout(60_000) })
   if (!response.ok) throw new Error(`Photo download failed with HTTP ${response.status}`)

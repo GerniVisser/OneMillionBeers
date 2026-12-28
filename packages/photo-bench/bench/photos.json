@@ -15,7 +15,8 @@
     "id": "1c0518d5-a555-4b7b-9fc5-100f2956e972",
     "key": "120363407163663954/false_120363407163663954@g.us_3AD03A83E6CEFD6C5541_188961397964850@lid.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "The beers are easy to miss"
   },
   {
     "id": "bcb17500-8025-4db1-90be-89f0512f8a60",
@@ -101,7 +102,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A66C337ACB3F6073E49_95142165901356@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.7] }
+    "make": { "crop": [0, 0, 1, 0.7] }
   },
   {
     "id": "ab01d816-4a1e-46d4-8810-ebeba740e360",
@@ -125,7 +126,8 @@
     "id": "0cc7fadb-8c1f-4f60-b073-b475e9ba773c",
     "key": "120363402479181080/false_120363402479181080@g.us_AC9B122C65F44D6556C05D14DD35B85F_250684456886525@lid.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "The beers are easy to miss"
   },
   {
     "id": "27c3b124-21cb-42ea-92c3-262bf2e47005",
@@ -174,7 +176,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_ACCF9DC360496553E0659E14C2E7FD1D_37297697362099@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.78] }
+    "make": { "crop": [0, 0, 1, 0.78] }
   },
   {
     "id": "3d83076f-2f75-42e4-8d47-9369e133126a",
@@ -186,13 +188,15 @@
     "id": "952b5773-ac8c-421f-8aed-fdddebedae4b",
     "key": "120363402479181080/false_120363402479181080@g.us_3A261A0887F2539B1232_37843594408083@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Empty or nearly empty beer glass. The prompt counts these as a beer"
   },
   {
     "id": "e16b3cbc-4d5d-44ac-9bfd-d8e6c7c9a7cc",
     "key": "120363402479181080/false_120363402479181080@g.us_3A09FF4C118B910155A1_40304543531131@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A bottle, too dark or blurred to tell what it is"
   },
   {
     "id": "c16dd16d-48fa-4478-9674-0ec91c3b8df8",
@@ -204,7 +208,8 @@
     "id": "9e837166-f11e-4ea4-b86b-91aaafb3f27d",
     "key": "120363402479181080/false_120363402479181080@g.us_3A069B2736DB4773C260_168109449158869@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Empty or nearly empty beer glass. The prompt counts these as a beer"
   },
   {
     "id": "55c35e90-4b3e-477d-ad32-d92c0991d614",
@@ -223,7 +228,8 @@
     "id": "ce04a7ed-3f2b-4de0-b542-b9d7f1e92e17",
     "key": "120363402479181080/false_120363402479181080@g.us_3ADA6890AF9CEF83E0C0_45071521026256@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "053e9c81-9a17-4153-a727-f06daba3a89c",
@@ -235,14 +241,15 @@
     "id": "51d55c02-14af-4347-917c-21447e1bee61",
     "key": "120363405709840130/AC52AED57BCD55705DD29203D401B9C4.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Pink drink in a beer glass. Could be a fruit beer"
   },
   {
     "id": "ceeea020-2963-4151-9fcc-21d698be32c1-crop",
     "key": "120363402479181080/false_120363402479181080@g.us_AC748FE55CA240F98EC594E218C901C2_113610609176628@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.36] }
+    "make": { "crop": [0, 0, 1, 0.36] }
   },
   {
     "id": "ab5f834f-e9ba-4bea-b06d-8344895531cc",
@@ -260,7 +267,8 @@
     "id": "b3830f33-c4ea-4218-bb73-b6e2b231eda7",
     "key": "120363402479181080/false_120363402479181080@g.us_3A1A216AC229CA6A1FC8_112717205639338@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Too dark to tell what the drink is"
   },
   {
     "id": "22a72fcb-8d5b-43b9-911f-f88799e66e46",
@@ -303,7 +311,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A19E079B110D9A0EAAE_144152138387522@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.5, 1.0] }
+    "make": { "crop": [0, 0, 0.5, 1] }
   },
   {
     "id": "0fd46fa7-5e24-4ac3-815b-f758d96857ef",
@@ -321,13 +329,15 @@
     "id": "e08c911f-3f9e-492e-a911-199c0f11697f",
     "key": "120363402479181080/false_120363402479181080@g.us_3A6E91DF0671AA81D077_72597849030852@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A bottle, too dark or blurred to tell what it is"
   },
   {
     "id": "69157adb-cf56-4228-8d06-ebce07a81c08",
     "key": "120363407163663954/false_120363407163663954@g.us_3A0AD69A4365C3843270_174530374971455@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "not_beer",
+    "note": "The cans say \"spirit cooler\", so this is not a beer"
   },
   {
     "id": "e9d83201-f6fd-413f-9460-5d94dfd4f277",
@@ -345,7 +355,8 @@
     "id": "4898b14f-9b27-4288-920c-c1db582d48d2",
     "key": "120363402479181080/false_120363402479181080@g.us_3A02B801EA8E45A993C5_150276728160314@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A plain glass or cup. Could be beer, cider or something else"
   },
   {
     "id": "5f4ae87f-de0c-4b8a-82cc-69026c37d490",
@@ -371,13 +382,14 @@
     "key": "120363407163663954/3AD3BFE6443EC5A2A4A5.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.54, 1.0] }
+    "make": { "crop": [0, 0, 0.54, 1] }
   },
   {
     "id": "6fc7de24-7034-42a7-8859-1103757113d0",
     "key": "120363402479181080/false_120363402479181080@g.us_3A900B7A9647C83F31F9_70905631887483@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Too dark to tell what the drink is"
   },
   {
     "id": "08a4e5dd-8efc-49f0-9b00-3e1ef422bd04",
@@ -413,7 +425,8 @@
     "id": "a50ec8d6-ec73-4471-8f56-c8661586b7f8",
     "key": "120363402479181080/false_120363402479181080@g.us_3A2796C4C1893BECCC27_57587139608665@lid.jpg",
     "group": "typical",
-    "truth": "unclear"
+    "truth": "beer",
+    "note": "Empty or nearly empty beer glass. The prompt counts these as a beer"
   },
   {
     "id": "9819b0c5-d637-407d-b99b-ca967f78f68f",
@@ -444,7 +457,7 @@
     "key": "120363405709840130/false_120363405709840130@g.us_3A826EA18BF7BF498C22_116797357424893@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.42, 1.0] }
+    "make": { "crop": [0, 0, 0.42, 1] }
   },
   {
     "id": "f1736922-e68d-40f9-886e-40cd53f4ea71",
@@ -468,7 +481,8 @@
     "id": "172c4fb0-175e-416d-b316-130b258486a0",
     "key": "120363402479181080/false_120363402479181080@g.us_3A384D04ABD176CDA167_255499048075451@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Too dark to tell what the drink is"
   },
   {
     "id": "82df7910-b7dd-4484-bdcb-771035b45ad9",
@@ -492,7 +506,8 @@
     "id": "69203918-adb0-4ccd-986f-befe3541e355",
     "key": "120363402479181080/false_120363402479181080@g.us_3A844E7B4E77C47DC57D_251779723821254@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Too dark to tell what the drink is"
   },
   {
     "id": "0ff29a12-aa53-44b0-b381-45a8c94b8283",
@@ -512,7 +527,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3AEBF3D03E250F477C01_252428263923717@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.47] }
+    "make": { "crop": [0, 0, 1, 0.47] }
   },
   {
     "id": "6ec2a628-1ddf-4821-b735-cf284bd0be32",
@@ -536,7 +551,8 @@
     "id": "f4e82ab2-0725-4b61-b566-8e7804d70838",
     "key": "120363402479181080/false_120363402479181080@g.us_3A79DF2D09E1839A5609_266266614960148@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "beer",
+    "note": "Empty or nearly empty beer glass. The prompt counts these as a beer"
   },
   {
     "id": "d0f2f715-e5e9-42bc-8370-d3da4618093f",
@@ -566,20 +582,22 @@
     "id": "604eca02-bcda-44df-b466-cb3c60a6fe77",
     "key": "120363407163663954/false_120363407163663954@g.us_3ADD137DB421609CEC78_168985555431642@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A plain glass or cup. Could be beer, cider or something else"
   },
   {
     "id": "6abbf257-5dea-4e96-938d-cd8b0b25c5ec",
     "key": "120363407163663954/false_120363407163663954@g.us_3AC2EC0791CB5351995A_14448286785761@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Empty or nearly empty beer glass. The prompt counts these as a beer"
   },
   {
     "id": "1ee28e16-5949-4cf6-a456-1353ff7b93ec-crop",
     "key": "120363402479181080/false_120363402479181080@g.us_3A9027E06E4FEB2BAF85_134338523975915@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.5] }
+    "make": { "crop": [0, 0, 1, 0.5] }
   },
   {
     "id": "3975e6aa-e735-4bd3-ad77-0cbc0dec931c",
@@ -639,14 +657,15 @@
     "id": "1b8a38bf-dad4-48ff-9f61-de0bfffee0c7",
     "key": "120363402479181080/false_120363402479181080@g.us_3AF9981CCE05C33B922E_112717205639338@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A bottle, too dark or blurred to tell what it is"
   },
   {
-    "id": "0f10e3fe-a557-44cc-9d6e-a6d70c385946-crop",
+    "id": "0f10e3fe-a557-44cc-9d6e-a6d70c385946-crop-2",
     "key": "120363402479181080/false_120363402479181080@g.us_3ACBFF069F3DCB8F2A35_226937616220237@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.35, 0.0, 0.6, 0.8] }
+    "make": { "crop": [0.35, 0, 0.6, 0.68] }
   },
   {
     "id": "451cad0d-f2e5-4e3d-80c2-ddd1c286a02b",
@@ -683,7 +702,8 @@
     "id": "0fabc5f0-a13b-46c3-a2c2-da6a32822842",
     "key": "120363402479181080/false_120363402479181080@g.us_3ACB827559541233A6FF_248236359024781@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Coloured light hides what the drink is"
   },
   {
     "id": "bff787dd-fc6c-4f58-a863-a21cefadee71",
@@ -701,7 +721,8 @@
     "id": "24afaa1d-a493-4e6f-8070-09da5378be2d",
     "key": "120363402479181080/false_120363402479181080@g.us_ACAB95C5EAC64A36D798B051A727F85C_128621503082610@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A bottle, too dark or blurred to tell what it is"
   },
   {
     "id": "b539be23-71cc-4903-96bc-f849cb6a3c66",
@@ -720,7 +741,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_AC55289781E81E7A9B85039BE7CB1784_206794152538127@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.48] }
+    "make": { "crop": [0, 0, 1, 0.48] }
   },
   {
     "id": "ca07c6e1-3e50-452f-b278-2657589681d8",
@@ -738,7 +759,7 @@
     "id": "fd03ad94-f75b-4eac-8cb4-2b09d4f6652d",
     "key": "120363402479181080/false_120363402479181080@g.us_3A755B9DFB496746A6DC_70905631887483@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "beer"
   },
   {
     "id": "ef799a8e-eb37-47b5-ac9a-2abae5b13d43",
@@ -750,7 +771,8 @@
     "id": "4a5616f4-43bd-4ded-a3fe-bc8ec7751530",
     "key": "120363402479181080/false_120363402479181080@g.us_ACA1DFFB91D01B888BDC04CD04A52DBA_158840825864327@lid.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "539856c6-0a61-4af8-8c70-1c2a118f4581",
@@ -775,7 +797,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_2A8902F70C25CA55C393_86646804447262@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.55, 0.5] }
+    "make": { "crop": [0, 0, 0.55, 0.5] }
   },
   {
     "id": "3181fac4-1249-46ab-b0db-95ab9f018fe2",
@@ -849,7 +871,7 @@
     "key": "120363407163663954/false_120363407163663954@g.us_3A5622EFCEF5D75A2AAC_199698883281063@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.28, 1.0, 0.72] }
+    "make": { "crop": [0, 0.28, 1, 0.72] }
   },
   {
     "id": "77d26abd-bc2e-4221-b982-bfdffd8bc758",
@@ -916,7 +938,7 @@
     "key": "120363402479181080/3ACB00D65730611901E5.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.36] }
+    "make": { "crop": [0, 0, 1, 0.36] }
   },
   {
     "id": "b2a87fd7-0d07-4636-8fd3-d853ce91a02d",
@@ -990,7 +1012,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_4A258C6FB823CCCBA05B_42649109151866@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.55] }
+    "make": { "crop": [0, 0, 1, 0.55] }
   },
   {
     "id": "2cc2f297-80aa-446a-b6f9-78a7f5eda13b",
@@ -1032,13 +1054,15 @@
     "id": "61a946f0-2fa7-49ae-8a7c-89114e713eff",
     "key": "120363402479181080/3ABB1826B58B234DFE7C.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Coloured light hides what the drink is"
   },
   {
     "id": "81db4656-16f0-457f-8803-6a22c87fd40b",
     "key": "120363402479181080/false_120363402479181080@g.us_3A758D2DC3B1558DB3EE_215895204986995@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Empty plain glass"
   },
   {
     "id": "6ec51f36-f24b-4ece-9408-a36667d4dc1c",
@@ -1051,7 +1075,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A6EA8A837D0AD82DCCF_275462089613534@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.46, 1.0, 0.54] }
+    "make": { "crop": [0, 0.46, 1, 0.54] }
   },
   {
     "id": "d777e611-1a9d-4e0b-855a-0606808db27c",
@@ -1063,7 +1087,8 @@
     "id": "a8957c5b-3031-4913-9745-f28b05bfc5f0",
     "key": "120363402479181080/false_120363402479181080@g.us_AC7CA9785E5B02A0481D21AC1C57535E_38646166114446@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Coloured light hides what the drink is"
   },
   {
     "id": "de00fd74-927f-4cb5-928a-41d7b3113f33",
@@ -1185,14 +1210,15 @@
     "id": "2ba8a746-b615-422d-9ae9-96ffa1fbcbf0",
     "key": "120363402479181080/false_120363402479181080@g.us_3A6BBECE08EBA3101387_67517523472576@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "de01ae3b-b48c-47a9-b7cf-7fafd635ac84-crop",
     "key": "120363402479181080/false_120363402479181080@g.us_AC04946503BFD908F09F123AC6F22515_115289924579478@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.5, 0.0, 0.5, 0.75] }
+    "make": { "crop": [0.5, 0, 0.5, 0.75] }
   },
   {
     "id": "18998f06-8a68-4851-9428-bb0e09555f5b",
@@ -1210,7 +1236,8 @@
     "id": "0bdbac84-a65a-4ea6-bb07-f4eb48695dbe",
     "key": "120363402479181080/false_120363402479181080@g.us_3A75EE967B4493CC5564_280079213019320@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A cup with contents that are hidden or not clearly beer"
   },
   {
     "id": "8025b01c-4514-483f-bfef-547ac2936f21",
@@ -1222,7 +1249,8 @@
     "id": "5d94feb4-1317-441b-b2c9-e38d8538f29b",
     "key": "120363402479181080/false_120363402479181080@g.us_AC7EF08FE6CFAA9971BE3542B652BE6A_173701395968171@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A cup with contents that are hidden or not clearly beer"
   },
   {
     "id": "109c42ab-e41e-4d6d-9878-3c6c040d2e22",
@@ -1266,7 +1294,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A76C28F94D6DC1C6B65_98419192410181@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.56] }
+    "make": { "crop": [0, 0, 1, 0.56] }
   },
   {
     "id": "0394564f-321b-46fd-85ca-0ce468ac61cc",
@@ -1278,7 +1306,8 @@
     "id": "4c16a656-364b-4220-a1e2-b095971cb941",
     "key": "120363402479181080/false_120363402479181080@g.us_3A99C1E7DEA2910F9BB3_100755654594789@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Coloured light hides what the drink is"
   },
   {
     "id": "5c4832ec-d985-4e47-84ac-09679a64c3e6",
@@ -1321,7 +1350,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A7ECC53F7AE592F24D0_142777664958579@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.55, 1.0] }
+    "make": { "crop": [0, 0, 0.55, 1] }
   },
   {
     "id": "5c7970c3-622b-4eb8-b100-b7b32b560605",
@@ -1369,7 +1398,8 @@
     "id": "0acacbf1-22f3-411c-b06e-7824f721c183",
     "key": "120363402479181080/ACB5E692C5DE070A49EA5671CE61848C.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "8c715f20-c86f-4f59-8a40-058356cb39e5",
@@ -1391,11 +1421,11 @@
     "truth": "beer"
   },
   {
-    "id": "afcc8ec9-137d-43f8-9f0a-45e5eba57f67-crop",
+    "id": "afcc8ec9-137d-43f8-9f0a-45e5eba57f67-crop-2",
     "key": "120363407163663954/false_120363407163663954@g.us_3AF5F8914E1E7C901086_145981861527695@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.4, 0.0, 0.6, 1.0] }
+    "make": { "crop": [0.4, 0.22, 0.6, 0.78] }
   },
   {
     "id": "789b219b-a99b-4994-a2ac-8865d9ddd749",
@@ -1462,7 +1492,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3AE6BE5C42C923F5045C_98419192410181@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.55] }
+    "make": { "crop": [0, 0, 1, 0.55] }
   },
   {
     "id": "f2d45f0c-9de6-4ed3-ab5a-9569d70d40d3",
@@ -1516,13 +1546,15 @@
     "id": "18afeeb7-57ec-49d3-a2e0-6a043bcbcc1b",
     "key": "120363402479181080/false_120363402479181080@g.us_3A1B03F67893B1291865_3844096454847@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Coloured light hides what the drink is"
   },
   {
     "id": "436fee81-62bc-4c1a-b1f0-d9ad46d08538",
     "key": "120363402479181080/false_120363402479181080@g.us_3AE6D7C745C679E76BE4_8109082820854@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Empty or nearly empty beer glass. The prompt counts these as a beer"
   },
   {
     "id": "34df0aae-918e-4249-86fc-8c6c6c653e4b-meme",
@@ -1536,7 +1568,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_AC886ED9E96D635638FE2C76DF17B074_10668849782839@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.45] }
+    "make": { "crop": [0, 0, 1, 0.45] }
   },
   {
     "id": "284b2bec-2250-402f-975a-1bbb71c23650",
@@ -1554,7 +1586,8 @@
     "id": "6258ddaf-6b67-4f5a-9793-9a0bd5d3b049",
     "key": "120363402479181080/false_120363402479181080@g.us_A5650136DAFA91788001BFBB4B90A2C6_17390842736821@lid.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "967e58ee-c243-450b-a615-730a732ba0f2",
@@ -1578,7 +1611,8 @@
     "id": "dc537922-ed4e-4702-aeb2-c61a7fb39619",
     "key": "120363402479181080/3A5808CB53E00C21FCC6.jpg",
     "group": "dark_or_blurry",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "530e1cea-58d0-4a86-bf61-81c5851c1719",
@@ -1603,7 +1637,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3ABA116E7383BF3CA489_22304100724758@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.4] }
+    "make": { "crop": [0, 0, 1, 0.4] }
   },
   {
     "id": "dc961887-cfc9-4ae1-be20-8120d800c8e2",
@@ -1621,7 +1655,8 @@
     "id": "ed9bc033-d8ef-4a48-b54f-da20b419b2a2",
     "key": "120363402479181080/false_120363402479181080@g.us_3A900D504C1F2D954E9D_201550098104532@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Pink drink in a beer glass. Could be a fruit beer"
   },
   {
     "id": "11379b98-4f4b-447f-b4b2-6b4bfe8910c6",
@@ -1670,7 +1705,7 @@
     "key": "120363405709840130/false_120363405709840130@g.us_ACC19ABFB66024B7FF8829C3771665DA_204775484325911@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.6, 0.8] }
+    "make": { "crop": [0, 0, 0.6, 0.8] }
   },
   {
     "id": "e48d25ba-89aa-4a95-86a0-e0adfd3ad907",
@@ -1725,7 +1760,8 @@
     "id": "2fb7e84f-2423-42c2-9e02-5573eeebe73b",
     "key": "120363402479181080/3A2CED210E8B969B9291.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Coloured light hides what the drink is"
   },
   {
     "id": "9379eb39-7a30-4ea7-bcc1-fe914dfe8dd1",
@@ -1744,7 +1780,7 @@
     "key": "120363402479181080/AC2CA47586DDCECA24C8E33A4B76D88A.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.38, 1.0] }
+    "make": { "crop": [0, 0, 0.38, 1] }
   },
   {
     "id": "719937c8-b48b-424a-a339-e5aed30c8c08",
@@ -1799,7 +1835,7 @@
     "key": "120363402479181080/3A5C8DF7B753F60166B8.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.62, 0.0, 0.38, 1.0] }
+    "make": { "crop": [0.62, 0, 0.38, 1] }
   },
   {
     "id": "91c4e9d3-0b3c-46f9-ae0f-3194107ec236",
@@ -1869,11 +1905,11 @@
     "truth": "beer"
   },
   {
-    "id": "7ec4e031-6b21-438b-ba55-776f60f7a25a-crop",
+    "id": "7ec4e031-6b21-438b-ba55-776f60f7a25a-crop-2",
     "key": "120363402479181080/3A575D9E6D6AECC8D635.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.46] }
+    "make": { "crop": [0.17, 0, 0.78, 0.46] }
   },
   {
     "id": "8b94c737-abd6-4755-abd6-6e3aa97df736",
@@ -1909,13 +1945,15 @@
     "id": "897d357f-f70b-497f-bbd4-49f1ff7f8707",
     "key": "120363402479181080/false_120363402479181080@g.us_3A5C7A08E83BD3896DEA_173362227720259@lid.jpg",
     "group": "typical",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "Only the foot of the glass is in view"
   },
   {
     "id": "6e8eaafb-e0c4-4431-9749-f78a6e509a10",
     "key": "120363402479181080/3A55D6D24447C7C226BC.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Real beer photo with a cartoon sticker added. You may want to treat it as a meme"
   },
   {
     "id": "fb3a3ef4-ea0e-4170-a2a5-800e20a1afce",
@@ -1940,7 +1978,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_2A2E886193BD47F3F94C_86646804447262@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.65, 0.0, 0.35, 1.0] }
+    "make": { "crop": [0.65, 0, 0.35, 1] }
   },
   {
     "id": "6819b550-08e0-4415-8bf2-b78a357c56bc",
@@ -1952,7 +1990,8 @@
     "id": "5eb7581e-eca9-42ca-abd6-a6b18b99b71d",
     "key": "120363402479181080/3A7FD7DE4240DF5F0F7F.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A plain glass or cup. Could be beer, cider or something else"
   },
   {
     "id": "efaa66ad-70f2-4967-b090-462fa3045dc0",
@@ -2014,7 +2053,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A2365F81414EBD72EF9_76167168135168@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.48] }
+    "make": { "crop": [0, 0, 1, 0.48] }
   },
   {
     "id": "e2a7fc21-60db-4b2e-b812-782a6fd2cbdb",
@@ -2075,7 +2114,7 @@
     "key": "120363402479181080/3A2A5D0774CF8B98B697.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.48, 1.0] }
+    "make": { "crop": [0, 0, 0.48, 1] }
   },
   {
     "id": "19040479-2d0d-4ded-8d1f-28f8e32d5f6d",
@@ -2149,7 +2188,7 @@
     "key": "120363402479181080/3A8C2D5F2FE411701ED6.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.4] }
+    "make": { "crop": [0, 0, 1, 0.4] }
   },
   {
     "id": "f95051a8-9dea-4def-b1cc-e9d436c6a75d",
@@ -2203,7 +2242,8 @@
     "id": "b139042f-fede-4287-bf4d-804d8df08a36",
     "key": "120363402479181080/false_120363402479181080@g.us_3A1A68C1F5A98DA93008_140712339329037@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A plain glass or cup. Could be beer, cider or something else"
   },
   {
     "id": "bac542fe-f8e8-498d-84b8-ed51285ca27b",
@@ -2216,7 +2256,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_ACEE31C6E3CF8525062F2E5E8976ECE7_160782268543104@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.4] }
+    "make": { "crop": [0, 0, 1, 0.4] }
   },
   {
     "id": "6def94ff-82a4-4fc5-af29-e1d4e1f38124",
@@ -2283,7 +2323,8 @@
     "id": "ac3e7eed-009d-4b05-b8ad-375e7554dbd4",
     "key": "120363402479181080/false_120363402479181080@g.us_3A4DD034E526509544A8_226937616220237@lid.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A can whose brand I could not recognise"
   },
   {
     "id": "d710f8f4-903c-43ce-8f35-c8b85319048a-crop",
@@ -2308,7 +2349,8 @@
     "id": "5de5c87f-6549-4148-81fb-1b4eea548f70",
     "key": "120363402479181080/false_120363402479181080@g.us_3AF4B08B4EF1111784BF_81879374028983@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Paper cup with foam. Very likely beer"
   },
   {
     "id": "a42eae52-8a2f-4c59-99a1-98451b905fac",
@@ -2345,7 +2387,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_4A09DA209C98EA173FA3_99647754346538@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.45] }
+    "make": { "crop": [0, 0, 1, 0.45] }
   },
   {
     "id": "b9412588-2569-46cd-8cba-aa3c69b8ada7",
@@ -2419,7 +2461,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A5D23797165EF0682A1_6614333554937@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.55] }
+    "make": { "crop": [0, 0, 1, 0.55] }
   },
   {
     "id": "b9fc9594-41d0-4973-aec8-a083272527af",
@@ -2461,7 +2503,8 @@
     "id": "0756e494-1519-426d-99ed-2d8a2c7ae4ad",
     "key": "120363402479181080/AC99FDD81EA5F14E3850AC2298CD95C2.jpg",
     "group": "unusual_scene",
-    "truth": "beer"
+    "truth": "beer",
+    "note": "Can in a holder. The tab and rim look like a beer can"
   },
   {
     "id": "f6a921c1-999c-4897-9ac4-83d735ebe676",
@@ -2473,7 +2516,8 @@
     "id": "e90d4665-ad13-4460-8583-32ab80b11db7",
     "key": "120363402479181080/false_120363402479181080@g.us_3A35C13C5E4DCB9AD66C_39424175915103@lid.jpg",
     "group": "typical",
-    "truth": "beer"
+    "truth": "unclear",
+    "note": "A plain glass or cup. Could be beer, cider or something else"
   },
   {
     "id": "cb3e475a-112c-4cdf-aae5-d4497599d4de",
@@ -2486,7 +2530,7 @@
     "key": "120363407163663954/4AEE8054B5387ECA4425.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.5, 0.0, 0.5, 1.0] }
+    "make": { "crop": [0.5, 0, 0.5, 1] }
   },
   {
     "id": "dc901e5f-07d0-43c4-bcda-409aa76fda76",
@@ -2560,7 +2604,7 @@
     "key": "120363402479181080/3ADA5CC95ECED8249F71.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.4, 0.0, 0.6, 1.0] }
+    "make": { "crop": [0.4, 0, 0.6, 1] }
   },
   {
     "id": "a74e781b-11db-4fd3-bd4b-a8b62a8dda9e",
@@ -2621,7 +2665,7 @@
     "key": "120363405709840130/false_120363405709840130@g.us_3AC6C14E4CFAFCA394C3_184202758762619@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.38] }
+    "make": { "crop": [0, 0, 1, 0.38] }
   },
   {
     "id": "fe2665a4-8f96-425b-8d6e-eedb1a9a9198",
@@ -2681,7 +2725,7 @@
     "id": "3d16708c-358e-4920-b028-fa3fdc720de4",
     "key": "120363405709840130/false_120363405709840130@g.us_AC188D780E0722B1C7B05CD345471202_20964423274750@lid.jpg",
     "group": "typical",
-    "truth": "unclear"
+    "truth": "beer"
   },
   {
     "id": "72ca15b2-d2be-4d64-8dfd-2135ebc4e2a2",
@@ -2694,7 +2738,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_3A6AE77360B31BA38BED_143851390001231@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.62] }
+    "make": { "crop": [0, 0, 1, 0.62] }
   },
   {
     "id": "1dbf596c-33f5-475f-9191-64fc48e88c81-screen",
@@ -2762,7 +2806,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_AC7CA06DE17B2BB4D74C680D809B9E13_173495321366735@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.5, 1.0] }
+    "make": { "crop": [0, 0, 0.5, 1] }
   },
   {
     "id": "bddfb01c-4584-41fa-8025-d7edc0764121",
@@ -2792,7 +2836,8 @@
     "id": "bfaefd42-076e-40ce-b347-34eb727f74e7",
     "key": "120363402479181080/false_120363402479181080@g.us_3AD8FCE87CF2C113BD2D_29893173760211@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear"
+    "truth": "unclear",
+    "note": "A plain glass or cup. Could be beer, cider or something else"
   },
   {
     "id": "2ab6ad92-25ce-4dd0-a980-7f9b6f605616",
@@ -2823,7 +2868,7 @@
     "key": "120363402479181080/AC5925B891108A453B2E79BF445DC8BB.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.45] }
+    "make": { "crop": [0, 0, 1, 0.45] }
   },
   {
     "id": "e6ecf330-142c-44b0-a27b-e7d79337058b",
@@ -2891,7 +2936,7 @@
     "key": "120363405709840130/false_120363405709840130@g.us_AC6A2F511789A220A8A5E3ADA1C7CFAF_158754960089120@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 0.35, 1.0] }
+    "make": { "crop": [0, 0, 0.35, 1] }
   },
   {
     "id": "548b4908-dc10-452d-90d2-1d93860b5ea0",
@@ -2964,7 +3009,7 @@
     "key": "120363402479181080/false_120363402479181080@g.us_AC0D71EA5A948AFA394CCF84C82E110E_201412575260912@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.3, 0.0, 0.7, 1.0] }
+    "make": { "crop": [0.3, 0, 0.7, 1] }
   },
   {
     "id": "faaaa38e-ee02-4ac9-9575-80db0faaa06f",
@@ -3032,7 +3077,7 @@
     "key": "120363405709840130/false_120363405709840130@g.us_3ABE3D40C1D9E24F6830_162710692098071@lid.jpg",
     "group": "no_beer",
     "truth": "not_beer",
-    "make": { "crop": [0.0, 0.0, 1.0, 0.5] }
+    "make": { "crop": [0, 0, 1, 0.5] }
   },
   {
     "id": "284f0553-824f-46dd-ae3a-9ed1dbf5af74",

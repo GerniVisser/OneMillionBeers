@@ -211,6 +211,88 @@
         padding: 0 10px;
         font-size: 14px;
       }
+      .zoom {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .tile {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+      }
+      .tile img {
+        display: block;
+        width: 100%;
+        height: 230px;
+        object-fit: contain;
+        background: #000;
+        border-radius: 6px;
+      }
+      .tile p {
+        margin: 6px 0 0;
+      }
+      dialog {
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        padding: 12px 16px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      dialog .row {
+        margin: 0;
+      }
+      dialog p {
+        margin: 0;
+        max-width: none;
+      }
+      #stage {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+        background: #000;
+        border-radius: 8px;
+      }
+      #frame {
+        position: relative;
+        margin: auto;
+        flex: none;
+      }
+      #frame img {
+        display: block;
+        cursor: zoom-in;
+      }
+      #frame.real img {
+        cursor: zoom-out;
+      }
+      #cut {
+        position: absolute;
+        border: 3px solid var(--red);
+        pointer-events: none;
+      }
+      .push {
+        margin-left: auto;
+      }
       #msg {
         min-height: 24px;
       }
@@ -233,7 +315,29 @@
     <main>
       <h1>Beer photo benchmark</h1>
       <p class="soft" id="intro"></p>
-      <section>
+      <div class="row" id="tabs">
+        <button data-tab="compare" aria-pressed="true">Compare models</button>
+        <button data-tab="check" aria-pressed="false">Check photos</button>
+      </div>
+      <section id="check" hidden>
+        <h2>Check photos</h2>
+        <p class="soft">
+          Every score is judged against these labels. Claude labelled all of them first. Click a
+          photo to see it in full and correct it. Your labels are saved in
+          <code>bench/labels.json</code>.
+        </p>
+        <div class="row">
+          <label
+            >Show
+            <select id="cfilter"></select></label
+          ><span id="ccount" class="soft"></span>
+        </div>
+        <div id="grid"></div>
+        <div class="row">
+          <button id="cok">Mark these as checked</button><button id="cmore">Show more</button>
+        </div>
+      </section>
+      <section id="setup">
         <h2>Prompt, schema and rules</h2>
         <div class="edit">
           <label>Prompt<textarea id="prompt" spellcheck="false"></textarea></label>
@@ -261,10 +365,12 @@
         </div>
         <div class="scroll"><table id="board"></table></div>
         <p class="soft small" style="margin-top: 10px">
-          "Correct" is judged against the label on each photo. Claude made those labels by eye, so
-          change any you disagree with and the scores update. Photos marked "Can't tell" are not
+          Scores are judged against the label on each photo. Photos marked "Can't tell" are not
           scored.
         </p>
+        <div class="row" id="onlyrow">
+          <label><input type="checkbox" id="only" />Score only photos I have checked</label>
+        </div>
         <h2>Photos</h2>
         <div class="row">
           <label
@@ -279,6 +385,30 @@
         <button id="more">Show more</button>
       </section>
     </main>
+    <dialog id="viewer" aria-label="Photo">
+      <div class="row">
+        <button data-view="original">Original photo</button>
+        <button data-view="sent">What the models see</button>
+        <span id="vsize" class="soft small"></span>
+        <button id="vclose" class="push">Close</button>
+      </div>
+      <p id="vnote" class="small"></p>
+      <div id="stage">
+        <div id="frame">
+          <img id="vimg" alt="" />
+          <div id="cut" hidden></div>
+        </div>
+      </div>
+      <div class="row">
+        <button id="vprev">Previous</button>
+        <span id="vpick" class="row"></span>
+        <button id="vnext">Next</button>
+        <span id="vpos" class="soft"></span>
+        <span class="soft small push"
+          >Keys: 1, 2, 3 to label, arrows to move, O to switch view</span
+        >
+      </div>
+    </dialog>
     <!-- @embedded-run -->
     <script>
       // @score
@@ -289,6 +419,7 @@
         run = null,
         results = [],
         shown = 20,
+        listed = [],
         timer
       const api = async (path, method = 'GET', body) => {
         const r = await fetch('/api' + path, { method, body: body && JSON.stringify(body) })
@@ -306,7 +437,12 @@
         config: $('config').value,
       })
       const truthOf = (p) => S.review.truth[p.id] ?? p.truth
-      const TRUTH = { beer: 'Beer photo', not_beer: 'Not a beer photo', unclear: "Can't tell" }
+      const TRUTH = {
+        beer: 'Beer photo',
+        not_beer: 'No beer, meme or screenshot',
+        unclear: "Can't tell",
+      }
+      const sentUrl = (p) => (EMBED ? EMBED.thumbs[p.id] : '/photos/' + encodeURIComponent(p.id))
       const nice = (s) => (s[0].toUpperCase() + s.slice(1)).replace(/_/g, ' ')
       const flat = (v, path = '') =>
         v !== null && typeof v === 'object' && !Array.isArray(v)
@@ -355,6 +491,7 @@
       function drawBoard() {
         const truth = Object.fromEntries(S.photos.map((p) => [p.id, truthOf(p)])),
           R = rules()
+        const counted = (r) => !$('only').checked || S.review.checked[r.photo]
         const month = JSON.parse(run.settings.config).photos_per_month
         const pc = (n, d) =>
           d ? `${((n / d) * 100).toFixed(1)}% <span class="soft">(${n} of ${d})</span>` : 'none'
@@ -362,7 +499,7 @@
         const cols = run.models.map((m) => [
           m,
           score(
-            results.filter((r) => r.model === m),
+            results.filter((r) => r.model === m && counted(r)),
             R,
             truth,
           ),
@@ -418,6 +555,7 @@
           .filter((p) => wanted.has(p.id) && (!$('group').value || p.group === $('group').value))
           .map((p) => [p, run.models.map((m) => by.get(p.id + '/' + m))])
           .filter(([p, a]) => a.some(Boolean) && pass(p, a))
+        listed = list.map(([p]) => p)
         $('count').textContent = `${list.length} photos`
         $('more').hidden = list.length <= shown
         $('list').innerHTML =
@@ -427,7 +565,7 @@
               const fields = a.map((r) => (r?.output ? new Map(flat(r.output)) : new Map()))
               const differs = (k) =>
                 new Set(fields.filter((f) => f.size).map((f) => f.get(k))).size > 1
-              return `<article class="photo"><div><img loading="lazy" alt="" src="${EMBED ? EMBED.thumbs[p.id] : '/photos/' + encodeURIComponent(p.id)}">
+              return `<article class="photo"><div><button class="zoom" data-open="${esc(p.id)}" aria-label="Open photo"><img loading="lazy" alt="" src="${sentUrl(p)}"></button>
       <p class="small soft" style="margin:6px 0 0">${esc(nice(p.group))}${p.make ? ', made from a real photo' : ''}</p>
       <div class="pick" role="group" aria-label="Correct label">${Object.entries(TRUTH)
         .map(
@@ -452,7 +590,182 @@
             })
             .join('') || '<p class="soft">No photos match.</p>'
       }
+      // --- Checking labels ---
+      let cshown = 60,
+        clist = [],
+        view = null
+      const CHECK = {
+        todo: ['Not checked yet', (p) => !S.review.checked[p.id]],
+        note: ['Claude was unsure, or easy to miss', (p) => p.note],
+        all: ['All photos', () => true],
+        beer: ['Beer photos', (p) => truthOf(p) === 'beer'],
+        not_beer: ['No beer, meme or screenshot', (p) => truthOf(p) === 'not_beer'],
+        unclear: ["Can't tell", (p) => truthOf(p) === 'unclear'],
+        changed: ['Labels I changed', (p) => truthOf(p) !== p.truth],
+      }
+      const tone = { beer: 'ok', not_beer: 'red', unclear: 'diff' }
+      function drawCheck() {
+        clist = S.photos.filter(CHECK[$('cfilter').value][1])
+        const done = S.photos.filter((p) => S.review.checked[p.id]).length
+        $('ccount').textContent =
+          `${clist.length} photos here. ${done} of ${S.photos.length} checked in total.`
+        const page = clist.slice(0, cshown)
+        $('grid').innerHTML =
+          page
+            .map(
+              (
+                p,
+              ) => `<div class="tile"><button class="zoom" data-open="${esc(p.id)}" aria-label="Open photo">
+          <img loading="lazy" alt="" src="${sentUrl(p)}"></button>
+          <p class="small ${tone[truthOf(p)]}">${TRUTH[truthOf(p)]}${S.review.checked[p.id] ? ' <span class="soft">(checked)</span>' : ''}</p>
+          ${p.note ? `<p class="small soft">${esc(p.note)}</p>` : ''}</div>`,
+            )
+            .join('') || '<p class="soft">No photos here.</p>'
+        $('cmore').hidden = clist.length <= cshown
+        $('cok').hidden = page.every((p) => S.review.checked[p.id])
+        $('cok').textContent = `Mark these ${page.length} as checked`
+      }
+      const setTruth = (id, truth) => {
+        S.review.truth[id] = truth
+        S.review.checked[id] = true
+        return saveReview()
+      }
+      function openViewer(id, list) {
+        view = { list, at: list.findIndex((p) => p.id === id), side: view?.side ?? 'original' }
+        if (EMBED) view.side = 'sent'
+        drawViewer()
+        if (!$('viewer').open) $('viewer').showModal()
+      }
+      function drawViewer() {
+        const p = view.list[view.at],
+          original = view.side === 'original'
+        for (const b of $('viewer').querySelectorAll('[data-view]')) {
+          b.setAttribute('aria-pressed', String(b.dataset.view === view.side))
+          b.hidden = Boolean(EMBED)
+        }
+        const made = p.make?.crop
+          ? 'Claude cut the beer out of this photo on purpose, to test a photo without one. The red box is the part the models see. Label only what is inside it.'
+          : p.make
+            ? 'Claude turned this photo into a meme or screenshot, which should be held. Label what the models see.'
+            : ''
+        $('vnote').textContent = [made, p.note].filter(Boolean).join(' ')
+        $('vsize').textContent = 'Loading'
+        $('cut').hidden = true
+        $('frame').className = ''
+        $('vimg').src = original ? '/originals/' + encodeURIComponent(p.id) : sentUrl(p)
+        $('vpick').innerHTML = Object.entries(TRUTH)
+          .map(
+            ([t, n], i) =>
+              `<button data-truth="${t}" aria-pressed="${truthOf(p) === t}">${i + 1}. ${n}</button>`,
+          )
+          .join('')
+        $('vpos').textContent =
+          `${view.at + 1} of ${view.list.length}${S.review.checked[p.id] ? ', checked' : ''}`
+        $('vprev').disabled = view.at === 0
+        $('vnext').disabled = view.at === view.list.length - 1
+      }
+      function sizePhoto() {
+        const img = $('vimg'),
+          stage = $('stage'),
+          p = view.list[view.at]
+        if (!img.naturalWidth) return
+        const fit = Math.min(
+          stage.clientWidth / img.naturalWidth,
+          stage.clientHeight / img.naturalHeight,
+        )
+        // Real size uses one screen pixel for each photo pixel, even on a high-density screen.
+        const scale = $('frame').className ? Math.max(1 / devicePixelRatio, fit) : fit
+        img.style.width = img.naturalWidth * scale + 'px'
+        $('vsize').textContent =
+          `${img.naturalWidth} x ${img.naturalHeight} pixels. Click the photo for full size.`
+        const crop = view.side === 'original' && p.make?.crop
+        $('cut').hidden = !crop
+        if (crop)
+          ['left', 'top', 'width', 'height'].forEach(
+            (k, i) => ($('cut').style[k] = crop[i] * 100 + '%'),
+          )
+      }
+      const move = (by) => {
+        const to = view.at + by
+        if (to < 0 || to >= view.list.length) return drawViewer()
+        view.at = to
+        drawViewer()
+      }
+      const label = (truth) => {
+        setTruth(view.list[view.at].id, truth)
+        move(1)
+      }
+      const flip = () => {
+        if (EMBED) return
+        view.side = view.side === 'original' ? 'sent' : 'original'
+        drawViewer()
+      }
+      $('vimg').onload = sizePhoto
+      $('vimg').onerror = () => ($('vsize').textContent = 'This photo could not be loaded')
+      $('vimg').onclick = () => {
+        $('frame').className = $('frame').className ? '' : 'real'
+        sizePhoto()
+      }
+      window.addEventListener('resize', () => $('viewer').open && sizePhoto())
+      $('viewer').onclick = (e) => {
+        const b = e.target.closest('button')
+        if (b?.dataset.truth) label(b.dataset.truth)
+        else if (b?.dataset.view && b.dataset.view !== view.side) flip()
+      }
+      $('viewer').onkeydown = (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return
+        const act = {
+          1: () => label('beer'),
+          2: () => label('not_beer'),
+          3: () => label('unclear'),
+          ArrowLeft: () => move(-1),
+          ArrowRight: () => move(1),
+          o: flip,
+        }[e.key.length === 1 ? e.key.toLowerCase() : e.key]
+        if (!act) return
+        e.preventDefault()
+        act()
+      }
+      $('vprev').onclick = () => move(-1)
+      $('vnext').onclick = () => move(1)
+      $('vclose').onclick = () => $('viewer').close()
+      $('viewer').onclose = () => {
+        drawCheck()
+        draw()
+      }
+      $('grid').onclick = (e) => {
+        const b = e.target.closest('[data-open]')
+        if (b) openViewer(b.dataset.open, clist)
+      }
+      $('cfilter').onchange = () => {
+        cshown = 60
+        drawCheck()
+      }
+      $('cmore').onclick = () => {
+        cshown += 60
+        drawCheck()
+      }
+      $('cok').onclick = () => {
+        for (const p of clist.slice(0, cshown)) S.review.checked[p.id] = true
+        saveReview()
+        drawCheck()
+        scrollTo(0, 0)
+      }
+      function showTab(name) {
+        for (const b of $('tabs').children)
+          b.setAttribute('aria-pressed', String(b.dataset.tab === name))
+        $('check').hidden = name !== 'check'
+        $('setup').hidden = name === 'check'
+        if (name === 'check') {
+          drawCheck()
+          $('results').hidden = true
+        } else draw()
+      }
+      $('tabs').onclick = (e) => e.target.dataset.tab && showTab(e.target.dataset.tab)
+      $('only').onchange = () => drawBoard()
+
       const draw = () => {
+        if (!$('check').hidden) return
         $('results').hidden = !run
         if (run) {
           drawBoard()
@@ -505,6 +818,12 @@
           $(k).value = from[k]
           if (EMBED) $(k).readOnly = k !== 'config'
         }
+        $('tabs').hidden = $('onlyrow').hidden = Boolean(EMBED)
+        if (EMBED) $('tabs').style.display = $('onlyrow').style.display = 'none'
+        S.review.checked ??= {}
+        $('cfilter').innerHTML = Object.entries(CHECK)
+          .map(([v, [n]]) => `<option value="${v}">${n}</option>`)
+          .join('')
         $('controls').hidden = Boolean(EMBED)
         if (EMBED) $('controls').style.display = 'none'
         $('intro').textContent = EMBED
@@ -517,7 +836,7 @@
           all: 'All photos',
           wrong: 'Any model wrong',
           disagree: 'Models disagree',
-          not_beer: 'Not beer photos',
+          not_beer: 'No beer, meme or screenshot',
           flagged: 'Held for another concern',
           unclear: "Can't tell",
           failed: 'Failed or invalid',
@@ -589,11 +908,12 @@
       $('list').onclick = (e) => {
         const b = e.target.closest('button')
         if (!b) return
-        const { id, truth, best } = b.dataset
-        if (truth) S.review.truth[id] = truth
+        const { id, truth, best, open } = b.dataset
+        if (open) return openViewer(open, listed)
+        if (truth) setTruth(id, truth)
         else if (S.review.best[id] === best) delete S.review.best[id]
         else S.review.best[id] = best
-        saveReview()
+        if (!truth) saveReview()
         drawBoard()
         if (truth) return drawList()
         for (const x of b.closest('.answers').querySelectorAll('[data-best]'))

@@ -5,8 +5,28 @@ import { DATA, ROOT, readJson, readPhotos, readSettings, type Config } from './f
 import { loadPhoto } from './photos.js'
 import { missingKey } from './providers.js'
 import { listRuns, readResults, readRun } from './runs.js'
+import type { Truth } from './score.js'
 
-export const REVIEW = join(DATA, 'review.json')
+/** Your corrected labels. Kept with the photo list, so they can be committed and shared. */
+export const LABELS = join(ROOT, 'bench', 'labels.json')
+export const BEST = join(DATA, 'review.json')
+
+export interface Review {
+  truth: Record<string, Truth>
+  checked: Record<string, true>
+  best: Record<string, string>
+}
+
+async function readReview(): Promise<Review> {
+  // Labels used to be saved next to the "best answer" picks, so read them from there as well.
+  const saved = await readJson<Partial<Review>>(BEST, {})
+  const labels = await readJson<Partial<Review>>(LABELS, {})
+  return {
+    truth: labels.truth ?? saved.truth ?? {},
+    checked: labels.checked ?? {},
+    best: saved.best ?? {},
+  }
+}
 
 export async function renderPage(embedded: unknown = null): Promise<string> {
   const [html, score] = await Promise.all([
@@ -30,7 +50,7 @@ export async function pageState(): Promise<Record<string, unknown>> {
     readSettings(),
     readPhotos(),
     listRuns(),
-    readJson(REVIEW, { truth: {}, best: {} }),
+    readReview(),
   ])
   let missing: string[] = []
   try {
