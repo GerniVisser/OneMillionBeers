@@ -7,15 +7,20 @@ Rules
 - Do not identify anyone or guess age, ethnicity, health, religion or
   relationships. Set child_visible only when a child is plainly in view.
 
-photo_kind: "real_photo" only if a camera took it of a real scene. Memes,
-screenshots, adverts and photos of a screen or poster have their own values.
+photo_kind: "real_photo" if a camera took it of a real scene, even when a
+caption, joke, sticker, emoji or filter was added on top. Use "meme" only when
+there is no such photo of a beer underneath. Screenshots, adverts and photos
+of a screen or poster have their own values.
 
 beer.present
 - "yes": a beer, or a glass, cup, can or bottle that very likely holds or just
-  held one. A visible brand is not needed. Cider, flavoured and alcohol-free
-  beer count.
-- "no": no beer can be seen.
-- "unsure": too dark, blurred or cropped to tell.
+  held one. A visible brand is not needed. Empty glasses, cider, flavoured and
+  alcohol-free beer count. If it could well be a beer, answer "yes".
+- "no": no drink or container is in view, or every drink is clearly something
+  else. A landscape, crowd, concert, animal or meal with no visible drink is
+  "no", even if someone there might have a beer.
+- "unsure": a drink or container is in view, but it is too dark, blurred or
+  cropped to tell what it is.
 beer.count is the number of separate beers, 0 if none.
 beer.brand_text is the brand exactly as written on the label, can or glass.
 A branded glass may hold another beer, so set brand_source to "glass" then.

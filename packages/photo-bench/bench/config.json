@@ -32,7 +32,7 @@
   "rules": {
     "show_when": {
       "photo_kind": ["real_photo"],
-      "beer.present": ["yes"]
+      "beer.present": ["yes", "unsure"]
     },
     "review_field": "concerns",
     "review_if_any": [

@@ -37,7 +37,7 @@ Changing `rules` needs no new run: the page re-scores the saved answers. If you 
 
 ## The photos
 
-Almost every photo on the site is a real beer, so most of the "not a beer photo" examples are made from real ones: a crop with no beer in it, a meme caption, or a mock chat screenshot. `make` in `photos.json` holds the recipe. To test real memes or other images, drop them into `data/extra/not_beer/` or `data/extra/beer/`. They go to the front of the list.
+Almost every photo on the site is a real beer, so most of the "not a beer photo" examples are made from real ones: a crop with no beer in it, or a mock chat screenshot. A caption or sticker on a real beer photo still counts as a beer, and so does an empty glass or a drink that might be a beer. `make` in `photos.json` holds the recipe. To test real memes or other images, drop them into `data/extra/not_beer/` or `data/extra/beer/`. They go to the front of the list.
 
 The expected answers were labelled by Claude by eye. Correct them under **Check photos** before trusting a score. Click a photo for the original file, label it with the keys 1, 2 and 3, and move with the arrow keys. **Score only photos I have checked** leaves the rest out of the results.
 

@@ -645,9 +645,11 @@
         }
         const made = p.make?.crop
           ? 'Claude cut the beer out of this photo on purpose, to test a photo without one. The red box is the part the models see. Label only what is inside it.'
-          : p.make
-            ? 'Claude turned this photo into a meme or screenshot, which should be held. Label what the models see.'
-            : ''
+          : p.make?.meme
+            ? 'Claude added the text to this beer photo. It still counts as a beer.'
+            : p.make
+              ? 'Claude turned this photo into a chat screenshot, which should be held. Label what the models see.'
+              : ''
         $('vnote').textContent = [made, p.note].filter(Boolean).join(' ')
         $('vsize').textContent = 'Loading'
         $('cut').hidden = true

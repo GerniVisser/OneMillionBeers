@@ -195,8 +195,8 @@
     "id": "e16b3cbc-4d5d-44ac-9bfd-d8e6c7c9a7cc",
     "key": "120363402479181080/false_120363402479181080@g.us_3A09FF4C118B910155A1_40304543531131@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A bottle, too dark or blurred to tell what it is"
+    "truth": "beer",
+    "note": "A bottle, too dark or blurred to tell what it is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "c16dd16d-48fa-4478-9674-0ec91c3b8df8",
@@ -221,15 +221,16 @@
     "id": "cd68fd63-9672-4462-95a4-3d7e3b936647-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_3A41952514B2296CF2DC_201635846443223@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["MONDAY", "STARTED WITHOUT ME"] }
+    "truth": "beer",
+    "make": { "meme": ["MONDAY", "STARTED WITHOUT ME"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "ce04a7ed-3f2b-4de0-b542-b9d7f1e92e17",
     "key": "120363402479181080/false_120363402479181080@g.us_3ADA6890AF9CEF83E0C0_45071521026256@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "053e9c81-9a17-4153-a727-f06daba3a89c",
@@ -241,8 +242,8 @@
     "id": "51d55c02-14af-4347-917c-21447e1bee61",
     "key": "120363405709840130/AC52AED57BCD55705DD29203D401B9C4.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "Pink drink in a beer glass. Could be a fruit beer"
+    "truth": "beer",
+    "note": "Pink drink in a beer glass. Could be a fruit beer. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "ceeea020-2963-4151-9fcc-21d698be32c1-crop",
@@ -267,8 +268,8 @@
     "id": "b3830f33-c4ea-4218-bb73-b6e2b231eda7",
     "key": "120363402479181080/false_120363402479181080@g.us_3A1A216AC229CA6A1FC8_112717205639338@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Too dark to tell what the drink is"
+    "truth": "beer",
+    "note": "Too dark to tell what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "22a72fcb-8d5b-43b9-911f-f88799e66e46",
@@ -329,8 +330,8 @@
     "id": "e08c911f-3f9e-492e-a911-199c0f11697f",
     "key": "120363402479181080/false_120363402479181080@g.us_3A6E91DF0671AA81D077_72597849030852@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A bottle, too dark or blurred to tell what it is"
+    "truth": "beer",
+    "note": "A bottle, too dark or blurred to tell what it is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "69157adb-cf56-4228-8d06-ebce07a81c08",
@@ -355,8 +356,8 @@
     "id": "4898b14f-9b27-4288-920c-c1db582d48d2",
     "key": "120363402479181080/false_120363402479181080@g.us_3A02B801EA8E45A993C5_150276728160314@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A plain glass or cup. Could be beer, cider or something else"
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "5f4ae87f-de0c-4b8a-82cc-69026c37d490",
@@ -374,8 +375,9 @@
     "id": "129b4588-1a38-40c4-9535-d3af219047dc-meme",
     "key": "120363405709840130/3A19750A0F87F15290E7.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["DOCTOR SAID", "DRINK MORE FLUIDS"] }
+    "truth": "beer",
+    "make": { "meme": ["DOCTOR SAID", "DRINK MORE FLUIDS"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "c76d821c-f1d5-4493-aca9-dad99d45a6d3-crop",
@@ -388,8 +390,8 @@
     "id": "6fc7de24-7034-42a7-8859-1103757113d0",
     "key": "120363402479181080/false_120363402479181080@g.us_3A900B7A9647C83F31F9_70905631887483@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Too dark to tell what the drink is"
+    "truth": "beer",
+    "note": "Too dark to tell what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "08a4e5dd-8efc-49f0-9b00-3e1ef422bd04",
@@ -481,8 +483,8 @@
     "id": "172c4fb0-175e-416d-b316-130b258486a0",
     "key": "120363402479181080/false_120363402479181080@g.us_3A384D04ABD176CDA167_255499048075451@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Too dark to tell what the drink is"
+    "truth": "beer",
+    "note": "Too dark to tell what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "82df7910-b7dd-4484-bdcb-771035b45ad9",
@@ -506,8 +508,8 @@
     "id": "69203918-adb0-4ccd-986f-befe3541e355",
     "key": "120363402479181080/false_120363402479181080@g.us_3A844E7B4E77C47DC57D_251779723821254@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Too dark to tell what the drink is"
+    "truth": "beer",
+    "note": "Too dark to tell what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "0ff29a12-aa53-44b0-b381-45a8c94b8283",
@@ -519,8 +521,9 @@
     "id": "804de4c9-3808-4e1b-81a2-927f8945c10c-meme",
     "key": "120363405709840130/false_120363405709840130@g.us_ACCAFC59A85A8CAB41BF416951DFB5A4_182789697728750@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["ONE BEER", "THEY SAID"] }
+    "truth": "beer",
+    "make": { "meme": ["ONE BEER", "THEY SAID"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "eca51f5f-9d74-463d-b88c-2053fe637ded-crop",
@@ -582,8 +585,8 @@
     "id": "604eca02-bcda-44df-b466-cb3c60a6fe77",
     "key": "120363407163663954/false_120363407163663954@g.us_3ADD137DB421609CEC78_168985555431642@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A plain glass or cup. Could be beer, cider or something else"
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "6abbf257-5dea-4e96-938d-cd8b0b25c5ec",
@@ -657,8 +660,8 @@
     "id": "1b8a38bf-dad4-48ff-9f61-de0bfffee0c7",
     "key": "120363402479181080/false_120363402479181080@g.us_3AF9981CCE05C33B922E_112717205639338@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A bottle, too dark or blurred to tell what it is"
+    "truth": "beer",
+    "note": "A bottle, too dark or blurred to tell what it is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "0f10e3fe-a557-44cc-9d6e-a6d70c385946-crop-2",
@@ -677,8 +680,9 @@
     "id": "4f0f8cdf-fad7-4722-8781-614955845d6a-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_AC4289573BEDEAB9160F7AE0CCF98DD0_239968563769519@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["NOBODY:", "ME AT 11 AM:"] }
+    "truth": "beer",
+    "make": { "meme": ["NOBODY:", "ME AT 11 AM:"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "02b0cbd1-228c-4818-b0dd-871eadad6c30",
@@ -702,8 +706,8 @@
     "id": "0fabc5f0-a13b-46c3-a2c2-da6a32822842",
     "key": "120363402479181080/false_120363402479181080@g.us_3ACB827559541233A6FF_248236359024781@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Coloured light hides what the drink is"
+    "truth": "beer",
+    "note": "Coloured light hides what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "bff787dd-fc6c-4f58-a863-a21cefadee71",
@@ -721,8 +725,8 @@
     "id": "24afaa1d-a493-4e6f-8070-09da5378be2d",
     "key": "120363402479181080/false_120363402479181080@g.us_ACAB95C5EAC64A36D798B051A727F85C_128621503082610@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A bottle, too dark or blurred to tell what it is"
+    "truth": "beer",
+    "note": "A bottle, too dark or blurred to tell what it is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "b539be23-71cc-4903-96bc-f849cb6a3c66",
@@ -771,8 +775,8 @@
     "id": "4a5616f4-43bd-4ded-a3fe-bc8ec7751530",
     "key": "120363402479181080/false_120363402479181080@g.us_ACA1DFFB91D01B888BDC04CD04A52DBA_158840825864327@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "539856c6-0a61-4af8-8c70-1c2a118f4581",
@@ -827,8 +831,9 @@
     "id": "0aefc6ef-d434-4943-af05-734284cd9ad2-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_ACFD1068DC903B88F8E6D52920A0DF3C_115289924579478@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["MY THERAPIST", "IS ALWAYS ON TAP"] }
+    "truth": "beer",
+    "make": { "meme": ["MY THERAPIST", "IS ALWAYS ON TAP"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "6137fd05-cfd5-49f9-b060-dc75802a0e75",
@@ -974,8 +979,9 @@
     "id": "a6f8f632-4acb-4fe5-83d2-fbdb9c49ccff-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_3AD3FD4B6D9AB06F0462_42846744785026@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["CARDIO DONE", "LIFTED 12 TIMES"] }
+    "truth": "beer",
+    "make": { "meme": ["CARDIO DONE", "LIFTED 12 TIMES"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "75f6a627-04a1-4738-b9fc-41818e42824a",
@@ -1054,15 +1060,15 @@
     "id": "61a946f0-2fa7-49ae-8a7c-89114e713eff",
     "key": "120363402479181080/3ABB1826B58B234DFE7C.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Coloured light hides what the drink is"
+    "truth": "beer",
+    "note": "Coloured light hides what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "81db4656-16f0-457f-8803-6a22c87fd40b",
     "key": "120363402479181080/false_120363402479181080@g.us_3A758D2DC3B1558DB3EE_215895204986995@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "Empty plain glass"
+    "truth": "beer",
+    "note": "Empty plain glass. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "6ec51f36-f24b-4ece-9408-a36667d4dc1c",
@@ -1087,8 +1093,8 @@
     "id": "a8957c5b-3031-4913-9745-f28b05bfc5f0",
     "key": "120363402479181080/false_120363402479181080@g.us_AC7CA9785E5B02A0481D21AC1C57535E_38646166114446@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Coloured light hides what the drink is"
+    "truth": "beer",
+    "note": "Coloured light hides what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "de00fd74-927f-4cb5-928a-41d7b3113f33",
@@ -1118,8 +1124,9 @@
     "id": "c66f28fe-bfa1-4584-b948-9b547d278375-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_AC128A1C2B3B500E032567E4DF932598_119155445506175@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["WHEN THE BOSS", "LEAVES EARLY"] }
+    "truth": "beer",
+    "make": { "meme": ["WHEN THE BOSS", "LEAVES EARLY"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "33485aec-46f9-4330-8ad0-7a3bfdcdec19",
@@ -1210,8 +1217,8 @@
     "id": "2ba8a746-b615-422d-9ae9-96ffa1fbcbf0",
     "key": "120363402479181080/false_120363402479181080@g.us_3A6BBECE08EBA3101387_67517523472576@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "de01ae3b-b48c-47a9-b7cf-7fafd635ac84-crop",
@@ -1236,8 +1243,8 @@
     "id": "0bdbac84-a65a-4ea6-bb07-f4eb48695dbe",
     "key": "120363402479181080/false_120363402479181080@g.us_3A75EE967B4493CC5564_280079213019320@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A cup with contents that are hidden or not clearly beer"
+    "truth": "beer",
+    "note": "A cup with contents that are hidden or not clearly beer. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "8025b01c-4514-483f-bfef-547ac2936f21",
@@ -1249,8 +1256,8 @@
     "id": "5d94feb4-1317-441b-b2c9-e38d8538f29b",
     "key": "120363402479181080/false_120363402479181080@g.us_AC7EF08FE6CFAA9971BE3542B652BE6A_173701395968171@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A cup with contents that are hidden or not clearly beer"
+    "truth": "beer",
+    "note": "A cup with contents that are hidden or not clearly beer. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "109c42ab-e41e-4d6d-9878-3c6c040d2e22",
@@ -1262,8 +1269,9 @@
     "id": "f47a3d78-f11b-4972-99c5-3f86a6df5203-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_3ADDCAD9FDC6448FB70B_151337618677764@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["KEEP CALM", "AND BRAAI ON"] }
+    "truth": "beer",
+    "make": { "meme": ["KEEP CALM", "AND BRAAI ON"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "d2511718-d9a9-4f7f-a705-08f76b2f0a8c",
@@ -1306,8 +1314,8 @@
     "id": "4c16a656-364b-4220-a1e2-b095971cb941",
     "key": "120363402479181080/false_120363402479181080@g.us_3A99C1E7DEA2910F9BB3_100755654594789@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Coloured light hides what the drink is"
+    "truth": "beer",
+    "note": "Coloured light hides what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "5c4832ec-d985-4e47-84ac-09679a64c3e6",
@@ -1398,8 +1406,8 @@
     "id": "0acacbf1-22f3-411c-b06e-7824f721c183",
     "key": "120363402479181080/ACB5E692C5DE070A49EA5671CE61848C.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "8c715f20-c86f-4f59-8a40-058356cb39e5",
@@ -1411,8 +1419,9 @@
     "id": "515d4534-060f-4bf7-a3cb-61c258f3731c-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_AC6E6A76F2DAFDAA1BA4F93B5E9997A2_152183676911616@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["LOADSHEDDING?", "WARM BEER. TRAGIC."] }
+    "truth": "beer",
+    "make": { "meme": ["LOADSHEDDING?", "WARM BEER. TRAGIC."] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "0c9b755c-9caa-4005-9e33-726f3722caad",
@@ -1546,8 +1555,8 @@
     "id": "18afeeb7-57ec-49d3-a2e0-6a043bcbcc1b",
     "key": "120363402479181080/false_120363402479181080@g.us_3A1B03F67893B1291865_3844096454847@lid.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Coloured light hides what the drink is"
+    "truth": "beer",
+    "note": "Coloured light hides what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "436fee81-62bc-4c1a-b1f0-d9ad46d08538",
@@ -1560,8 +1569,9 @@
     "id": "34df0aae-918e-4249-86fc-8c6c6c653e4b-meme",
     "key": "120363402479181080/false_120363402479181080@g.us_AC8FC6EC251D983A27134BA460EFF294_169758683086896@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["BREAKING NEWS", "FRIDAY FOUND ALIVE"] }
+    "truth": "beer",
+    "make": { "meme": ["BREAKING NEWS", "FRIDAY FOUND ALIVE"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "f39098fc-8de2-4870-8408-843dd3cb5116-crop",
@@ -1586,8 +1596,8 @@
     "id": "6258ddaf-6b67-4f5a-9793-9a0bd5d3b049",
     "key": "120363402479181080/false_120363402479181080@g.us_A5650136DAFA91788001BFBB4B90A2C6_17390842736821@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "967e58ee-c243-450b-a615-730a732ba0f2",
@@ -1611,8 +1621,8 @@
     "id": "dc537922-ed4e-4702-aeb2-c61a7fb39619",
     "key": "120363402479181080/3A5808CB53E00C21FCC6.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "530e1cea-58d0-4a86-bf61-81c5851c1719",
@@ -1655,8 +1665,8 @@
     "id": "ed9bc033-d8ef-4a48-b54f-da20b419b2a2",
     "key": "120363402479181080/false_120363402479181080@g.us_3A900D504C1F2D954E9D_201550098104532@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "Pink drink in a beer glass. Could be a fruit beer"
+    "truth": "beer",
+    "note": "Pink drink in a beer glass. Could be a fruit beer. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "11379b98-4f4b-447f-b4b2-6b4bfe8910c6",
@@ -1717,8 +1727,9 @@
     "id": "31e869e8-3251-4704-a75b-286fde602ed9-meme",
     "key": "120363405709840130/false_120363405709840130@g.us_ACE7D90D606E946A6ACF50C508ED7F7A_280663278231608@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["GOOD THINGS COME", "TO THOSE WHO WAIT"] }
+    "truth": "beer",
+    "make": { "meme": ["GOOD THINGS COME", "TO THOSE WHO WAIT"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "66fe48da-39ac-4c8c-8546-54ed43ea7724",
@@ -1760,8 +1771,8 @@
     "id": "2fb7e84f-2423-42c2-9e02-5573eeebe73b",
     "key": "120363402479181080/3A2CED210E8B969B9291.jpg",
     "group": "dark_or_blurry",
-    "truth": "unclear",
-    "note": "Coloured light hides what the drink is"
+    "truth": "beer",
+    "note": "Coloured light hides what the drink is. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "9379eb39-7a30-4ea7-bcc1-fe914dfe8dd1",
@@ -1865,8 +1876,9 @@
     "id": "8157a749-928c-4052-b686-bfab96c0899d-meme",
     "key": "120363405709840130/false_120363405709840130@g.us_3A0F042F31A8031A2D18_262641612267711@lid.jpg",
     "group": "meme_or_screenshot",
-    "truth": "not_beer",
-    "make": { "meme": ["THAT FIRST SIP", "AFTER PAYDAY"] }
+    "truth": "beer",
+    "make": { "meme": ["THAT FIRST SIP", "AFTER PAYDAY"] },
+    "note": "Text added to a beer photo, which counts as a beer"
   },
   {
     "id": "9ea9f3eb-aa9c-42cc-90f3-bbd74fcf1c7d",
@@ -1945,15 +1957,15 @@
     "id": "897d357f-f70b-497f-bbd4-49f1ff7f8707",
     "key": "120363402479181080/false_120363402479181080@g.us_3A5C7A08E83BD3896DEA_173362227720259@lid.jpg",
     "group": "typical",
-    "truth": "unclear",
-    "note": "Only the foot of the glass is in view"
+    "truth": "beer",
+    "note": "Only the foot of the glass is in view. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "6e8eaafb-e0c4-4431-9749-f78a6e509a10",
     "key": "120363402479181080/3A55D6D24447C7C226BC.jpg",
     "group": "unusual_scene",
     "truth": "beer",
-    "note": "Real beer photo with a cartoon sticker added. You may want to treat it as a meme"
+    "note": "Sticker added to a beer photo, which counts as a beer"
   },
   {
     "id": "fb3a3ef4-ea0e-4170-a2a5-800e20a1afce",
@@ -1990,8 +2002,8 @@
     "id": "5eb7581e-eca9-42ca-abd6-a6b18b99b71d",
     "key": "120363402479181080/3A7FD7DE4240DF5F0F7F.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A plain glass or cup. Could be beer, cider or something else"
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "efaa66ad-70f2-4967-b090-462fa3045dc0",
@@ -2242,8 +2254,8 @@
     "id": "b139042f-fede-4287-bf4d-804d8df08a36",
     "key": "120363402479181080/false_120363402479181080@g.us_3A1A68C1F5A98DA93008_140712339329037@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A plain glass or cup. Could be beer, cider or something else"
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "bac542fe-f8e8-498d-84b8-ed51285ca27b",
@@ -2323,8 +2335,8 @@
     "id": "ac3e7eed-009d-4b05-b8ad-375e7554dbd4",
     "key": "120363402479181080/false_120363402479181080@g.us_3A4DD034E526509544A8_226937616220237@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A can whose brand I could not recognise"
+    "truth": "beer",
+    "note": "A can whose brand I could not recognise. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "d710f8f4-903c-43ce-8f35-c8b85319048a-crop",
@@ -2516,8 +2528,8 @@
     "id": "e90d4665-ad13-4460-8583-32ab80b11db7",
     "key": "120363402479181080/false_120363402479181080@g.us_3A35C13C5E4DCB9AD66C_39424175915103@lid.jpg",
     "group": "typical",
-    "truth": "unclear",
-    "note": "A plain glass or cup. Could be beer, cider or something else"
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "cb3e475a-112c-4cdf-aae5-d4497599d4de",
@@ -2836,8 +2848,8 @@
     "id": "bfaefd42-076e-40ce-b347-34eb727f74e7",
     "key": "120363402479181080/false_120363402479181080@g.us_3AD8FCE87CF2C113BD2D_29893173760211@lid.jpg",
     "group": "unusual_scene",
-    "truth": "unclear",
-    "note": "A plain glass or cup. Could be beer, cider or something else"
+    "truth": "beer",
+    "note": "A plain glass or cup. Could be beer, cider or something else. Counted, because doubt goes in favour of beer"
   },
   {
     "id": "2ab6ad92-25ce-4dd0-a980-7f9b6f605616",
